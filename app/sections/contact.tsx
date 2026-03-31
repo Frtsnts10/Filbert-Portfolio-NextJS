@@ -111,7 +111,7 @@ export default function Contact() {
             transition={{ duration: 0.6 }}
           >
             <TerminalWindow title="~/filbert/contact — reach-out">
-              <div className="p-6" style={{ fontFamily: "var(--font-mono)" }}>
+              <div className="p-4 sm:p-6" style={{ fontFamily: "var(--font-mono)" }}>
                 {/* Intro lines */}
                 <div className="mb-6 space-y-1.5">
                   <div className="text-xs" style={{ color: "var(--text-dim)" }}>
@@ -134,12 +134,13 @@ export default function Contact() {
                         target="_blank"
                         rel="noopener noreferrer"
                         initial={{ opacity: 0, x: -12 }}
-                        animate={{ opacity: 1, x: 0 }}
+                        whileInView={{ opacity: 1, x: 0 }}
+                        viewport={{ once: true }}
                         transition={{ delay: i * 0.1 }}
                         whileHover={{ x: 4 }}
                         onHoverStart={() => setHoveredId(social.id)}
                         onHoverEnd={() => setHoveredId(null)}
-                        className="flex items-center gap-4 p-4 rounded-xl transition-all duration-200 cursor-pointer group"
+                        className="flex items-center gap-3 sm:gap-4 p-3 sm:p-4 rounded-xl transition-all duration-200 cursor-pointer group"
                         style={{
                           background: isHovered
                             ? `${social.color}10`
@@ -159,13 +160,13 @@ export default function Contact() {
                         {/* Command */}
                         <div className="flex-1 min-w-0">
                           <div
-                            className="text-xs mb-0.5"
+                            className="text-[10px] sm:text-xs mb-0.5 truncate"
                             style={{ color: isHovered ? social.hoverColor : "var(--text-muted)" }}
                           >
                             {social.command}
                           </div>
                           <div
-                            className="text-xs"
+                            className="text-[10px] sm:text-xs"
                             style={{ color: "var(--text-dim)" }}
                           >
                             # {social.description}

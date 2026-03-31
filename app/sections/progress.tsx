@@ -152,7 +152,7 @@ function ProjectsProgressContent() {
       </div>
 
       {loading && (
-        <div className="grid md:grid-cols-2 gap-4">
+        <div className="grid lg:grid-cols-2 gap-4">
           {[...Array(4)].map((_, i) => (
             <div
               key={i}
@@ -183,7 +183,7 @@ function ProjectsProgressContent() {
       )}
 
       {!loading && (
-        <div className="grid md:grid-cols-2 gap-4">
+        <div className="grid lg:grid-cols-2 gap-4">
           <AnimatePresence mode="popLayout">
             {display.map((proj, i) => {
               const langColor = LANG_COLORS[proj.repo.language || ""] || "#6b7a8d";

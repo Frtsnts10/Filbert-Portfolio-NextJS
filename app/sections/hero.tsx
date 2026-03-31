@@ -126,7 +126,7 @@ export default function Hero() {
             <div className="scanlines absolute inset-0 pointer-events-none" aria-hidden="true" />
 
             <div
-              className="relative p-6 sm:p-8 min-h-80"
+              className="relative p-4 sm:p-8 min-h-80 overflow-hidden"
               style={{ fontFamily: "var(--font-mono)" }}
             >
               {/* Boot sequence */}
@@ -175,9 +175,9 @@ export default function Hero() {
                     </span>
                   </div>
 
-                  <div className="mb-4 pl-2">
+                  <div className="mb-4 pl-1 sm:pl-2">
                     <h1
-                      className="font-bold leading-none text-5xl sm:text-7xl md:text-8xl"
+                      className="font-bold leading-none text-4xl xs:text-5xl sm:text-7xl md:text-8xl"
                       style={{
                         fontFamily: "var(--font-display)",
                         background:
@@ -229,12 +229,12 @@ export default function Hero() {
                   </p>
 
                   {/* CTA Buttons */}
-                  <div className="flex flex-wrap gap-3 mt-2">
+                  <div className="flex flex-col xs:flex-row flex-wrap gap-2 sm:gap-3 mt-2">
                     <motion.button
                       whileHover={{ scale: 1.04 }}
                       whileTap={{ scale: 0.96 }}
                       onClick={() => scrollToSection("projects")}
-                      className="flex items-center gap-2 px-5 py-2.5 rounded-lg text-sm font-semibold transition-all"
+                      className="flex items-center justify-center xs:justify-start gap-2 px-4 sm:px-5 py-2.5 rounded-lg text-sm font-semibold transition-all"
                       style={{
                         fontFamily: "var(--font-mono)",
                         background: "rgba(0,255,136,0.12)",

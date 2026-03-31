@@ -247,7 +247,7 @@ export default function Experience() {
         <div className="relative">
           {/* Vertical line */}
           <div
-            className="absolute left-5 top-0 bottom-0 w-px"
+            className="absolute left-4 sm:left-5 top-0 bottom-0 w-px"
             style={{ background: "rgba(0,255,136,0.15)" }}
             aria-hidden="true"
           />
@@ -263,11 +263,11 @@ export default function Experience() {
                     animate={{ opacity: 1, x: 0 }}
                     exit={{ opacity: 0, x: -16 }}
                     transition={{ duration: 0.3, delay: i * 0.05 }}
-                    className="relative pl-12"
+                    className="relative pl-8 sm:pl-12"
                   >
                     {/* Commit dot */}
                     <div
-                      className="absolute left-3.5 top-4 w-3 h-3 rounded-full border-2 z-10"
+                      className="absolute left-2.5 sm:left-3.5 top-4 w-3 h-3 rounded-full border-2 z-10"
                       style={{
                         backgroundColor: "var(--bg-primary)",
                         borderColor: exp.accent,
@@ -292,11 +292,11 @@ export default function Experience() {
                       aria-expanded={isExpanded}
                     >
                       {/* Commit header */}
-                      <div className="px-4 py-3 flex items-start sm:items-center justify-between gap-3 flex-wrap">
-                        <div className="flex items-start sm:items-center gap-3 flex-wrap min-w-0">
+                      <div className="px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                        <div className="flex items-center gap-3 min-w-0">
                           {/* Hash */}
                           <span
-                            className="text-xs font-bold flex-shrink-0 px-2 py-0.5 rounded"
+                            className="text-[10px] sm:text-xs font-bold flex-shrink-0 px-1.5 sm:px-2 py-0.5 rounded"
                             style={{
                               fontFamily: "var(--font-mono)",
                               color: exp.accent,
@@ -322,7 +322,7 @@ export default function Experience() {
                           </div>
                         </div>
 
-                        <div className="flex items-center gap-3 flex-shrink-0 text-xs" style={{ color: "var(--text-dim)" }}>
+                        <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-[10px] sm:text-xs" style={{ color: "var(--text-dim)" }}>
                           <span
                             className="flex items-center gap-1"
                             style={{ fontFamily: "var(--font-mono)" }}
@@ -337,13 +337,6 @@ export default function Experience() {
                             <MapPin size={11} />
                             {exp.location}
                           </span>
-                          <motion.span
-                            animate={{ rotate: isExpanded ? 90 : 0 }}
-                            transition={{ duration: 0.2 }}
-                            style={{ color: exp.accent, fontSize: 16 }}
-                          >
-                            ›
-                          </motion.span>
                         </div>
                       </div>
 
