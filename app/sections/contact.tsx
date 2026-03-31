@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { motion } from "framer-motion";
 import { Github, Mail, Linkedin, ExternalLink } from "lucide-react";
 import TerminalWindow from "../components/terminal-window";
@@ -44,6 +44,11 @@ const socials = [
 export default function Contact() {
   const [hoveredId, setHoveredId] = useState<string | null>(null);
   const [typedCommand, setTypedCommand] = useState("");
+  const [hasMounted, setHasMounted] = useState(false);
+
+  useEffect(() => {
+    setHasMounted(true);
+  }, []);
 
   return (
     <>
@@ -226,7 +231,7 @@ export default function Contact() {
             style={{ fontFamily: "var(--font-mono)", color: "var(--text-dim)" }}
           >
             <span style={{ color: "var(--accent-green)" }}>filbert@dev</span>
-            :~$ echo &quot;© {new Date().getFullYear()} — crafted with Next.js &amp; ♥&quot;
+            :~$ echo &quot;© {hasMounted ? new Date().getFullYear() : 2025} — crafted with Next.js &amp; ♥&quot;
           </div>
           <div
             className="text-xs flex items-center gap-2"

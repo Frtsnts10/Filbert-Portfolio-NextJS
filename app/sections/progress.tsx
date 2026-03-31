@@ -66,8 +66,10 @@ function ProjectsProgressContent() {
   const [projects, setProjects] = useState<ProgressProject[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+  const [hasMounted, setHasMounted] = useState(false);
 
   useEffect(() => {
+    setHasMounted(true);
     let cancelled = false;
 
     const fetch_ = async () => {
@@ -182,7 +184,7 @@ function ProjectsProgressContent() {
         </div>
       )}
 
-      {!loading && (
+      {!loading && hasMounted && (
         <div className="grid lg:grid-cols-2 gap-4">
           <AnimatePresence mode="popLayout">
             {display.map((proj, i) => {

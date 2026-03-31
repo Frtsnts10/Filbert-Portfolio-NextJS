@@ -21,6 +21,7 @@ export default function Hero() {
   const [roleIndex, setRoleIndex] = useState(0);
   const [phase, setPhase] = useState<"typing" | "pausing" | "erasing">("typing");
   const [bootLines, setBootLines] = useState<string[]>([]);
+  const [hasMounted, setHasMounted] = useState(false);
   const timeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   const bootSequence = [
@@ -33,8 +34,9 @@ export default function Hero() {
     "─────────────────────────────────",
   ];
 
-  // Boot sequence on mount
+  // Mount sequence
   useEffect(() => {
+    setHasMounted(true);
     let cancelled = false;
     const runBoot = async () => {
       for (let i = 0; i < bootSequence.length; i++) {
@@ -100,8 +102,8 @@ export default function Hero() {
         aria-hidden="true"
       />
 
-      {/* Floating particles */}
-      {[...Array(12)].map((_, i) => (
+      {/* Floating particles (Client-only) */}
+      {hasMounted && [...Array(12)].map((_, i) => (
         <span
           key={i}
           className="particle"
