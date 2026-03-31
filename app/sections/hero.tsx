@@ -203,7 +203,7 @@ export default function Hero() {
                   </div>
 
                   <div
-                    className="mb-4 pl-2 text-lg sm:text-xl flex items-center gap-1"
+                    className="mb-4 pl-2 text-lg sm:text-xl flex items-center gap-1 min-h-[1.75rem]"
                     style={{ color: "var(--accent-cyan)" }}
                   >
                     <span>{displayText}</span>
