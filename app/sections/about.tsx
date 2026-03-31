@@ -96,7 +96,7 @@ export default function AboutMe() {
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true }}
         transition={{ duration: 0.5 }}
-        className="mb-12 text-left w-full max-w-5xl"
+        className="mb-12 text-center"
       >
         <span
           className="badge-terminal mb-3 inline-block"

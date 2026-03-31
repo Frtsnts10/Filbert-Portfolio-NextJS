@@ -170,7 +170,7 @@ export default function Experience() {
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true }}
         transition={{ duration: 0.5 }}
-        className="mb-12 text-left w-full max-w-3xl"
+        className="mb-12 text-center"
       >
         <span
           className="badge-terminal mb-3 inline-block"
@@ -198,7 +198,7 @@ export default function Experience() {
           </span>
         </h2>
         <p
-          className="mt-3 text-sm max-w-xs"
+          className="mt-3 text-sm max-w-xs mx-auto"
           style={{ fontFamily: "var(--font-mono)", color: "var(--text-muted)" }}
         >
           git log --author="Filbert" --oneline
