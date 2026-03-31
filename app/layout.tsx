@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Space_Grotesk, JetBrains_Mono } from "next/font/google";
+import { SpeedInsights } from "@vercel/speed-insights/next";
 import "./globals.css";
 
 const spaceGrotesk = Space_Grotesk({
@@ -43,6 +44,7 @@ export default function RootLayout({
         {/* Persistent animated grid background */}
         <div className="grid-bg" aria-hidden="true" />
         {children}
+        <SpeedInsights />
       </body>
     </html>
   );
