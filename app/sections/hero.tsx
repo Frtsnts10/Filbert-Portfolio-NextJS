@@ -148,7 +148,7 @@ export default function Hero() {
                             : line.startsWith("─")
                             ? "rgba(0,255,136,0.3)"
                             : "var(--text-muted)",
-                        textAlign: line.startsWith("  ") ? "center" : "left",
+                        textAlign: "left",
                         fontWeight: line.includes("Welcome") ? 600 : 400,
                       }}
                     >
@@ -234,7 +234,7 @@ export default function Hero() {
                       whileHover={{ scale: 1.04 }}
                       whileTap={{ scale: 0.96 }}
                       onClick={() => scrollToSection("projects")}
-                      className="flex items-center justify-center xs:justify-start gap-2 px-4 sm:px-5 py-2.5 rounded-lg text-sm font-semibold transition-all"
+                      className="flex items-center justify-start gap-2 px-4 sm:px-5 py-2.5 rounded-lg text-sm font-semibold transition-all"
                       style={{
                         fontFamily: "var(--font-mono)",
                         background: "rgba(0,255,136,0.12)",

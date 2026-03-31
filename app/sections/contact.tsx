@@ -67,7 +67,7 @@ export default function Contact() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.5 }}
-          className="mb-12 text-center"
+          className="mb-12 text-left w-full max-w-2xl"
         >
           <span
             className="badge-terminal mb-3 inline-block"
@@ -95,7 +95,7 @@ export default function Contact() {
             </span>
           </h2>
           <p
-            className="mt-3 text-sm max-w-sm mx-auto"
+            className="mt-3 text-sm max-w-sm"
             style={{ fontFamily: "var(--font-mono)", color: "var(--text-muted)" }}
           >
             I'm always open to interesting projects and collaborations.
@@ -219,7 +219,7 @@ export default function Contact() {
           initial={{ opacity: 0 }}
           whileInView={{ opacity: 1 }}
           viewport={{ once: true }}
-          className="max-w-4xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4"
+          className="max-w-4xl mx-auto flex flex-col sm:flex-row items-center sm:items-start justify-between gap-4"
         >
           <div
             className="text-xs"

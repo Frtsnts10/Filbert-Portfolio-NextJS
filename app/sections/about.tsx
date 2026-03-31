@@ -96,7 +96,7 @@ export default function AboutMe() {
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true }}
         transition={{ duration: 0.5 }}
-        className="mb-12 text-center"
+        className="mb-12 text-left w-full max-w-5xl"
       >
         <span
           className="badge-terminal mb-3 inline-block"
@@ -241,14 +241,14 @@ export default function AboutMe() {
                 {stats.map((stat) => (
                   <div
                     key={stat.label}
-                    className="text-center rounded-xl py-3"
+                    className="text-left rounded-xl p-4 sm:p-5"
                     style={{
                       background: "rgba(0,255,136,0.05)",
                       border: "1px solid rgba(0,255,136,0.1)",
                     }}
                   >
                     <div
-                      className="text-xl font-bold mb-0.5"
+                      className="text-2xl font-bold mb-0.5"
                       style={{
                         fontFamily: "var(--font-mono)",
                         color: "var(--accent-green)",

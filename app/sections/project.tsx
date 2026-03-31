@@ -229,7 +229,7 @@ export default function Projects() {
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true }}
         transition={{ duration: 0.5 }}
-        className="mb-12 text-center"
+        className="mb-12 text-left w-full max-w-6xl"
       >
         <span
           className="badge-terminal mb-3 inline-block"
@@ -257,7 +257,7 @@ export default function Projects() {
           </span>
         </h2>
         <p
-          className="mt-3 text-sm max-w-sm mx-auto"
+          className="mt-3 text-sm max-w-sm"
           style={{ fontFamily: "var(--font-mono)", color: "var(--text-muted)" }}
         >
           gh repo list Frtsnts10 --limit 20
@@ -316,7 +316,7 @@ export default function Projects() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ delay: 0.3 }}
-          className="mt-12 text-center"
+          className="mt-12 text-left w-full max-w-6xl"
         >
           <motion.a
             whileHover={{ scale: 1.04 }}
