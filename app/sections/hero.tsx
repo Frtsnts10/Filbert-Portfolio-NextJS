@@ -229,7 +229,7 @@ export default function Hero() {
                   </p>
 
                   {/* CTA Buttons */}
-                  <div className="flex flex-col xs:flex-row flex-wrap gap-2 sm:gap-3 mt-2">
+                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 mt-4 w-full">
                     <motion.button
                       whileHover={{ scale: 1.04 }}
                       whileTap={{ scale: 0.96 }}
