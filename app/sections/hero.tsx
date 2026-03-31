@@ -89,7 +89,7 @@ export default function Hero() {
   }, []);
 
   return (
-    <section className="relative min-h-screen flex flex-col items-center justify-center px-4 overflow-hidden">
+    <section className="relative min-h-screen flex flex-col items-center justify-center px-6 py-20 sm:px-8 sm:py-32 overflow-hidden">
       {/* Radial glow */}
       <div
         className="absolute inset-0 pointer-events-none"
@@ -126,7 +126,7 @@ export default function Hero() {
             <div className="scanlines absolute inset-0 pointer-events-none" aria-hidden="true" />
 
             <div
-              className="relative p-4 sm:p-8 min-h-80 overflow-hidden"
+              className="relative p-5 sm:p-8"
               style={{ fontFamily: "var(--font-mono)" }}
             >
               {/* Boot sequence */}

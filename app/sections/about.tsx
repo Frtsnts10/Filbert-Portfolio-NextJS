@@ -78,7 +78,7 @@ export default function AboutMe() {
   return (
     <section
       id="about"
-      className="relative min-h-screen flex flex-col items-center justify-center px-4 py-24 overflow-hidden"
+      className="relative min-h-screen flex flex-col items-center justify-center px-6 py-20 sm:px-8 sm:py-32 overflow-hidden"
     >
       {/* Ambient glow */}
       <div
@@ -129,7 +129,7 @@ export default function AboutMe() {
         </h2>
       </motion.div>
 
-      <div className="w-full max-w-5xl grid lg:grid-cols-2 gap-8 items-start">
+      <div className="w-full max-w-5xl grid grid-cols-1 lg:grid-cols-2 gap-8 items-start">
         {/* Left — Developer ID Card */}
         <motion.div
           initial={{ opacity: 0, x: -24 }}
@@ -163,7 +163,7 @@ export default function AboutMe() {
             </div>
 
             {/* Avatar + name */}
-            <div className="p-6">
+            <div className="p-5 sm:p-6">
               <div className="flex items-center gap-4 mb-6">
                 <div className="relative flex-shrink-0">
                   <div
@@ -237,7 +237,7 @@ export default function AboutMe() {
               </p>
 
               {/* Stats */}
-              <div className="grid grid-cols-3 gap-3 mb-5">
+              <div className="grid grid-cols-3 gap-4 sm:gap-6 mb-5">
                 {stats.map((stat) => (
                   <div
                     key={stat.label}
@@ -330,7 +330,7 @@ export default function AboutMe() {
 
             {/* Terminal output content */}
             <div
-              className="p-5 min-h-72"
+              className="p-5 sm:p-8 min-h-72"
               style={{ fontFamily: "var(--font-mono)" }}
             >
               {/* Command line */}

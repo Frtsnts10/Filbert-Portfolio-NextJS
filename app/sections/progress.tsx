@@ -254,7 +254,7 @@ function ProjectsProgressContent() {
                   </div>
 
                   {/* Content */}
-                  <div className="p-4">
+                  <div className="p-5 sm:p-6">
                     <p
                       className="text-xs leading-relaxed mb-4 line-clamp-2"
                       style={{ color: "rgba(232,244,248,0.55)" }}
@@ -338,7 +338,7 @@ export default function ProjectsProgress() {
   return (
     <section
       id="progress"
-      className="relative min-h-screen flex flex-col items-center justify-center px-4 py-24 overflow-hidden"
+      className="relative min-h-screen flex flex-col items-center justify-center px-6 py-20 sm:px-8 sm:py-32 overflow-hidden"
     >
       {/* Ambient glow */}
       <div

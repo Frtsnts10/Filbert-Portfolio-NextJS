@@ -55,7 +55,7 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
       >
         {/* Terminal chrome header */}
         <div
-          className="flex items-center gap-2 px-4 py-2.5 flex-shrink-0"
+          className="flex items-center gap-2 px-5 py-3 flex-shrink-0"
           style={{
             background: "rgba(0,0,0,0.3)",
             borderBottom: "1px solid rgba(255,255,255,0.05)",
@@ -79,7 +79,7 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
         </div>
 
         {/* Content */}
-        <div className="p-5 flex flex-col flex-1">
+        <div className="p-5 sm:p-8 flex flex-col flex-1">
           {/* Header */}
           <div className="mb-3">
             <div className="flex items-start justify-between gap-2 mb-2">
@@ -211,7 +211,7 @@ export default function Projects() {
   return (
     <section
       id="projects"
-      className="relative min-h-screen flex flex-col items-center justify-center px-4 py-24 overflow-hidden"
+      className="relative min-h-screen flex flex-col items-center justify-center px-6 py-20 sm:px-8 sm:py-32 overflow-hidden"
     >
       {/* Ambient glow */}
       <div
@@ -302,7 +302,7 @@ export default function Projects() {
 
       {/* Projects grid */}
       {!loading && !error && (
-        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 max-w-6xl w-full">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 max-w-6xl w-full overflow-x-auto">
           {projects.map((project, i) => (
             <ProjectCard key={project.id} project={project} index={i} />
           ))}

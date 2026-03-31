@@ -49,7 +49,7 @@ export default function Contact() {
     <>
       <section
         id="contact"
-        className="relative min-h-screen flex flex-col items-center justify-center px-4 py-24 overflow-hidden"
+        className="relative min-h-screen flex flex-col items-center justify-center px-6 py-20 sm:px-8 sm:py-32 overflow-hidden"
       >
         {/* Ambient glow */}
         <div
@@ -111,7 +111,7 @@ export default function Contact() {
             transition={{ duration: 0.6 }}
           >
             <TerminalWindow title="~/filbert/contact — reach-out">
-              <div className="p-4 sm:p-6" style={{ fontFamily: "var(--font-mono)" }}>
+              <div className="p-5 sm:p-8" style={{ fontFamily: "var(--font-mono)" }}>
                 {/* Intro lines */}
                 <div className="mb-6 space-y-1.5">
                   <div className="text-xs" style={{ color: "var(--text-dim)" }}>

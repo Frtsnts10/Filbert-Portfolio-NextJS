@@ -86,7 +86,7 @@ export default function Languages() {
   return (
     <section
       id="languages"
-      className="relative min-h-screen flex flex-col items-center justify-center px-4 py-24 overflow-hidden"
+      className="relative min-h-screen flex flex-col items-center justify-center px-6 py-20 sm:px-8 sm:py-32 overflow-hidden"
     >
       {/* Ambient glow */}
       <div
@@ -177,7 +177,7 @@ export default function Languages() {
       {/* Tech grid */}
       <motion.div
         layout
-        className="w-full max-w-4xl grid grid-cols-3 sm:grid-cols-4 md:grid-cols-5 lg:grid-cols-6 gap-3"
+        className="w-full max-w-4xl grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-4 sm:gap-6"
       >
         <AnimatePresence mode="popLayout">
           {visibleStack.map((tech, i) => {
@@ -194,7 +194,7 @@ export default function Languages() {
                 whileHover={{ y: -6, scale: 1.06 }}
                 onHoverStart={() => setHoveredTech(tech.name)}
                 onHoverEnd={() => setHoveredTech(null)}
-                className="group relative flex flex-col items-center gap-2 p-3 rounded-xl cursor-pointer transition-all"
+                className="group relative flex flex-col items-center gap-2 p-4 sm:p-5 rounded-xl cursor-pointer transition-all"
                 style={{
                   background: isHovered
                     ? `${tech.color}12`
