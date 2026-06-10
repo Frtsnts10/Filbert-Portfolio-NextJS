@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Space_Grotesk, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
+import { Toaster } from "react-hot-toast";
 
 const spaceGrotesk = Space_Grotesk({
   variable: "--font-display",
@@ -35,7 +36,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
       <body
         className={`${spaceGrotesk.variable} ${jetbrainsMono.variable} antialiased`}
         style={{ fontFamily: "var(--font-display)" }}
@@ -43,6 +44,20 @@ export default function RootLayout({
         {/* Persistent animated grid background */}
         <div className="grid-bg" aria-hidden="true" />
         {children}
+        <Toaster position="bottom-right" toastOptions={{
+          style: {
+            background: '#1a1a1a',
+            color: '#fff',
+            border: '1px solid rgba(255,255,255,0.1)',
+            fontFamily: 'var(--font-mono)',
+          },
+          success: {
+            iconTheme: {
+              primary: '#2ed573',
+              secondary: '#1a1a1a',
+            },
+          },
+        }} />
       </body>
     </html>
   );

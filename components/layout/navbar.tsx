@@ -1,12 +1,8 @@
 "use client";
 
-import { useState, useEffect } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { useState, useEffect, useCallback } from "react";
+import { motion, AnimatePresence, animate } from "framer-motion";
 import { Menu, X } from "lucide-react";
-
-interface NavbarProps {
-  scrollToSection: (id: string) => void;
-}
 
 const navLinks = [
   { name: "about", id: "about" },
@@ -16,10 +12,22 @@ const navLinks = [
   { name: "contact", id: "contact" },
 ];
 
-export default function Navbar({ scrollToSection }: NavbarProps) {
+export default function Navbar() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [activeSection, setActiveSection] = useState("");
   const [scrolled, setScrolled] = useState(false);
+
+  const scrollToSection = useCallback((id: string) => {
+    const target = document.getElementById(id);
+    if (!target) return;
+    const targetY = target.getBoundingClientRect().top + window.scrollY;
+    const startY = window.scrollY;
+    animate(startY, targetY, {
+      duration: 0.9,
+      ease: "easeInOut",
+      onUpdate: (latest) => window.scrollTo(0, latest),
+    });
+  }, []);
 
   useEffect(() => {
     const handleScroll = () => {

@@ -1,9 +1,9 @@
 "use client";
 
-import { useState, useCallback } from "react";
+import { useState } from "react";
 import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
-import TerminalWindow from "../components/terminal-window";
+import TerminalWindow from "../ui/terminal-window";
 
 const tabs = [
   {
@@ -59,21 +59,30 @@ const tabs = [
 
 type TabId = (typeof tabs)[number]["id"];
 
-const stats = [
+export const DEFAULT_STATS = [
   { label: "Years Exp", value: "4+" },
   { label: "Projects", value: "20+" },
   { label: "Technologies", value: "15+" },
 ];
 
-export default function AboutMe() {
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+export default function AboutMe({ data }: { data?: any }) {
+  const activeName = data?.name || "Filbert";
+  const activeTitle = data?.title || "Full-Stack Developer";
+  const activeLocation = data?.location || "📍 Jakarta, Indonesia";
+  const activeBio = data?.bio || "Passionate Front-End Developer and Software Engineer. Currently working as a freelancer and part-time software engineer. I specialize in creating seamless user experiences while bridging technical and creative solutions.";
+  const activeStats = data?.stats?.length > 0 ? data.stats : DEFAULT_STATS;
+
   const [activeTab, setActiveTab] = useState<TabId>("education");
 
   const currentTab = tabs.find((t) => t.id === activeTab)!;
 
-  const cycleTab = useCallback(() => {
-    const idx = tabs.findIndex((t) => t.id === activeTab);
-    setActiveTab(tabs[(idx + 1) % tabs.length].id);
-  }, [activeTab]);
+  const cycleTab = () => {
+    setActiveTab((current) => {
+      const idx = tabs.findIndex((t) => t.id === current);
+      return tabs[(idx + 1) % tabs.length].id;
+    });
+  };
 
   return (
     <section
@@ -208,19 +217,19 @@ export default function AboutMe() {
                     className="text-xl font-bold mb-0.5"
                     style={{ fontFamily: "var(--font-display)", color: "var(--text-primary)" }}
                   >
-                    Filbert
+                    {activeName}
                   </h3>
                   <div
                     className="text-xs mb-1"
                     style={{ fontFamily: "var(--font-mono)", color: "var(--accent-green)" }}
                   >
-                    Full-Stack Developer
+                    {activeTitle}
                   </div>
                   <div
                     className="text-xs"
                     style={{ color: "var(--text-muted)" }}
                   >
-                    📍 Jakarta, Indonesia
+                    {activeLocation}
                   </div>
                 </div>
               </div>
@@ -230,15 +239,12 @@ export default function AboutMe() {
                 className="text-sm leading-relaxed mb-5"
                 style={{ color: "rgba(232,244,248,0.65)" }}
               >
-                Passionate Front-End Developer and Software Engineer. Currently
-                working as a freelancer and part-time software engineer. I
-                specialize in creating seamless user experiences while bridging
-                technical and creative solutions.
+                {activeBio}
               </p>
 
               {/* Stats */}
               <div className="grid grid-cols-3 gap-4 sm:gap-6 mb-5">
-                {stats.map((stat) => (
+                {activeStats.map((stat: any) => (
                   <div
                     key={stat.label}
                     className="text-left rounded-xl p-4 sm:p-5"

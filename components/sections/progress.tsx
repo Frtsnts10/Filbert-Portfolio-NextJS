@@ -2,7 +2,8 @@
 
 import { useState, useEffect, Suspense } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Github, AlertCircle, GitBranch, Eye, ExternalLink } from "lucide-react";
+import { AlertCircle, GitBranch, Eye, ExternalLink } from "lucide-react";
+import { FaGithub } from "react-icons/fa";
 
 interface GithubRepo {
   name: string;
@@ -69,6 +70,7 @@ function ProjectsProgressContent() {
   const [hasMounted, setHasMounted] = useState(false);
 
   useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     setHasMounted(true);
     let cancelled = false;
 
@@ -112,6 +114,7 @@ function ProjectsProgressContent() {
             const issues = await issuesRes.json();
             const prCount = Array.isArray(prs) ? prs.length : 0;
             const issueCount = Array.isArray(issues)
+              // eslint-disable-next-line @typescript-eslint/no-explicit-any
               ? issues.filter((i: any) => !i.pull_request).length
               : 0;
             if (prCount > 0 || issueCount > 0) result.push({ repo, prCount, issueCount });
@@ -119,7 +122,7 @@ function ProjectsProgressContent() {
         }
 
         if (!cancelled) setProjects(result.slice(0, 4));
-      } catch (e) {
+      } catch {
         if (!cancelled) setError("Unable to reach GitHub API");
       } finally {
         if (!cancelled) setLoading(false);
@@ -232,7 +235,7 @@ function ProjectsProgressContent() {
                       background: "rgba(0,0,0,0.2)",
                     }}
                   >
-                    <Github size={13} style={{ color: "var(--text-muted)" }} />
+                    <FaGithub size={20} style={{ color: "var(--accent-green)" }} />
                     <span
                       className="text-xs flex-1 truncate"
                       style={{ fontFamily: "var(--font-mono)", color: "var(--text-muted)" }}

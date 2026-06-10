@@ -2,9 +2,10 @@
 
 import { useState, useCallback, useEffect, useRef } from "react";
 import { animate, motion, AnimatePresence } from "framer-motion";
-import TerminalWindow from "../components/terminal-window";
+import TerminalWindow from "../ui/terminal-window";
+import { trackClick } from "@/components/ui/tracker";
 
-const roles: string[] = [
+export const DEFAULT_ROLES: string[] = [
   "Web Developer",
   "Next.js Enthusiast",
   "UI/UX Builder",
@@ -16,7 +17,21 @@ const TYPING_SPEED = 60;
 const ERASING_SPEED = 35;
 const PAUSE_DELAY = 2200;
 
-export default function Hero() {
+const bootSequence = [
+  "[ OK ] Loaded system.portfolio",
+  "[ OK ] Started developer.service",
+  "[ OK ] Mounting skills...",
+  "[ OK ] All systems operational",
+  "─────────────────────────────────",
+  "  Welcome to Filbert's Portfolio  ",
+  "─────────────────────────────────",
+];
+
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+export default function Hero({ data }: { data?: any }) {
+  const activeRoles = data?.roles?.length > 0 ? data.roles : DEFAULT_ROLES;
+  const activeBio = data?.bio || "Jakarta-based developer crafting beautiful, interactive web experiences. Passionate about clean code, stunning design, and solving real-world problems.";
+
   const [displayText, setDisplayText] = useState("");
   const [roleIndex, setRoleIndex] = useState(0);
   const [phase, setPhase] = useState<"typing" | "pausing" | "erasing">("typing");
@@ -24,18 +39,9 @@ export default function Hero() {
   const [hasMounted, setHasMounted] = useState(false);
   const timeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
-  const bootSequence = [
-    "[ OK ] Loaded system.portfolio",
-    "[ OK ] Started developer.service",
-    "[ OK ] Mounting skills...",
-    "[ OK ] All systems operational",
-    "─────────────────────────────────",
-    "  Welcome to Filbert's Portfolio  ",
-    "─────────────────────────────────",
-  ];
-
   // Mount sequence
   useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     setHasMounted(true);
     let cancelled = false;
     const runBoot = async () => {
@@ -50,7 +56,7 @@ export default function Hero() {
 
   // Typing animation
   useEffect(() => {
-    const currentRole = roles[roleIndex];
+    const currentRole = activeRoles[roleIndex];
 
     if (phase === "typing") {
       if (displayText.length < currentRole.length) {
@@ -68,15 +74,17 @@ export default function Hero() {
           setDisplayText(displayText.slice(0, -1));
         }, ERASING_SPEED);
       } else {
-        setRoleIndex((prev) => (prev + 1) % roles.length);
-        setPhase("typing");
+        timeoutRef.current = setTimeout(() => {
+          setRoleIndex((prev) => (prev + 1) % activeRoles.length);
+          setPhase("typing");
+        }, 0);
       }
     }
 
     return () => {
       if (timeoutRef.current) clearTimeout(timeoutRef.current);
     };
-  }, [displayText, phase, roleIndex]);
+  }, [displayText, phase, roleIndex, activeRoles]);
 
   const scrollToSection = useCallback((id: string) => {
     const target = document.getElementById(id);
@@ -225,9 +233,7 @@ export default function Hero() {
                     className="pl-2 text-sm sm:text-base leading-relaxed mb-6 max-w-xl"
                     style={{ color: "rgba(232,244,248,0.65)" }}
                   >
-                    Jakarta-based developer crafting beautiful, interactive web
-                    experiences. Passionate about clean code, stunning design, and
-                    solving real-world problems.
+                    {activeBio}
                   </p>
 
                   {/* CTA Buttons */}
@@ -236,7 +242,7 @@ export default function Hero() {
                       whileHover={{ scale: 1.04 }}
                       whileTap={{ scale: 0.96 }}
                       onClick={() => scrollToSection("projects")}
-                      className="flex items-center justify-start gap-2 px-4 sm:px-5 py-2.5 rounded-lg text-sm font-semibold transition-all"
+                      className="flex items-center justify-start gap-2 px-4 sm:px-5 py-2.5 rounded-lg text-sm font-semibold transition-all cursor-pointer"
                       style={{
                         fontFamily: "var(--font-mono)",
                         background: "rgba(0,255,136,0.12)",
@@ -254,7 +260,7 @@ export default function Hero() {
                       whileHover={{ scale: 1.04 }}
                       whileTap={{ scale: 0.96 }}
                       onClick={() => scrollToSection("contact")}
-                      className="flex items-center gap-2 px-5 py-2.5 rounded-lg text-sm font-semibold transition-all"
+                      className="flex items-center gap-2 px-5 py-2.5 rounded-lg text-sm font-semibold transition-all cursor-pointer"
                       style={{
                         fontFamily: "var(--font-mono)",
                         background: "rgba(0,212,255,0.08)",
@@ -273,7 +279,7 @@ export default function Hero() {
                       href="/assets/Resume.pdf"
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="flex items-center gap-2 px-5 py-2.5 rounded-lg text-sm font-semibold transition-all"
+                      className="flex items-center gap-2 px-5 py-2.5 rounded-lg text-sm font-semibold transition-all cursor-pointer"
                       style={{
                         fontFamily: "var(--font-mono)",
                         background: "rgba(255,255,255,0.04)",

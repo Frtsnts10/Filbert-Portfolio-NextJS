@@ -16,7 +16,9 @@ export async function GET() {
 
     // 3. Filter and format GitHub repos
     const githubProjects = repos.data
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any
       .filter((repo: any) => !repo.fork && repo.description)
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any
       .map((repo: any) => ({
         id: repo.id,
         name: repo.name,
@@ -31,8 +33,7 @@ export async function GET() {
 
     // 4. Sort by date
     const allProjects = githubProjects
-      .sort((a, b) => new Date(b.updated).getTime() - new Date(a.updated).getTime())
-      .slice(0, 15);
+      .sort((a, b) => new Date(b.updated).getTime() - new Date(a.updated).getTime());
 
     return NextResponse.json(allProjects);
   } catch (error) {

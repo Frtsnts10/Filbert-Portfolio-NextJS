@@ -1,8 +1,10 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import { motion, AnimatePresence } from "framer-motion";
-import { Github, ExternalLink, Star, GitBranch } from "lucide-react";
+import { motion } from "framer-motion";
+import { ExternalLink, Star } from "lucide-react";
+import { FaGithub as Github } from "react-icons/fa";
+import { getProjects } from "@/features/dashboard/actions";
 
 interface Project {
   id: string | number;
@@ -195,11 +197,12 @@ export default function Projects() {
   useEffect(() => {
     const fetchProjects = async () => {
       try {
-        const res = await fetch("/api/github");
-        if (!res.ok) throw new Error();
-        const data = await res.json();
-        setProjects(data);
-      } catch {
+        const allProjects = await getProjects();
+        // Only show visible projects, sorted by order_index
+        const visibleProjects = allProjects.filter((p) => p.is_visible);
+        setProjects(visibleProjects);
+      } catch (err) {
+        console.error(err);
         setError(true);
       } finally {
         setLoading(false);
@@ -333,7 +336,7 @@ export default function Projects() {
             }}
             id="view-all-repos-btn"
           >
-            <Github size={16} />
+            <Github size={18} />
             gh repo list --all
           </motion.a>
         </motion.div>

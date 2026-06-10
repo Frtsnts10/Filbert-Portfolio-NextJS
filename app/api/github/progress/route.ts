@@ -14,6 +14,7 @@ export async function GET() {
       type: "owner",
     });
 
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
     const recentRepos = repos.data.filter((repo: any) => {
       if (!repo.pushed_at) return false;
       const pushedDate = new Date(repo.pushed_at);
@@ -34,6 +35,7 @@ export async function GET() {
         ]);
 
         const prCount = prs.data.length;
+        // eslint-disable-next-line @typescript-eslint/no-explicit-any
         const issueCount = issues.data.filter((issue: any) => !issue.pull_request).length;
 
         if (prCount > 0 || issueCount > 0) {

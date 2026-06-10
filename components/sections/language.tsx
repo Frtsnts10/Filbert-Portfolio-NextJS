@@ -12,7 +12,7 @@ interface Tech {
   icon: string;
 }
 
-const techStack: Tech[] = [
+export const DEFAULT_TECHSTACK: Tech[] = [
   { name: "TypeScript", color: "#3178c6", category: ["frontend", "backend"], icon: "TS" },
   { name: "JavaScript", color: "#f1e05a", category: ["frontend", "backend"], icon: "JS" },
   { name: "React", color: "#61dafb", category: ["frontend"], icon: "⚛" },
@@ -44,7 +44,10 @@ const FALLBACK_LANGUAGES = [
   "HTML", "CSS", "Node.js", "Firebase",
 ];
 
-export default function Languages() {
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+export default function Languages({ data }: { data?: any }) {
+  const activeTechStack = data?.techStack?.length > 0 ? data.techStack : DEFAULT_TECHSTACK;
+
   const [activeCategory, setActiveCategory] = useState<Category>("all");
   const [hoveredTech, setHoveredTech] = useState<string | null>(null);
   const [loadedNames, setLoadedNames] = useState<string[]>([]);
@@ -67,6 +70,7 @@ export default function Languages() {
   }, []);
 
   useEffect(() => { 
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     setHasMounted(true);
     fetchLanguages(); 
   }, [fetchLanguages]);
@@ -80,8 +84,8 @@ export default function Languages() {
   // Merge API languages into stack (flag as loaded from github if found)
   const visibleStack =
     activeCategory === "all"
-      ? techStack
-      : techStack.filter((t) => t.category.includes(activeCategory as Exclude<Category, "all">));
+      ? activeTechStack
+      : activeTechStack.filter((t: Tech) => t.category.includes(activeCategory as Exclude<Category, "all">));
 
   return (
     <section
@@ -267,7 +271,7 @@ export default function Languages() {
         style={{ fontFamily: "var(--font-mono)", color: "var(--text-dim)" }}
       >
         <span style={{ color: "var(--accent-green)" }}>●</span>
-        {" "}= confirmed in GitHub repos &nbsp;|&nbsp; {techStack.length} technologies and counting
+        {" "}= confirmed in GitHub repos &nbsp;|&nbsp; {activeTechStack.length} technologies and counting
       </motion.p>
     </section>
   );

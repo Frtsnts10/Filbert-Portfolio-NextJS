@@ -4,9 +4,9 @@ import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { MapPin, Calendar } from "lucide-react";
 
-type ExpType = "Work" | "Internship";
+export type ExpType = "Work" | "Internship";
 
-const experiences = [
+export const DEFAULT_EXPERIENCES = [
   {
     id: "a8f3b",
     type: "Work" as ExpType,
@@ -143,11 +143,13 @@ const experiences = [
   },
 ];
 
-export default function Experience() {
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+export default function Experience({ data }: { data?: any }) {
   const [activeTab, setActiveTab] = useState<ExpType>("Work");
   const [expanded, setExpanded] = useState<string | null>(null);
 
-  const filtered = experiences.filter((e) => e.type === activeTab);
+  const activeExperiences = data?.experiences?.length > 0 ? data.experiences : DEFAULT_EXPERIENCES;
+  const filtered = activeExperiences.filter((e: any) => e.type === activeTab);
 
   return (
     <section
@@ -201,7 +203,7 @@ export default function Experience() {
           className="mt-3 text-sm max-w-xs mx-auto"
           style={{ fontFamily: "var(--font-mono)", color: "var(--text-muted)" }}
         >
-          git log --author="Filbert" --oneline
+          git log --author=&quot;Filbert&quot; --oneline
         </p>
       </motion.div>
 
@@ -254,7 +256,7 @@ export default function Experience() {
 
           <AnimatePresence mode="popLayout">
             <motion.div key={activeTab} className="space-y-4">
-              {filtered.map((exp, i) => {
+              {filtered.map((exp: any, i: number) => {
                 const isExpanded = expanded === exp.id;
                 return (
                   <motion.div
@@ -380,7 +382,7 @@ export default function Experience() {
                                 # key achievements
                               </div>
                               <ul className="space-y-1.5">
-                                {exp.achievements.map((a, j) => (
+                                {exp.achievements?.map((a: string, j: number) => (
                                   <li
                                     key={j}
                                     className="flex items-start gap-2 text-xs"

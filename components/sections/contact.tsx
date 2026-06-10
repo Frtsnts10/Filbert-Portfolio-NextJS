@@ -2,17 +2,19 @@
 
 import { useState, useEffect } from "react";
 import { motion } from "framer-motion";
-import { Github, Mail, Linkedin, ExternalLink } from "lucide-react";
-import TerminalWindow from "../components/terminal-window";
+import { Mail, ExternalLink } from "lucide-react";
+import { FaGithub, FaLinkedin } from "react-icons/fa";
+import TerminalWindow from "../ui/terminal-window";
+import { trackClick } from "@/components/ui/tracker";
 
-const socials = [
+export const DEFAULT_SOCIALS = [
   {
     id: "github",
     name: "GitHub",
     handle: "Frtsnts10",
     command: "open github.com/Frtsnts10",
     href: "https://github.com/Frtsnts10",
-    icon: Github,
+    icon: FaGithub,
     color: "#e8f4f8",
     hoverColor: "#ffffff",
     description: "My open source projects",
@@ -34,19 +36,28 @@ const socials = [
     handle: "/in/filbert",
     command: "open linkedin.com/in/filbert",
     href: "https://linkedin.com",
-    icon: Linkedin,
+    icon: FaLinkedin,
     color: "#00d4ff",
     hoverColor: "#00b8d9",
     description: "Professional network",
   },
 ];
 
-export default function Contact() {
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+export default function Contact({ data }: { data?: any }) {
   const [hoveredId, setHoveredId] = useState<string | null>(null);
-  const [typedCommand, setTypedCommand] = useState("");
   const [hasMounted, setHasMounted] = useState(false);
 
+  const activeSocials = data?.socials?.length > 0 ? data.socials : DEFAULT_SOCIALS;
+
+  const getIcon = (name: string) => {
+    if (name.toLowerCase().includes("github")) return FaGithub;
+    if (name.toLowerCase().includes("linkedin")) return FaLinkedin;
+    return Mail;
+  };
+
   useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     setHasMounted(true);
   }, []);
 
@@ -103,7 +114,7 @@ export default function Contact() {
             className="mt-3 text-sm max-w-sm mx-auto"
             style={{ fontFamily: "var(--font-mono)", color: "var(--text-muted)" }}
           >
-            I'm always open to interesting projects and collaborations.
+            I&apos;m always open to interesting projects and collaborations.
           </p>
         </motion.div>
 
@@ -120,7 +131,7 @@ export default function Contact() {
                 {/* Intro lines */}
                 <div className="mb-6 space-y-1.5">
                   <div className="text-xs" style={{ color: "var(--text-dim)" }}>
-                    # Choose how you'd like to connect
+                    # Choose how you&apos;d like to connect
                   </div>
                   <div className="text-xs" style={{ color: "var(--text-dim)" }}>
                     # All channels are monitored regularly
@@ -129,12 +140,13 @@ export default function Contact() {
 
                 {/* Social links as terminal commands */}
                 <div className="space-y-3">
-                  {socials.map((social, i) => {
-                    const Icon = social.icon;
-                    const isHovered = hoveredId === social.id;
+                  {activeSocials.map((social: any, i: number) => {
+                    const Icon = social.icon || getIcon(social.name);
+                    const socialId = social.id || social.name;
+                    const isHovered = hoveredId === socialId;
                     return (
                       <motion.a
-                        key={social.id}
+                        key={socialId}
                         href={social.href}
                         target="_blank"
                         rel="noopener noreferrer"
@@ -143,7 +155,7 @@ export default function Contact() {
                         viewport={{ once: true }}
                         transition={{ delay: i * 0.1 }}
                         whileHover={{ x: 4 }}
-                        onHoverStart={() => setHoveredId(social.id)}
+                        onHoverStart={() => setHoveredId(socialId)}
                         onHoverEnd={() => setHoveredId(null)}
                         className="flex items-center gap-3 sm:gap-4 p-3 sm:p-4 rounded-xl transition-all duration-200 cursor-pointer group"
                         style={{
