@@ -4,7 +4,7 @@ import { useState, useEffect } from "react";
 import { motion } from "framer-motion";
 import { ExternalLink, Star } from "lucide-react";
 import { FaGithub as Github } from "react-icons/fa";
-import { getProjects } from "@/features/dashboard/actions";
+import { getProjects } from "@/app/dashboard/actions";
 
 interface Project {
   id: string | number;

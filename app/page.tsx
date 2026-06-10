@@ -1,7 +1,7 @@
 import dynamic from "next/dynamic";
 import Navbar from "@/components/layout/navbar";
 import Tracker from "@/components/ui/tracker";
-import { getSections } from "@/features/dashboard/actions";
+import { getSections } from "@/app/dashboard/actions";
 
 // Critical sections — loaded immediately
 import Hero from "@/components/sections/hero";
