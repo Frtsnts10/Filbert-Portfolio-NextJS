@@ -32,7 +32,7 @@ export default function DashboardPage() {
 
   const handleSignOut = async () => {
     await signOut(auth);
-    router.push("/");
+    router.push("/login");
   };
 
   if (loading) {
