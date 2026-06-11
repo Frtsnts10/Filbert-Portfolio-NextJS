@@ -42,7 +42,7 @@ export default function LoginPage() {
         toast.success("Successfully signed in!");
       }
       router.push("/dashboard");
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+     
     } catch (err: any) {
       toast.error(err.message || "Authentication failed");
       setError(err.message || "Authentication failed");
@@ -60,7 +60,7 @@ export default function LoginPage() {
       await signInWithPopup(auth, provider);
       toast.success("Successfully signed in with Google!");
       router.push("/dashboard");
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+     
     } catch (err: any) {
       console.error("Google Auth Error:", err);
       if (err.code === "auth/popup-closed-by-user") {

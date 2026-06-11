@@ -13,7 +13,7 @@ export async function getProjects() {
       const q = query(collection(db, "projects"), orderBy("order_index", "asc"));
       const snapshot = await getDocs(q);
       
-      // eslint-disable-next-line @typescript-eslint/no-explicit-any
+       
       return snapshot.docs.map((doc: any) => ({
         id: doc.id,
         ...doc.data()
@@ -31,7 +31,7 @@ export async function getSections() {
 
     try {
       const snapshot = await getDocs(collection(db, "sections"));
-      // eslint-disable-next-line @typescript-eslint/no-explicit-any
+       
       return snapshot.docs.map((doc: any) => ({
         id: doc.id,
         ...doc.data()

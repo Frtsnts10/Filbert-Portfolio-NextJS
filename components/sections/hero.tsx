@@ -27,7 +27,7 @@ const bootSequence = [
   "─────────────────────────────────",
 ];
 
-// eslint-disable-next-line @typescript-eslint/no-explicit-any
+ 
 export default function Hero({ data }: { data?: any }) {
   const activeRoles = data?.roles?.length > 0 ? data.roles : DEFAULT_ROLES;
   const activeBio = data?.bio || "Jakarta-based developer crafting beautiful, interactive web experiences. Passionate about clean code, stunning design, and solving real-world problems.";
@@ -41,7 +41,7 @@ export default function Hero({ data }: { data?: any }) {
 
   // Mount sequence
   useEffect(() => {
-    // eslint-disable-next-line react-hooks/set-state-in-effect
+     
     setHasMounted(true);
     let cancelled = false;
     const runBoot = async () => {

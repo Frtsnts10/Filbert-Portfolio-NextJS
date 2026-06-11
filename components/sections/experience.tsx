@@ -143,7 +143,7 @@ export const DEFAULT_EXPERIENCES = [
   },
 ];
 
-// eslint-disable-next-line @typescript-eslint/no-explicit-any
+ 
 export default function Experience({ data }: { data?: any }) {
   const [activeTab, setActiveTab] = useState<ExpType>("Work");
   const [expanded, setExpanded] = useState<string | null>(null);
@@ -246,7 +246,7 @@ export default function Experience({ data }: { data?: any }) {
         </motion.div>
 
         {/* Git log timeline */}
-        <div className="relative">
+        <div className="relative max-h-[500px] overflow-y-auto pr-2" style={{ scrollbarWidth: 'thin', scrollbarColor: 'rgba(0,255,136,0.3) transparent' }}>
           {/* Vertical line */}
           <div
             className="absolute left-4 sm:left-6 top-0 bottom-0 w-px"

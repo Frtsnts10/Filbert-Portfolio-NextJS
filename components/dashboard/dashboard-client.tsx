@@ -15,7 +15,7 @@ import { ExperienceTab } from "./ExperienceTab";
 import { LanguageTab } from "./LanguageTab";
 import { ContactTab } from "./ContactTab";
 
-// eslint-disable-next-line @typescript-eslint/no-explicit-any
+ 
 export default function DashboardClient({ initialProjects, initialSections }: { initialProjects: any[], initialSections: any[] }) {
   const [projects, setProjects] = useState(initialProjects);
   const [sections, setSections] = useState(initialSections);
@@ -98,7 +98,7 @@ export default function DashboardClient({ initialProjects, initialSections }: { 
     }
   };
 
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+   
   const saveSectionData = async (sectionId: string, data: any) => {
     setLoadingId(`save-${sectionId}`);
     
@@ -208,7 +208,7 @@ export default function DashboardClient({ initialProjects, initialSections }: { 
       </aside>
 
       {/* Main Content Area */}
-      <div className="flex-1 min-w-0">
+      <div className="flex-1 min-w-0 flex flex-col overflow-hidden">
         {activeTab === "Home" && (
           <AnalyticsTab metrics={metrics} loadingMetrics={loadingMetrics} />
         )}
@@ -225,8 +225,8 @@ export default function DashboardClient({ initialProjects, initialSections }: { 
         )}
 
         {["hero", "about", "experience", "language", "contact"].includes(activeTab) && (
-          <div className="space-y-8">
-            <div className="flex justify-between items-center">
+          <div className="flex flex-col h-full overflow-hidden">
+            <div className="flex justify-between items-center flex-shrink-0 mb-6">
               <h2 className="text-xl font-bold flex items-center gap-2 capitalize">
                 <span className="w-2 h-2 rounded-full bg-[var(--accent-green)]"></span>
                 {activeTab} Section Content
@@ -246,11 +246,13 @@ export default function DashboardClient({ initialProjects, initialSections }: { 
               </button>
             </div>
 
-            {activeTab === "hero" && <HeroTab sectionData={activeSectionData} onSave={saveSectionData} isLoading={loadingId === "save-hero"} />}
-            {activeTab === "about" && <AboutTab sectionData={activeSectionData} onSave={saveSectionData} isLoading={loadingId === "save-about"} />}
-            {activeTab === "experience" && <ExperienceTab sectionData={activeSectionData} onSave={saveSectionData} isLoading={loadingId === "save-experience"} />}
-            {activeTab === "language" && <LanguageTab sectionData={activeSectionData} onSave={saveSectionData} isLoading={loadingId === "save-language"} />}
-            {activeTab === "contact" && <ContactTab sectionData={activeSectionData} onSave={saveSectionData} isLoading={loadingId === "save-contact"} />}
+            <div className="flex-1 overflow-hidden pb-4">
+              {activeTab === "hero" && <HeroTab sectionData={activeSectionData} onSave={saveSectionData} isLoading={loadingId === "save-hero"} />}
+              {activeTab === "about" && <AboutTab sectionData={activeSectionData} onSave={saveSectionData} isLoading={loadingId === "save-about"} />}
+              {activeTab === "experience" && <ExperienceTab sectionData={activeSectionData} onSave={saveSectionData} isLoading={loadingId === "save-experience"} />}
+              {activeTab === "language" && <LanguageTab sectionData={activeSectionData} onSave={saveSectionData} isLoading={loadingId === "save-language"} />}
+              {activeTab === "contact" && <ContactTab sectionData={activeSectionData} onSave={saveSectionData} isLoading={loadingId === "save-contact"} />}
+            </div>
           </div>
         )}
       </div>

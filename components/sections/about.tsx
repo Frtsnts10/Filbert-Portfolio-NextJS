@@ -65,7 +65,7 @@ export const DEFAULT_STATS = [
   { label: "Technologies", value: "15+" },
 ];
 
-// eslint-disable-next-line @typescript-eslint/no-explicit-any
+ 
 export default function AboutMe({ data }: { data?: any }) {
   const activeName = data?.name || "Filbert";
   const activeTitle = data?.title || "Full-Stack Developer";
@@ -138,16 +138,17 @@ export default function AboutMe({ data }: { data?: any }) {
         </h2>
       </motion.div>
 
-      <div className="w-full max-w-5xl grid grid-cols-1 lg:grid-cols-2 gap-8 items-start">
+      <div className="w-full max-w-5xl grid grid-cols-1 lg:grid-cols-2 gap-8 items-stretch">
         {/* Left — Developer ID Card */}
         <motion.div
           initial={{ opacity: 0, x: -24 }}
           whileInView={{ opacity: 1, x: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6 }}
+          className="h-full"
         >
           <div
-            className="rounded-2xl overflow-hidden"
+            className="rounded-2xl overflow-hidden h-full flex flex-col"
             style={{
               background: "rgba(15, 15, 30, 0.9)",
               border: "1px solid rgba(0,255,136,0.12)",
@@ -172,7 +173,7 @@ export default function AboutMe({ data }: { data?: any }) {
             </div>
 
             {/* Avatar + name */}
-            <div className="p-5 sm:p-6">
+            <div className="p-5 sm:p-6 flex-1 flex flex-col">
               <div className="flex items-center gap-4 mb-6">
                 <div className="relative flex-shrink-0">
                   <div
@@ -193,8 +194,8 @@ export default function AboutMe({ data }: { data?: any }) {
                     }}
                   >
                     <Image
-                      src="/assets/user1.jpg"
-                      alt="Filbert"
+                      src={data?.avatarUrl || "/assets/user1.jpg"}
+                      alt={activeName}
                       width={80}
                       height={80}
                       priority
@@ -274,7 +275,7 @@ export default function AboutMe({ data }: { data?: any }) {
 
               {/* Status badge */}
               <div
-                className="flex items-center gap-2 px-3 py-2 rounded-lg w-full justify-center"
+                className="flex items-center gap-2 px-3 py-2 rounded-lg w-full justify-center mt-auto"
                 style={{
                   background: "rgba(0,255,136,0.07)",
                   border: "1px solid rgba(0,255,136,0.15)",
@@ -304,8 +305,9 @@ export default function AboutMe({ data }: { data?: any }) {
           whileInView={{ opacity: 1, x: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6, delay: 0.1 }}
+          className="h-full"
         >
-          <TerminalWindow title="~/filbert/about">
+          <TerminalWindow title="~/filbert/about" className="h-full flex flex-col">
             {/* Tab bar */}
             <div
               className="flex overflow-x-auto no-scrollbar"

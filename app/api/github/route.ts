@@ -16,9 +16,9 @@ export async function GET() {
 
     // 3. Filter and format GitHub repos
     const githubProjects = repos.data
-      // eslint-disable-next-line @typescript-eslint/no-explicit-any
+       
       .filter((repo: any) => !repo.fork && repo.description)
-      // eslint-disable-next-line @typescript-eslint/no-explicit-any
+       
       .map((repo: any) => ({
         id: repo.id,
         name: repo.name,

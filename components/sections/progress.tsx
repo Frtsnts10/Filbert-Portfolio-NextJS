@@ -70,7 +70,7 @@ function ProjectsProgressContent() {
   const [hasMounted, setHasMounted] = useState(false);
 
   useEffect(() => {
-    // eslint-disable-next-line react-hooks/set-state-in-effect
+     
     setHasMounted(true);
     let cancelled = false;
 
@@ -114,7 +114,7 @@ function ProjectsProgressContent() {
             const issues = await issuesRes.json();
             const prCount = Array.isArray(prs) ? prs.length : 0;
             const issueCount = Array.isArray(issues)
-              // eslint-disable-next-line @typescript-eslint/no-explicit-any
+               
               ? issues.filter((i: any) => !i.pull_request).length
               : 0;
             if (prCount > 0 || issueCount > 0) result.push({ repo, prCount, issueCount });

@@ -44,7 +44,7 @@ const FALLBACK_LANGUAGES = [
   "HTML", "CSS", "Node.js", "Firebase",
 ];
 
-// eslint-disable-next-line @typescript-eslint/no-explicit-any
+ 
 export default function Languages({ data }: { data?: any }) {
   const activeTechStack = data?.techStack?.length > 0 ? data.techStack : DEFAULT_TECHSTACK;
 
@@ -70,7 +70,7 @@ export default function Languages({ data }: { data?: any }) {
   }, []);
 
   useEffect(() => { 
-    // eslint-disable-next-line react-hooks/set-state-in-effect
+     
     setHasMounted(true);
     fetchLanguages(); 
   }, [fetchLanguages]);

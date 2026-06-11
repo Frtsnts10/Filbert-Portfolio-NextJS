@@ -43,7 +43,7 @@ export const DEFAULT_SOCIALS = [
   },
 ];
 
-// eslint-disable-next-line @typescript-eslint/no-explicit-any
+ 
 export default function Contact({ data }: { data?: any }) {
   const [hoveredId, setHoveredId] = useState<string | null>(null);
   const [hasMounted, setHasMounted] = useState(false);
@@ -57,7 +57,7 @@ export default function Contact({ data }: { data?: any }) {
   };
 
   useEffect(() => {
-    // eslint-disable-next-line react-hooks/set-state-in-effect
+     
     setHasMounted(true);
   }, []);
 

@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { Trash2, Plus, Save } from "lucide-react";
 import { Input, Select, ListBox, Label } from "@heroui/react";
 import { DEFAULT_TECHSTACK } from "@/components/sections/language";
@@ -15,6 +15,13 @@ export function LanguageTab({ sectionData, onSave, isLoading }: LanguageTabProps
   });
   const [currentPage, setCurrentPage] = useState(1);
   const itemsPerPage = 6;
+  const scrollRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (scrollRef.current) {
+      scrollRef.current.scrollTop = 0;
+    }
+  }, [currentPage]);
 
   useEffect(() => {
     if (sectionData) {
@@ -31,7 +38,8 @@ export function LanguageTab({ sectionData, onSave, isLoading }: LanguageTabProps
   const currentTechStack = (form.techStack || []).slice(startIndex, startIndex + itemsPerPage);
 
   return (
-    <div className="space-y-6">
+    <div className="flex flex-col h-full space-y-6">
+      <div ref={scrollRef} className="flex-1 overflow-y-auto space-y-6 pr-2 no-scrollbar">
       {currentTechStack.map((tech: any, idx: number) => {
         const actualIdx = startIndex + idx;
         return (
@@ -87,15 +95,16 @@ export function LanguageTab({ sectionData, onSave, isLoading }: LanguageTabProps
             </div>
             <div className="flex flex-col">
               <Label className="block text-sm font-medium text-white/60 mb-1">Categories</Label>
-              {/* @ts-ignore */}
               <Select
-                selectionMode="multiple"
-                selectedKeys={new Set(tech.category)}
-                onSelectionChange={(keys: any) => {
-                  const newTech = [...form.techStack];
-                  newTech[actualIdx].category = Array.from(keys as Set<string>);
-                  setForm({ ...form, techStack: newTech });
-                }}
+                {...({
+                  selectionMode: "multiple",
+                  selectedKeys: new Set(tech.category),
+                  onSelectionChange: (keys: any) => {
+                    const newTech = [...form.techStack];
+                    newTech[actualIdx].category = Array.from(keys as Set<string>);
+                    setForm({ ...form, techStack: newTech });
+                  }
+                } as any)}
                 className="w-full"
               >
                 <Select.Trigger className="w-full bg-black/40 border border-white/10 rounded-lg px-3 py-2 text-sm text-white text-left data-[hover=true]:border-[var(--accent-green)]/50 data-[focus=true]:border-[var(--accent-green)]">
@@ -114,9 +123,10 @@ export function LanguageTab({ sectionData, onSave, isLoading }: LanguageTabProps
         </div>
         );
       })}
+      </div>
       
       {totalPages > 1 && (
-        <div className="flex justify-center items-center gap-4 py-2">
+        <div className="flex justify-center items-center gap-4 py-2 flex-shrink-0">
           <button
             onClick={() => setCurrentPage(p => Math.max(1, p - 1))}
             disabled={currentPage === 1}
@@ -135,7 +145,7 @@ export function LanguageTab({ sectionData, onSave, isLoading }: LanguageTabProps
         </div>
       )}
       
-      <div className="flex justify-between items-center pt-4">
+      <div className="flex justify-between items-center pt-4 flex-shrink-0 border-t border-white/5">
         <button
           onClick={() => {
             const newTech = { name: "New Tech", icon: "SiNew", color: "#ffffff", category: ["frontend"] };

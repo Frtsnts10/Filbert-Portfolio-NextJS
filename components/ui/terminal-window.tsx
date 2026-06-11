@@ -42,7 +42,7 @@ export default function TerminalWindow({
       </div>
 
       {/* Content */}
-      <div className="relative">{children}</div>
+      <div className="relative flex-1">{children}</div>
     </div>
   );
 }

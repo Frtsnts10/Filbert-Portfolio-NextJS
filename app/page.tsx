@@ -1,4 +1,4 @@
-import dynamic from "next/dynamic";
+import nextDynamic from "next/dynamic";
 import Navbar from "@/components/layout/navbar";
 import Tracker from "@/components/ui/tracker";
 import { getSections } from "@/app/dashboard/actions";
@@ -7,7 +7,7 @@ import { getSections } from "@/app/dashboard/actions";
 import Hero from "@/components/sections/hero";
 
 // Lazy-loaded sections
-const AboutMe = dynamic(() => import("@/components/sections/about"), {
+const AboutMe = nextDynamic(() => import("@/components/sections/about"), {
   loading: () => (
     <div className="min-h-screen flex items-center justify-center" style={{ color: "var(--text-dim)", fontFamily: "var(--font-mono)", fontSize: "0.85rem" }}>
       $ loading section...
@@ -15,7 +15,7 @@ const AboutMe = dynamic(() => import("@/components/sections/about"), {
   ),
 });
 
-const Experience = dynamic(() => import("@/components/sections/experience"), {
+const Experience = nextDynamic(() => import("@/components/sections/experience"), {
   loading: () => (
     <div className="min-h-screen flex items-center justify-center" style={{ color: "var(--text-dim)", fontFamily: "var(--font-mono)", fontSize: "0.85rem" }}>
       $ loading section...
@@ -23,7 +23,7 @@ const Experience = dynamic(() => import("@/components/sections/experience"), {
   ),
 });
 
-const Languages = dynamic(() => import("@/components/sections/language"), {
+const Languages = nextDynamic(() => import("@/components/sections/language"), {
   loading: () => (
     <div className="min-h-screen flex items-center justify-center" style={{ color: "var(--text-dim)", fontFamily: "var(--font-mono)", fontSize: "0.85rem" }}>
       $ loading section...
@@ -31,7 +31,7 @@ const Languages = dynamic(() => import("@/components/sections/language"), {
   ),
 });
 
-const Projects = dynamic(() => import("@/components/sections/project"), {
+const Projects = nextDynamic(() => import("@/components/sections/project"), {
   loading: () => (
     <div className="min-h-screen flex items-center justify-center" style={{ color: "var(--text-dim)", fontFamily: "var(--font-mono)", fontSize: "0.85rem" }}>
       $ loading section...
@@ -39,7 +39,7 @@ const Projects = dynamic(() => import("@/components/sections/project"), {
   ),
 });
 
-const ProjectsProgress = dynamic(() => import("@/components/sections/progress"), {
+const ProjectsProgress = nextDynamic(() => import("@/components/sections/progress"), {
   loading: () => (
     <div className="min-h-screen flex items-center justify-center" style={{ color: "var(--text-dim)", fontFamily: "var(--font-mono)", fontSize: "0.85rem" }}>
       $ loading section...
@@ -47,27 +47,30 @@ const ProjectsProgress = dynamic(() => import("@/components/sections/progress"),
   ),
 });
 
-const Contact = dynamic(() => import("@/components/sections/contact"), {
+const Contact = nextDynamic(() => import("@/components/sections/contact"), {
   loading: () => (
     <div className="min-h-screen flex items-center justify-center" style={{ color: "var(--text-dim)", fontFamily: "var(--font-mono)", fontSize: "0.85rem" }}>
       $ loading section...
     </div>
   ),
 });
+
+export const dynamic = "force-dynamic";
 
 export default async function Home() {
   const sections = await getSections();
   
   // Helper to get full section data
   const getSectionData = (id: string) => {
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+     
     return sections.find((s: any) => s.id === id) || null;
   };
 
-  // Helper to check visibility (default to true if not found in db)
+  // Helper to check visibility (default to true if not found in db or undefined)
   const isVisible = (id: string) => {
     const section = getSectionData(id);
-    return section ? section.is_visible : true;
+    if (!section || section.is_visible === undefined) return true;
+    return section.is_visible;
   };
 
   return (
