@@ -78,8 +78,10 @@ export function AboutTab({ sectionData, onSave, isLoading }: AboutTabProps) {
   }, [sectionData]);
 
   return (
-    <div className="bg-black/20 border border-white/5 rounded-2xl p-6 space-y-6">
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+    <div className="flex flex-col h-full space-y-6">
+      <div className="flex-1 overflow-y-auto pr-2 no-scrollbar">
+        <div className="bg-black/20 border border-white/5 rounded-2xl p-6 space-y-6">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
         <div>
           <label className="block text-sm font-medium text-white/60 mb-2">Display Name</label>
           <input
@@ -175,9 +177,11 @@ export function AboutTab({ sectionData, onSave, isLoading }: AboutTabProps) {
             ))}
           </div>
         </div>
+          </div>
+        </div>
       </div>
 
-      <div className="pt-4 border-t border-white/5 flex justify-end">
+      <div className="flex-shrink-0 flex justify-end">
         <button
           onClick={() => onSave("about", form)}
           disabled={isLoading}

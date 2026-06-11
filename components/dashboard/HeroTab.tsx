@@ -33,8 +33,10 @@ export function HeroTab({ sectionData, onSave, isLoading }: HeroTabProps) {
   };
 
   return (
-    <div className="bg-black/20 border border-white/5 rounded-2xl p-6 space-y-6">
-      <div>
+    <div className="flex flex-col h-full space-y-6">
+      <div className="flex-1 overflow-y-auto pr-2 no-scrollbar">
+        <div className="bg-black/20 border border-white/5 rounded-2xl p-6 space-y-6">
+          <div>
         <label className="block text-sm font-medium text-white/60 mb-2">Terminal Typewriter Roles</label>
         <DragDropContext onDragEnd={handleDragEnd}>
           <Droppable droppableId="roles-list">
@@ -98,9 +100,11 @@ export function HeroTab({ sectionData, onSave, isLoading }: HeroTabProps) {
           rows={3}
           className="w-full bg-black/40 border border-white/10 rounded-lg px-4 py-3 text-sm text-white focus:outline-none focus:border-[var(--accent-green)]"
         />
+          </div>
+        </div>
       </div>
 
-      <div className="pt-4 border-t border-white/5 flex justify-end">
+      <div className="flex-shrink-0 flex justify-end">
         <button
           onClick={() => onSave("hero", form)}
           disabled={isLoading}

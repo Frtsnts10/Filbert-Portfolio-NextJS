@@ -13,6 +13,7 @@ export function LanguageTab({ sectionData, onSave, isLoading }: LanguageTabProps
   const [form, setForm] = useState<{ techStack: any[] }>({
     techStack: DEFAULT_TECHSTACK
   });
+  const [openDropdownIdx, setOpenDropdownIdx] = useState<number | null>(null);
   const [currentPage, setCurrentPage] = useState(1);
   const itemsPerPage = 6;
   const scrollRef = useRef<HTMLDivElement>(null);
@@ -95,29 +96,67 @@ export function LanguageTab({ sectionData, onSave, isLoading }: LanguageTabProps
             </div>
             <div className="flex flex-col">
               <Label className="block text-sm font-medium text-white/60 mb-1">Categories</Label>
-              <Select
-                {...({
-                  selectionMode: "multiple",
-                  selectedKeys: new Set(tech.category),
-                  onSelectionChange: (keys: any) => {
-                    const newTech = [...form.techStack];
-                    newTech[actualIdx].category = Array.from(keys as Set<string>);
-                    setForm({ ...form, techStack: newTech });
-                  }
-                } as any)}
-                className="w-full"
-              >
-                <Select.Trigger className="w-full bg-black/40 border border-white/10 rounded-lg px-3 py-2 text-sm text-white text-left data-[hover=true]:border-[var(--accent-green)]/50 data-[focus=true]:border-[var(--accent-green)]">
-                  <Select.Value />
-                </Select.Trigger>
-                <Select.Popover className="bg-[#111] border border-white/10 rounded-xl overflow-hidden w-[var(--trigger-width)] min-w-[var(--trigger-width)]">
-                  <ListBox selectionMode="multiple" className="p-1">
-                    <ListBox.Item id="frontend" textValue="Frontend" className="text-white data-[hover=true]:bg-white/10 rounded-lg px-3 py-2">Frontend</ListBox.Item>
-                    <ListBox.Item id="backend" textValue="Backend" className="text-white data-[hover=true]:bg-white/10 rounded-lg px-3 py-2">Backend</ListBox.Item>
-                    <ListBox.Item id="tools" textValue="Tools" className="text-white data-[hover=true]:bg-white/10 rounded-lg px-3 py-2">Tools</ListBox.Item>
-                  </ListBox>
-                </Select.Popover>
-              </Select>
+              <div className="relative w-full">
+                <button
+                  type="button"
+                  onClick={() => setOpenDropdownIdx(openDropdownIdx === actualIdx ? null : actualIdx)}
+                  className="w-full bg-black/40 border border-white/10 rounded-lg px-3 py-2 text-sm text-white text-left hover:border-[var(--accent-green)]/50 focus:outline-none focus:border-[var(--accent-green)] flex items-center h-[38px] transition-colors"
+                >
+                  {tech.category && tech.category.length > 0
+                    ? <span className="truncate">{tech.category.map((c: string) => c.charAt(0).toUpperCase() + c.slice(1)).join(", ")}</span>
+                    : <span className="text-white/40 truncate">Select items</span>}
+                </button>
+                
+                {openDropdownIdx === actualIdx && (
+                  <>
+                    <div 
+                      className="fixed inset-0 z-40" 
+                      onClick={() => setOpenDropdownIdx(null)} 
+                    />
+                    <div className="absolute z-50 w-full mt-2 bg-[#111] border border-white/10 rounded-xl overflow-hidden shadow-2xl">
+                      <ListBox 
+                        selectionMode="multiple" 
+                        selectedKeys={new Set(tech.category)}
+                        onSelectionChange={(keys: any) => {
+                          const newTech = [...form.techStack];
+                          if (keys === "all") {
+                            newTech[actualIdx].category = ["frontend", "backend", "tools"];
+                          } else {
+                            newTech[actualIdx].category = Array.from(keys as Set<string>);
+                          }
+                          setForm({ ...form, techStack: newTech });
+                        }}
+                        className="p-1"
+                      >
+                        <ListBox.Item id="frontend" textValue="Frontend" className="text-white hover:bg-white/10 rounded-lg px-3 py-2 flex items-center justify-between cursor-pointer">
+                          {({ isSelected }) => (
+                            <>
+                              <span>Frontend</span>
+                              {isSelected && <span className="text-[var(--accent-green)] text-xs">✓</span>}
+                            </>
+                          )}
+                        </ListBox.Item>
+                        <ListBox.Item id="backend" textValue="Backend" className="text-white hover:bg-white/10 rounded-lg px-3 py-2 flex items-center justify-between cursor-pointer">
+                          {({ isSelected }) => (
+                            <>
+                              <span>Backend</span>
+                              {isSelected && <span className="text-[var(--accent-green)] text-xs">✓</span>}
+                            </>
+                          )}
+                        </ListBox.Item>
+                        <ListBox.Item id="tools" textValue="Tools" className="text-white hover:bg-white/10 rounded-lg px-3 py-2 flex items-center justify-between cursor-pointer">
+                          {({ isSelected }) => (
+                            <>
+                              <span>Tools</span>
+                              {isSelected && <span className="text-[var(--accent-green)] text-xs">✓</span>}
+                            </>
+                          )}
+                        </ListBox.Item>
+                      </ListBox>
+                    </div>
+                  </>
+                )}
+              </div>
             </div>
           </div>
         </div>

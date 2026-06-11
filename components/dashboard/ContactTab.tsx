@@ -35,8 +35,10 @@ export function ContactTab({ sectionData, onSave, isLoading }: ContactTabProps) 
   const currentSocials = (form.socials || []).slice(startIndex, startIndex + itemsPerPage);
 
   return (
-    <div className="bg-black/20 border border-white/5 rounded-2xl p-6 space-y-6">
-      <div>
+    <div className="flex flex-col h-full space-y-6">
+      <div className="flex-1 overflow-y-auto pr-2 no-scrollbar">
+        <div className="bg-black/20 border border-white/5 rounded-2xl p-6 space-y-6">
+          <div>
         <label className="block text-sm font-medium text-white/60 mb-4">Contact Links</label>
         <div className="space-y-4">
           {currentSocials.map((social: any, idx: number) => {
@@ -127,6 +129,11 @@ export function ContactTab({ sectionData, onSave, isLoading }: ContactTabProps) 
         >
           <Plus size={16} /> Add Link
         </button>
+      </div>
+      </div>
+      </div>
+
+      <div className="flex-shrink-0 flex justify-end">
         <button
           onClick={() => onSave("contact", form)}
           disabled={isLoading}
