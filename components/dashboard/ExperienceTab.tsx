@@ -13,6 +13,8 @@ export function ExperienceTab({ sectionData, onSave, isLoading }: ExperienceTabP
   const [form, setForm] = useState<any>({
     experiences: DEFAULT_EXPERIENCES
   });
+  const [currentPage, setCurrentPage] = useState(1);
+  const itemsPerPage = 3;
 
   useEffect(() => {
     if (sectionData) {
@@ -22,14 +24,24 @@ export function ExperienceTab({ sectionData, onSave, isLoading }: ExperienceTabP
     }
   }, [sectionData]);
 
+  const totalItems = form.experiences?.length || 0;
+  const totalPages = Math.max(1, Math.ceil(totalItems / itemsPerPage));
+  const startIndex = (currentPage - 1) * itemsPerPage;
+  const currentExperiences = (form.experiences || []).slice(startIndex, startIndex + itemsPerPage);
+
   return (
     <div className="space-y-6">
-      {(form.experiences || []).map((exp: any, idx: number) => (
-        <div key={idx} className="bg-black/20 border border-white/5 rounded-2xl p-6 space-y-4 relative group">
+      {currentExperiences.map((exp: any, idx: number) => {
+        const actualIdx = startIndex + idx;
+        return (
+        <div key={actualIdx} className="bg-black/20 border border-white/5 rounded-2xl p-6 space-y-4 relative group">
           <button
             onClick={() => {
-              const newExps = form.experiences.filter((_: any, i: number) => i !== idx);
+              const newExps = form.experiences.filter((_: any, i: number) => i !== actualIdx);
               setForm({ ...form, experiences: newExps });
+              if (newExps.length <= startIndex && currentPage > 1) {
+                setCurrentPage(prev => prev - 1);
+              }
             }}
             className="absolute top-4 right-4 p-2 text-red-400 hover:bg-red-500/10 rounded-lg opacity-0 group-hover:opacity-100 transition-opacity"
           >
@@ -42,7 +54,7 @@ export function ExperienceTab({ sectionData, onSave, isLoading }: ExperienceTabP
                 value={exp.company}
                 onChange={(e) => {
                   const newExps = [...form.experiences];
-                  newExps[idx].company = e.target.value;
+                  newExps[actualIdx].company = e.target.value;
                   setForm({ ...form, experiences: newExps });
                 }}
                 className="w-full bg-black/40 border border-white/10 rounded-lg px-3 py-2 text-sm text-white focus:outline-none focus:border-[var(--accent-green)] data-[hover=true]:border-[var(--accent-green)]/50"
@@ -54,7 +66,7 @@ export function ExperienceTab({ sectionData, onSave, isLoading }: ExperienceTabP
                 value={exp.position}
                 onChange={(e) => {
                   const newExps = [...form.experiences];
-                  newExps[idx].position = e.target.value;
+                  newExps[actualIdx].position = e.target.value;
                   setForm({ ...form, experiences: newExps });
                 }}
                 className="w-full bg-black/40 border border-white/10 rounded-lg px-3 py-2 text-sm text-white focus:outline-none focus:border-[var(--accent-green)] data-[hover=true]:border-[var(--accent-green)]/50"
@@ -66,7 +78,7 @@ export function ExperienceTab({ sectionData, onSave, isLoading }: ExperienceTabP
                 value={exp.period}
                 onChange={(e) => {
                   const newExps = [...form.experiences];
-                  newExps[idx].period = e.target.value;
+                  newExps[actualIdx].period = e.target.value;
                   setForm({ ...form, experiences: newExps });
                 }}
                 className="w-full bg-black/40 border border-white/10 rounded-lg px-3 py-2 text-sm text-white focus:outline-none focus:border-[var(--accent-green)] data-[hover=true]:border-[var(--accent-green)]/50"
@@ -78,7 +90,7 @@ export function ExperienceTab({ sectionData, onSave, isLoading }: ExperienceTabP
                 value={exp.location}
                 onChange={(e) => {
                   const newExps = [...form.experiences];
-                  newExps[idx].location = e.target.value;
+                  newExps[actualIdx].location = e.target.value;
                   setForm({ ...form, experiences: newExps });
                 }}
                 className="w-full bg-black/40 border border-white/10 rounded-lg px-3 py-2 text-sm text-white focus:outline-none focus:border-[var(--accent-green)] data-[hover=true]:border-[var(--accent-green)]/50"
@@ -87,18 +99,19 @@ export function ExperienceTab({ sectionData, onSave, isLoading }: ExperienceTabP
             <div className="flex flex-col">
               <Label className="block text-sm font-medium text-white/60 mb-1">Type</Label>
               <Select
-                selectedKeys={new Set([exp.type])}
-                onSelectionChange={(keys) => {
+                selectedKey={exp.type}
+                onSelectionChange={(key) => {
+                  if (!key) return;
                   const newExps = [...form.experiences];
-                  newExps[idx].type = Array.from(keys)[0] as "Work" | "Internship";
+                  newExps[actualIdx].type = key as "Work" | "Internship";
                   setForm({ ...form, experiences: newExps });
                 }}
                 className="w-full"
               >
-                <Select.Trigger className="w-full bg-black/40 border border-white/10 rounded-lg px-3 py-2 text-sm text-white data-[hover=true]:border-[var(--accent-green)]/50 data-[focus=true]:border-[var(--accent-green)]">
+                <Select.Trigger className="w-full bg-black/40 border border-white/10 rounded-lg px-3 py-2 text-sm text-white text-left data-[hover=true]:border-[var(--accent-green)]/50 data-[focus=true]:border-[var(--accent-green)]">
                   <Select.Value />
                 </Select.Trigger>
-                <Select.Popover className="bg-[#111] border border-white/10 rounded-xl overflow-hidden">
+                <Select.Popover className="bg-[#111] border border-white/10 rounded-xl overflow-hidden w-[var(--trigger-width)] min-w-[var(--trigger-width)]">
                   <ListBox className="p-1">
                     <ListBox.Item id="Work" textValue="Work" className="text-white data-[hover=true]:bg-white/10 rounded-lg px-3 py-2">Work</ListBox.Item>
                     <ListBox.Item id="Internship" textValue="Internship" className="text-white data-[hover=true]:bg-white/10 rounded-lg px-3 py-2">Internship</ListBox.Item>
@@ -112,7 +125,7 @@ export function ExperienceTab({ sectionData, onSave, isLoading }: ExperienceTabP
                 value={exp.accent}
                 onChange={(e) => {
                   const newExps = [...form.experiences];
-                  newExps[idx].accent = e.target.value;
+                  newExps[actualIdx].accent = e.target.value;
                   setForm({ ...form, experiences: newExps });
                 }}
                 className="w-full bg-black/40 border border-white/10 rounded-lg px-3 py-2 text-sm text-white focus:outline-none focus:border-[var(--accent-green)] data-[hover=true]:border-[var(--accent-green)]/50"
@@ -125,7 +138,7 @@ export function ExperienceTab({ sectionData, onSave, isLoading }: ExperienceTabP
               value={exp.description}
               onChange={(e) => {
                 const newExps = [...form.experiences];
-                newExps[idx].description = e.target.value;
+                newExps[actualIdx].description = e.target.value;
                 setForm({ ...form, experiences: newExps });
               }}
               className="w-full bg-black/40 border border-white/10 rounded-lg px-3 py-2 text-sm text-white focus:outline-none focus:border-[var(--accent-green)] data-[hover=true]:border-[var(--accent-green)]/50"
@@ -133,7 +146,28 @@ export function ExperienceTab({ sectionData, onSave, isLoading }: ExperienceTabP
             />
           </div>
         </div>
-      ))}
+        );
+      })}
+      
+      {totalPages > 1 && (
+        <div className="flex justify-center items-center gap-4 py-2">
+          <button
+            onClick={() => setCurrentPage(p => Math.max(1, p - 1))}
+            disabled={currentPage === 1}
+            className="px-3 py-1 rounded-md bg-white/5 hover:bg-white/10 disabled:opacity-30 transition-colors text-sm"
+          >
+            Previous
+          </button>
+          <span className="text-sm text-white/50">Page {currentPage} of {totalPages}</span>
+          <button
+            onClick={() => setCurrentPage(p => Math.min(totalPages, p + 1))}
+            disabled={currentPage === totalPages}
+            className="px-3 py-1 rounded-md bg-white/5 hover:bg-white/10 disabled:opacity-30 transition-colors text-sm"
+          >
+            Next
+          </button>
+        </div>
+      )}
       
       <div className="flex justify-between items-center pt-4">
         <button
@@ -145,6 +179,7 @@ export function ExperienceTab({ sectionData, onSave, isLoading }: ExperienceTabP
               achievements: [], accent: "#00ff88", branch: "main"
             };
             setForm({ ...form, experiences: [...(form.experiences || []), newExp] });
+            setCurrentPage(Math.ceil((totalItems + 1) / itemsPerPage));
           }}
           className="flex items-center gap-2 text-sm text-[var(--accent-green)] hover:underline"
         >

@@ -10,26 +10,39 @@ interface LanguageTabProps {
 }
 
 export function LanguageTab({ sectionData, onSave, isLoading }: LanguageTabProps) {
-  const [form, setForm] = useState<any>({
+  const [form, setForm] = useState<{ techStack: any[] }>({
     techStack: DEFAULT_TECHSTACK
   });
+  const [currentPage, setCurrentPage] = useState(1);
+  const itemsPerPage = 6;
 
   useEffect(() => {
     if (sectionData) {
-      setForm({
+      setForm(prev => ({
+        ...prev,
         techStack: sectionData.techStack?.length > 0 ? sectionData.techStack : DEFAULT_TECHSTACK
-      });
+      }));
     }
   }, [sectionData]);
 
+  const totalItems = form.techStack?.length || 0;
+  const totalPages = Math.max(1, Math.ceil(totalItems / itemsPerPage));
+  const startIndex = (currentPage - 1) * itemsPerPage;
+  const currentTechStack = (form.techStack || []).slice(startIndex, startIndex + itemsPerPage);
+
   return (
     <div className="space-y-6">
-      {(form.techStack || []).map((tech: any, idx: number) => (
-        <div key={idx} className="bg-black/20 border border-white/5 rounded-2xl p-6 space-y-4 relative group">
+      {currentTechStack.map((tech: any, idx: number) => {
+        const actualIdx = startIndex + idx;
+        return (
+        <div key={actualIdx} className="bg-black/20 border border-white/5 rounded-2xl p-6 space-y-4 relative group">
           <button
             onClick={() => {
-              const newTech = form.techStack.filter((_: any, i: number) => i !== idx);
+              const newTech = form.techStack.filter((_: any, i: number) => i !== actualIdx);
               setForm({ ...form, techStack: newTech });
+              if (newTech.length <= startIndex && currentPage > 1) {
+                setCurrentPage(prev => prev - 1);
+              }
             }}
             className="absolute top-4 right-4 p-2 text-red-400 hover:bg-red-500/10 rounded-lg opacity-0 group-hover:opacity-100 transition-opacity"
           >
@@ -42,7 +55,7 @@ export function LanguageTab({ sectionData, onSave, isLoading }: LanguageTabProps
                 value={tech.name}
                 onChange={(e) => {
                   const newTech = [...form.techStack];
-                  newTech[idx].name = e.target.value;
+                  newTech[actualIdx].name = e.target.value;
                   setForm({ ...form, techStack: newTech });
                 }}
                 className="w-full bg-black/40 border border-white/10 rounded-lg px-3 py-2 text-sm text-white focus:outline-none focus:border-[var(--accent-green)] data-[hover=true]:border-[var(--accent-green)]/50"
@@ -54,7 +67,7 @@ export function LanguageTab({ sectionData, onSave, isLoading }: LanguageTabProps
                 value={tech.icon}
                 onChange={(e) => {
                   const newTech = [...form.techStack];
-                  newTech[idx].icon = e.target.value;
+                  newTech[actualIdx].icon = e.target.value;
                   setForm({ ...form, techStack: newTech });
                 }}
                 className="w-full bg-black/40 border border-white/10 rounded-lg px-3 py-2 text-sm text-white focus:outline-none focus:border-[var(--accent-green)] data-[hover=true]:border-[var(--accent-green)]/50"
@@ -66,7 +79,7 @@ export function LanguageTab({ sectionData, onSave, isLoading }: LanguageTabProps
                 value={tech.color}
                 onChange={(e) => {
                   const newTech = [...form.techStack];
-                  newTech[idx].color = e.target.value;
+                  newTech[actualIdx].color = e.target.value;
                   setForm({ ...form, techStack: newTech });
                 }}
                 className="w-full bg-black/40 border border-white/10 rounded-lg px-3 py-2 text-sm text-white focus:outline-none focus:border-[var(--accent-green)] data-[hover=true]:border-[var(--accent-green)]/50"
@@ -74,20 +87,21 @@ export function LanguageTab({ sectionData, onSave, isLoading }: LanguageTabProps
             </div>
             <div className="flex flex-col">
               <Label className="block text-sm font-medium text-white/60 mb-1">Categories</Label>
+              {/* @ts-ignore */}
               <Select
                 selectionMode="multiple"
                 selectedKeys={new Set(tech.category)}
-                onSelectionChange={(keys) => {
+                onSelectionChange={(keys: any) => {
                   const newTech = [...form.techStack];
-                  newTech[idx].category = Array.from(keys) as string[];
+                  newTech[actualIdx].category = Array.from(keys as Set<string>);
                   setForm({ ...form, techStack: newTech });
                 }}
                 className="w-full"
               >
-                <Select.Trigger className="w-full bg-black/40 border border-white/10 rounded-lg px-3 py-2 text-sm text-white data-[hover=true]:border-[var(--accent-green)]/50 data-[focus=true]:border-[var(--accent-green)]">
+                <Select.Trigger className="w-full bg-black/40 border border-white/10 rounded-lg px-3 py-2 text-sm text-white text-left data-[hover=true]:border-[var(--accent-green)]/50 data-[focus=true]:border-[var(--accent-green)]">
                   <Select.Value />
                 </Select.Trigger>
-                <Select.Popover className="bg-[#111] border border-white/10 rounded-xl overflow-hidden">
+                <Select.Popover className="bg-[#111] border border-white/10 rounded-xl overflow-hidden w-[var(--trigger-width)] min-w-[var(--trigger-width)]">
                   <ListBox selectionMode="multiple" className="p-1">
                     <ListBox.Item id="frontend" textValue="Frontend" className="text-white data-[hover=true]:bg-white/10 rounded-lg px-3 py-2">Frontend</ListBox.Item>
                     <ListBox.Item id="backend" textValue="Backend" className="text-white data-[hover=true]:bg-white/10 rounded-lg px-3 py-2">Backend</ListBox.Item>
@@ -98,13 +112,35 @@ export function LanguageTab({ sectionData, onSave, isLoading }: LanguageTabProps
             </div>
           </div>
         </div>
-      ))}
+        );
+      })}
+      
+      {totalPages > 1 && (
+        <div className="flex justify-center items-center gap-4 py-2">
+          <button
+            onClick={() => setCurrentPage(p => Math.max(1, p - 1))}
+            disabled={currentPage === 1}
+            className="px-3 py-1 rounded-md bg-white/5 hover:bg-white/10 disabled:opacity-30 transition-colors text-sm"
+          >
+            Previous
+          </button>
+          <span className="text-sm text-white/50">Page {currentPage} of {totalPages}</span>
+          <button
+            onClick={() => setCurrentPage(p => Math.min(totalPages, p + 1))}
+            disabled={currentPage === totalPages}
+            className="px-3 py-1 rounded-md bg-white/5 hover:bg-white/10 disabled:opacity-30 transition-colors text-sm"
+          >
+            Next
+          </button>
+        </div>
+      )}
       
       <div className="flex justify-between items-center pt-4">
         <button
           onClick={() => {
             const newTech = { name: "New Tech", icon: "SiNew", color: "#ffffff", category: ["frontend"] };
             setForm({ ...form, techStack: [...(form.techStack || []), newTech] });
+            setCurrentPage(Math.ceil((totalItems + 1) / itemsPerPage));
           }}
           className="flex items-center gap-2 text-sm text-[var(--accent-green)] hover:underline"
         >

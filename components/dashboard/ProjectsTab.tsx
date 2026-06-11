@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { RefreshCw, GripVertical, Star, Eye, EyeOff } from "lucide-react";
 import { DragDropContext, Droppable, Draggable, DropResult } from "@hello-pangea/dnd";
 
@@ -18,6 +19,24 @@ export function ProjectsTab({
   handleDragEnd, 
   toggleProjectVisibility 
 }: ProjectsTabProps) {
+  const [currentPage, setCurrentPage] = useState(1);
+  const itemsPerPage = 6;
+  const totalItems = projects?.length || 0;
+  const totalPages = Math.max(1, Math.ceil(totalItems / itemsPerPage));
+  const startIndex = (currentPage - 1) * itemsPerPage;
+  const currentProjects = (projects || []).slice(startIndex, startIndex + itemsPerPage);
+
+  const onDragEnd = (result: DropResult) => {
+    if (!result.destination) return;
+    // Adjust indices for pagination
+    const adjustedResult = {
+      ...result,
+      source: { ...result.source, index: result.source.index + startIndex },
+      destination: { ...result.destination, index: result.destination.index + startIndex }
+    };
+    handleDragEnd(adjustedResult);
+  };
+
   return (
     <div className="space-y-6">
       <div className="flex justify-between items-center">
@@ -31,16 +50,16 @@ export function ProjectsTab({
           className="flex items-center gap-2 px-4 py-2 bg-white/5 hover:bg-white/10 text-white rounded-lg text-sm border border-white/10 transition-colors disabled:opacity-50"
         >
           <RefreshCw size={14} className={isSyncing ? "animate-spin" : ""} />
-          Sync
+          {isSyncing ? "Saving..." : "Save Preferences"}
         </button>
       </div>
       <p className="text-xs text-white/40 uppercase tracking-wider mb-4">Drag to reorder on your portfolio</p>
 
-      <DragDropContext onDragEnd={handleDragEnd}>
+      <DragDropContext onDragEnd={onDragEnd}>
         <Droppable droppableId="projects-list">
           {(provided) => (
             <div {...provided.droppableProps} ref={provided.innerRef} className="space-y-3">
-              {projects.map((project, index) => (
+              {currentProjects.map((project, index) => (
                 <Draggable key={String(project.id)} draggableId={String(project.id)} index={index}>
                   {(provided, snapshot) => (
                     <div
@@ -82,6 +101,26 @@ export function ProjectsTab({
           )}
         </Droppable>
       </DragDropContext>
+
+      {totalPages > 1 && (
+        <div className="flex justify-center items-center gap-4 py-2">
+          <button
+            onClick={() => setCurrentPage(p => Math.max(1, p - 1))}
+            disabled={currentPage === 1}
+            className="px-3 py-1 rounded-md bg-white/5 hover:bg-white/10 disabled:opacity-30 transition-colors text-sm"
+          >
+            Previous
+          </button>
+          <span className="text-sm text-white/50">Page {currentPage} of {totalPages}</span>
+          <button
+            onClick={() => setCurrentPage(p => Math.min(totalPages, p + 1))}
+            disabled={currentPage === totalPages}
+            className="px-3 py-1 rounded-md bg-white/5 hover:bg-white/10 disabled:opacity-30 transition-colors text-sm"
+          >
+            Next
+          </button>
+        </div>
+      )}
     </div>
   );
 }

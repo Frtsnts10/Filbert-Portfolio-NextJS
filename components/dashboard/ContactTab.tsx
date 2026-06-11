@@ -9,9 +9,11 @@ interface ContactTabProps {
 }
 
 export function ContactTab({ sectionData, onSave, isLoading }: ContactTabProps) {
-  const [form, setForm] = useState<any>({
+  const [form, setForm] = useState<{ socials: any[] }>({
     socials: []
   });
+  const [currentPage, setCurrentPage] = useState(1);
+  const itemsPerPage = 4;
 
   useEffect(() => {
     const fallbackSocials = DEFAULT_SOCIALS.map(s => {
@@ -20,36 +22,47 @@ export function ContactTab({ sectionData, onSave, isLoading }: ContactTabProps) 
     });
 
     if (sectionData) {
-      setForm({
+      setForm(prev => ({
+        ...prev,
         socials: sectionData.socials?.length > 0 ? sectionData.socials : fallbackSocials
-      });
+      }));
     }
   }, [sectionData]);
+
+  const totalItems = form.socials?.length || 0;
+  const totalPages = Math.max(1, Math.ceil(totalItems / itemsPerPage));
+  const startIndex = (currentPage - 1) * itemsPerPage;
+  const currentSocials = (form.socials || []).slice(startIndex, startIndex + itemsPerPage);
 
   return (
     <div className="bg-black/20 border border-white/5 rounded-2xl p-6 space-y-6">
       <div>
         <label className="block text-sm font-medium text-white/60 mb-4">Contact Links</label>
         <div className="space-y-4">
-          {(form.socials || []).map((social: any, idx: number) => (
-            <div key={idx} className="flex flex-col sm:flex-row gap-4 p-4 border border-white/5 bg-black/40 rounded-xl relative group">
+          {currentSocials.map((social: any, idx: number) => {
+            const actualIdx = startIndex + idx;
+            return (
+            <div key={actualIdx} className="flex flex-col sm:flex-row gap-4 p-4 border border-white/5 bg-black/40 rounded-xl relative group">
               <button
                 onClick={() => {
-                  const newSocials = form.socials.filter((_: any, i: number) => i !== idx);
+                  const newSocials = form.socials.filter((_: any, i: number) => i !== actualIdx);
                   setForm({ ...form, socials: newSocials });
+                  if (newSocials.length <= startIndex && currentPage > 1) {
+                    setCurrentPage(prev => prev - 1);
+                  }
                 }}
                 className="absolute top-2 right-2 p-2 text-red-400 hover:bg-red-500/10 rounded-lg opacity-0 group-hover:opacity-100 transition-opacity"
               >
                 <Trash2 size={16} />
               </button>
-              <div className="flex-1 space-y-3">
+              <div className="flex-1 grid grid-cols-1 sm:grid-cols-3 gap-4">
                 <input
                   type="text"
                   value={social.name}
                   placeholder="Platform Name (e.g. GitHub)"
                   onChange={(e) => {
                     const newSocials = [...form.socials];
-                    newSocials[idx].name = e.target.value;
+                    newSocials[actualIdx].name = e.target.value;
                     setForm({ ...form, socials: newSocials });
                   }}
                   className="w-full bg-black/40 border border-white/10 rounded-lg px-3 py-2 text-sm text-white focus:outline-none focus:border-[var(--accent-green)]"
@@ -60,7 +73,7 @@ export function ContactTab({ sectionData, onSave, isLoading }: ContactTabProps) 
                   placeholder="Handle (e.g. @username)"
                   onChange={(e) => {
                     const newSocials = [...form.socials];
-                    newSocials[idx].handle = e.target.value;
+                    newSocials[actualIdx].handle = e.target.value;
                     setForm({ ...form, socials: newSocials });
                   }}
                   className="w-full bg-black/40 border border-white/10 rounded-lg px-3 py-2 text-sm text-white focus:outline-none focus:border-[var(--accent-green)]"
@@ -71,22 +84,44 @@ export function ContactTab({ sectionData, onSave, isLoading }: ContactTabProps) 
                   placeholder="URL (e.g. https://...)"
                   onChange={(e) => {
                     const newSocials = [...form.socials];
-                    newSocials[idx].href = e.target.value;
+                    newSocials[actualIdx].href = e.target.value;
                     setForm({ ...form, socials: newSocials });
                   }}
                   className="w-full bg-black/40 border border-white/10 rounded-lg px-3 py-2 text-sm text-white focus:outline-none focus:border-[var(--accent-green)]"
                 />
               </div>
             </div>
-          ))}
+            );
+          })}
         </div>
       </div>
+
+      {totalPages > 1 && (
+        <div className="flex justify-center items-center gap-4 py-2">
+          <button
+            onClick={() => setCurrentPage(p => Math.max(1, p - 1))}
+            disabled={currentPage === 1}
+            className="px-3 py-1 rounded-md bg-white/5 hover:bg-white/10 disabled:opacity-30 transition-colors text-sm"
+          >
+            Previous
+          </button>
+          <span className="text-sm text-white/50">Page {currentPage} of {totalPages}</span>
+          <button
+            onClick={() => setCurrentPage(p => Math.min(totalPages, p + 1))}
+            disabled={currentPage === totalPages}
+            className="px-3 py-1 rounded-md bg-white/5 hover:bg-white/10 disabled:opacity-30 transition-colors text-sm"
+          >
+            Next
+          </button>
+        </div>
+      )}
 
       <div className="flex justify-between items-center pt-4 border-t border-white/5">
         <button
           onClick={() => {
             const newSocial = { name: "New Link", handle: "@handle", href: "https://", command: "open link", color: "#ffffff", description: "New social link" };
             setForm({ ...form, socials: [...(form.socials || []), newSocial] });
+            setCurrentPage(Math.ceil((totalItems + 1) / itemsPerPage));
           }}
           className="flex items-center gap-2 text-sm text-[var(--accent-green)] hover:underline"
         >

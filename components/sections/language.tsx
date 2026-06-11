@@ -184,7 +184,7 @@ export default function Languages({ data }: { data?: any }) {
         className="w-full max-w-4xl grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-4 sm:gap-6"
       >
         <AnimatePresence mode="popLayout">
-          {visibleStack.map((tech, i) => {
+          {visibleStack.map((tech: Tech, i: number) => {
             const isHovered = hoveredTech === tech.name;
             const isGithubConfirmed = loadedNames.includes(tech.name);
             return (

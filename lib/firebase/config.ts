@@ -14,4 +14,5 @@ const firebaseConfig = {
 const app = !getApps().length ? initializeApp(firebaseConfig) : getApp();
 
 export const auth = getAuth(app);
-export const db = getFirestore(app);
+// The database was created with a custom ID instead of the default ID.
+export const db = getFirestore(app, "portfolio-dcd39");

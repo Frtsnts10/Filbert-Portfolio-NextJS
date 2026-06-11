@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from "react";
 import { db } from "@/lib/firebase/config";
-import { doc, updateDoc, writeBatch, setDoc, getDoc } from "firebase/firestore";
+import { doc, writeBatch, setDoc, getDoc } from "firebase/firestore";
 import { DropResult } from "@hello-pangea/dnd";
 import { toast } from "react-hot-toast";
 import { Eye, EyeOff, Home, LayoutTemplate, FolderGit2 } from "lucide-react";
@@ -54,6 +54,25 @@ export default function DashboardClient({ initialProjects, initialSections }: { 
       }
     };
     fetchMetrics();
+
+    // Auto-fetch GitHub projects and merge with Firestore preferences
+    const fetchGitHub = async () => {
+      try {
+        const res = await fetch("/api/github");
+        const githubData = await res.json();
+        
+        const merged = githubData.map((ghRepo: any) => {
+          const existing = initialProjects.find(p => String(p.id) === String(ghRepo.id));
+          return existing ? { ...ghRepo, ...existing } : { ...ghRepo, is_visible: false, order_index: 999 };
+        });
+        
+        merged.sort((a: any, b: any) => (a.order_index || 0) - (b.order_index || 0));
+        setProjects(merged);
+      } catch (err) {
+        console.error("Failed to fetch GitHub projects", err);
+      }
+    };
+    fetchGitHub();
   }, []);
 
   const toggleSectionVisibility = async (sectionId: string) => {
@@ -79,9 +98,11 @@ export default function DashboardClient({ initialProjects, initialSections }: { 
     }
   };
 
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const saveSectionData = async (sectionId: string, data: any) => {
     setLoadingId(`save-${sectionId}`);
-    try {
+    
+    const savePromise = (async () => {
       const docRef = doc(db, "sections", sectionId);
       await setDoc(docRef, data, { merge: true });
       
@@ -92,32 +113,27 @@ export default function DashboardClient({ initialProjects, initialSections }: { 
         }
         return [...prev, { id: sectionId, is_visible: true, ...data }];
       });
+    })();
 
-      toast.success(`${sectionId} content saved successfully!`);
+    const sectionName = sectionId.charAt(0).toUpperCase() + sectionId.slice(1);
+    toast.promise(savePromise, {
+      loading: `Saving ${sectionName} content...`,
+      success: `${sectionName} content saved successfully!`,
+      error: "Failed to save content",
+    });
+
+    try {
+      await savePromise;
     } catch (error) {
       console.error("Failed to save section data", error);
-      toast.error("Failed to save content");
     } finally {
       setLoadingId(null);
     }
   };
 
   const toggleProjectVisibility = async (id: string, currentStatus: boolean) => {
-    setLoadingId(`project-${id}`);
     const newStatus = !currentStatus;
     setProjects(prev => prev.map(p => p.id === id ? { ...p, is_visible: newStatus } : p));
-
-    try {
-      const docRef = doc(db, "projects", String(id));
-      await updateDoc(docRef, { is_visible: newStatus });
-      toast.success(`Project is now ${newStatus ? 'visible' : 'hidden'}`);
-    } catch (error) {
-      console.error("Failed to update visibility", error);
-      toast.error("Failed to update project visibility");
-      setProjects(prev => prev.map(p => p.id === id ? { ...p, is_visible: currentStatus } : p));
-    } finally {
-      setLoadingId(null);
-    }
   };
 
   const handleDragEnd = async (result: DropResult) => {
@@ -129,57 +145,40 @@ export default function DashboardClient({ initialProjects, initialSections }: { 
 
     const updatedItems = items.map((item, index) => ({ ...item, order_index: index }));
     setProjects(updatedItems);
-
-    try {
-      const batch = writeBatch(db);
-      updatedItems.forEach((item) => {
-        const docRef = doc(db, "projects", String(item.id));
-        batch.update(docRef, { order_index: item.order_index });
-      });
-      await batch.commit();
-      toast.success("Project order saved!");
-    } catch (error) {
-      console.error("Failed to save reorder", error);
-      toast.error("Failed to save new order");
-    }
   };
 
-  const syncWithGitHub = async () => {
+  const savePreferences = async () => {
     setIsSyncing(true);
-    try {
-      const res = await fetch("/api/github");
-      const githubData = await res.json();
-      
+    
+    const savePromise = (async () => {
       const batch = writeBatch(db);
-      const newProjects = [...projects];
-
-      githubData.forEach((ghRepo: any) => {
-        const existingIndex = newProjects.findIndex(p => String(p.id) === String(ghRepo.id));
-        const docRef = doc(db, "projects", String(ghRepo.id));
-
-        if (existingIndex >= 0) {
-          const updatedRepo = {
-            ...newProjects[existingIndex],
-            ...ghRepo,
-            is_visible: newProjects[existingIndex].is_visible,
-            order_index: newProjects[existingIndex].order_index
-          };
-          newProjects[existingIndex] = updatedRepo;
-          batch.set(docRef, updatedRepo, { merge: true });
-        } else {
-          const newRepo = { ...ghRepo, is_visible: false, order_index: newProjects.length };
-          newProjects.push(newRepo);
-          batch.set(docRef, newRepo);
-        }
+      projects.forEach((item) => {
+        const docRef = doc(db, "projects", String(item.id));
+        batch.set(docRef, { 
+          id: item.id,
+          name: item.name,
+          description: item.description,
+          url: item.url,
+          homepage: item.homepage,
+          stars: item.stars,
+          topics: item.topics,
+          is_visible: item.is_visible, 
+          order_index: item.order_index 
+        }, { merge: true });
       });
-
-      newProjects.sort((a, b) => (a.order_index || 0) - (b.order_index || 0));
-      setProjects(newProjects);
       await batch.commit();
-      toast.success("Successfully synced with GitHub!");
+    })();
+
+    toast.promise(savePromise, {
+      loading: "Saving preferences...",
+      success: "Preferences saved successfully!",
+      error: "Failed to save preferences",
+    });
+
+    try {
+      await savePromise;
     } catch (error) {
-      console.error("Failed to sync", error);
-      toast.error("Failed to sync with GitHub");
+      console.error("Failed to save preferences", error);
     } finally {
       setIsSyncing(false);
     }
@@ -219,7 +218,7 @@ export default function DashboardClient({ initialProjects, initialSections }: { 
             projects={projects} 
             isSyncing={isSyncing} 
             loadingId={loadingId} 
-            syncWithGitHub={syncWithGitHub} 
+            syncWithGitHub={savePreferences} 
             handleDragEnd={handleDragEnd} 
             toggleProjectVisibility={toggleProjectVisibility} 
           />

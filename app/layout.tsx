@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Space_Grotesk, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import { Toaster } from "react-hot-toast";
+import { Analytics } from "@vercel/analytics/react";
 
 const spaceGrotesk = Space_Grotesk({
   variable: "--font-display",
@@ -44,6 +45,7 @@ export default function RootLayout({
         {/* Persistent animated grid background */}
         <div className="grid-bg" aria-hidden="true" />
         {children}
+        <Analytics />
         <Toaster position="bottom-right" toastOptions={{
           style: {
             background: '#1a1a1a',
