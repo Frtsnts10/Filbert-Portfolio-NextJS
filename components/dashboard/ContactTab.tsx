@@ -29,13 +29,13 @@ export function ContactTab({ sectionData, onSave, isLoading }: ContactTabProps) 
 
   useEffect(() => {
     if (sectionData && Object.keys(sectionData).length > 0) {
-      setForm(prev => ({
+      setForm((prev: any) => ({
         ...prev,
         ...sectionData,
         socials: sectionData.socials?.length > 0 ? sectionData.socials : fallbackSocials
       }));
     } else {
-      setForm(prev => ({
+      setForm((prev: any) => ({
         ...prev,
         socials: fallbackSocials,
         badge: "06 / contact",
