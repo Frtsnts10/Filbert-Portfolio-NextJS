@@ -154,7 +154,7 @@ export default function DashboardClient({ initialProjects, initialSections }: { 
       const batch = writeBatch(db);
       projects.forEach((item) => {
         const docRef = doc(db, "projects", String(item.id));
-        batch.set(docRef, { 
+        const data = { 
           id: item.id,
           name: item.name,
           description: item.description,
@@ -164,7 +164,12 @@ export default function DashboardClient({ initialProjects, initialSections }: { 
           topics: item.topics,
           is_visible: item.is_visible, 
           order_index: item.order_index 
-        }, { merge: true });
+        };
+        // Remove undefined fields to prevent Firestore errors
+        const cleanData = Object.fromEntries(
+          Object.entries(data).filter(([_, v]) => v !== undefined)
+        );
+        batch.set(docRef, cleanData, { merge: true });
       });
       await batch.commit();
     })();

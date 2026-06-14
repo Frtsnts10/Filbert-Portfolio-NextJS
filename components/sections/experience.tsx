@@ -246,7 +246,7 @@ export default function Experience({ data }: { data?: any }) {
         </motion.div>
 
         {/* Git log timeline */}
-        <div className="relative max-h-[500px] overflow-y-auto pr-2" style={{ scrollbarWidth: 'thin', scrollbarColor: 'rgba(0,255,136,0.3) transparent' }}>
+        <div className="relative max-h-[500px] overflow-y-auto pr-2 no-scrollbar">
           {/* Vertical line */}
           <div
             className="absolute left-4 sm:left-6 top-0 bottom-0 w-px"

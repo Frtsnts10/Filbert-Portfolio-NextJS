@@ -17,7 +17,7 @@ export async function GET() {
     // 3. Filter and format GitHub repos
     const githubProjects = repos.data
        
-      .filter((repo: any) => !repo.fork && repo.description)
+      .filter((repo: any) => !repo.fork)
        
       .map((repo: any) => ({
         id: repo.id,

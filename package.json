@@ -1,6 +1,8 @@
 {
-  "name": "my-portfolio",
-  "version": "0.1.0",
+  "name": "filbert-portfolio",
+  "version": "1.0.0",
+  "description": "Portfolio of Filbert — Front-End Developer & Software Engineer based in Jakarta, Indonesia.",
+  "author": "Filbert",
   "private": true,
   "scripts": {
     "dev": "next dev",
