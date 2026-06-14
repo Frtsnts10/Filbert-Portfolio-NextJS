@@ -62,7 +62,7 @@ export function ContactTab({ sectionData, onSave, isLoading }: ContactTabProps) 
               >
                 <Trash2 size={16} />
               </button>
-              <div className="flex-1 grid grid-cols-1 sm:grid-cols-3 gap-4">
+              <div className="flex-1 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
                 <input
                   type="text"
                   value={social.name}
@@ -96,6 +96,52 @@ export function ContactTab({ sectionData, onSave, isLoading }: ContactTabProps) 
                   }}
                   className="w-full bg-black/40 border border-white/10 rounded-lg px-3 py-2 text-sm text-white focus:outline-none focus:border-[var(--accent-green)]"
                 />
+                <input
+                  type="text"
+                  value={social.command || ""}
+                  placeholder="Command (e.g. open github.com)"
+                  onChange={(e) => {
+                    const newSocials = [...form.socials];
+                    newSocials[actualIdx].command = e.target.value;
+                    setForm({ ...form, socials: newSocials });
+                  }}
+                  className="w-full bg-black/40 border border-white/10 rounded-lg px-3 py-2 text-sm text-white focus:outline-none focus:border-[var(--accent-green)]"
+                />
+                <input
+                  type="text"
+                  value={social.description || ""}
+                  placeholder="Description (e.g. My open source projects)"
+                  onChange={(e) => {
+                    const newSocials = [...form.socials];
+                    newSocials[actualIdx].description = e.target.value;
+                    setForm({ ...form, socials: newSocials });
+                  }}
+                  className="w-full bg-black/40 border border-white/10 rounded-lg px-3 py-2 text-sm text-white focus:outline-none focus:border-[var(--accent-green)]"
+                />
+                <div className="flex gap-2">
+                  <input
+                    type="text"
+                    value={social.color || ""}
+                    placeholder="Color (#Hex)"
+                    onChange={(e) => {
+                      const newSocials = [...form.socials];
+                      newSocials[actualIdx].color = e.target.value;
+                      setForm({ ...form, socials: newSocials });
+                    }}
+                    className="w-1/2 bg-black/40 border border-white/10 rounded-lg px-3 py-2 text-sm text-white focus:outline-none focus:border-[var(--accent-green)]"
+                  />
+                  <input
+                    type="text"
+                    value={social.hoverColor || ""}
+                    placeholder="Hover Color (#Hex)"
+                    onChange={(e) => {
+                      const newSocials = [...form.socials];
+                      newSocials[actualIdx].hoverColor = e.target.value;
+                      setForm({ ...form, socials: newSocials });
+                    }}
+                    className="w-1/2 bg-black/40 border border-white/10 rounded-lg px-3 py-2 text-sm text-white focus:outline-none focus:border-[var(--accent-green)]"
+                  />
+                </div>
               </div>
             </div>
             );
