@@ -6,53 +6,47 @@ import { getSections } from "@/app/dashboard/actions";
 // Critical sections — loaded immediately
 import Hero from "@/components/sections/hero";
 
+import { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: "Filbert | Full-Stack Developer",
+  description: "Portfolio of Filbert — Front-End Developer & Software Engineer based in Jakarta, Indonesia.",
+};
+
+const SectionSkeleton = () => (
+  <div className="min-h-screen flex flex-col items-center justify-center px-6 py-20 w-full max-w-4xl mx-auto gap-8">
+    <div className="h-8 w-32 bg-white/5 rounded-lg animate-pulse mb-4" />
+    <div className="h-12 w-64 bg-white/10 rounded-xl animate-pulse mb-8" />
+    <div className="w-full space-y-4">
+      <div className="h-32 w-full bg-white/5 rounded-2xl animate-pulse" />
+      <div className="h-32 w-full bg-white/5 rounded-2xl animate-pulse" />
+    </div>
+  </div>
+);
+
 // Lazy-loaded sections
 const AboutMe = nextDynamic(() => import("@/components/sections/about"), {
-  loading: () => (
-    <div className="min-h-screen flex items-center justify-center" style={{ color: "var(--text-dim)", fontFamily: "var(--font-mono)", fontSize: "0.85rem" }}>
-      $ loading section...
-    </div>
-  ),
+  loading: () => <SectionSkeleton />,
 });
 
 const Experience = nextDynamic(() => import("@/components/sections/experience"), {
-  loading: () => (
-    <div className="min-h-screen flex items-center justify-center" style={{ color: "var(--text-dim)", fontFamily: "var(--font-mono)", fontSize: "0.85rem" }}>
-      $ loading section...
-    </div>
-  ),
+  loading: () => <SectionSkeleton />,
 });
 
 const Languages = nextDynamic(() => import("@/components/sections/language"), {
-  loading: () => (
-    <div className="min-h-screen flex items-center justify-center" style={{ color: "var(--text-dim)", fontFamily: "var(--font-mono)", fontSize: "0.85rem" }}>
-      $ loading section...
-    </div>
-  ),
+  loading: () => <SectionSkeleton />,
 });
 
 const Projects = nextDynamic(() => import("@/components/sections/project"), {
-  loading: () => (
-    <div className="min-h-screen flex items-center justify-center" style={{ color: "var(--text-dim)", fontFamily: "var(--font-mono)", fontSize: "0.85rem" }}>
-      $ loading section...
-    </div>
-  ),
+  loading: () => <SectionSkeleton />,
 });
 
 const ProjectsProgress = nextDynamic(() => import("@/components/sections/progress"), {
-  loading: () => (
-    <div className="min-h-screen flex items-center justify-center" style={{ color: "var(--text-dim)", fontFamily: "var(--font-mono)", fontSize: "0.85rem" }}>
-      $ loading section...
-    </div>
-  ),
+  loading: () => <SectionSkeleton />,
 });
 
 const Contact = nextDynamic(() => import("@/components/sections/contact"), {
-  loading: () => (
-    <div className="min-h-screen flex items-center justify-center" style={{ color: "var(--text-dim)", fontFamily: "var(--font-mono)", fontSize: "0.85rem" }}>
-      $ loading section...
-    </div>
-  ),
+  loading: () => <SectionSkeleton />,
 });
 
 export const dynamic = "force-dynamic";

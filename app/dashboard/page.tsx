@@ -37,8 +37,40 @@ export default function DashboardPage() {
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-[#0a0a0a] flex items-center justify-center text-[var(--accent-green)] font-mono">
-        $ loading dashboard...
+      <div className="h-screen overflow-hidden bg-[#0a0a0a] p-6 sm:p-12 flex flex-col">
+        <div className="w-full max-w-[95%] mx-auto flex flex-col h-full">
+          <header className="flex-shrink-0 flex flex-col sm:flex-row sm:items-center justify-between mb-8 gap-4 border-b border-white/10 pb-6">
+            <div className="space-y-3">
+              <div className="h-8 w-48 bg-white/10 rounded-lg animate-pulse" />
+              <div className="h-4 w-40 bg-white/5 rounded-md animate-pulse" />
+            </div>
+            <div className="h-9 w-24 bg-white/10 rounded-lg animate-pulse" />
+          </header>
+
+          <main className="flex-1 min-h-0 overflow-hidden flex flex-col pb-6">
+            <div className="flex-1 min-h-0 overflow-hidden bg-white/5 border border-white/10 rounded-2xl p-6 sm:p-8 flex flex-col md:flex-row gap-8">
+              {/* Sidebar Skeleton */}
+              <div className="w-full md:w-64 flex-shrink-0 border-b md:border-b-0 md:border-r border-white/10 pb-6 md:pb-0 md:pr-6 space-y-2">
+                {[...Array(7)].map((_, i) => (
+                  <div key={i} className="h-11 w-full bg-white/5 rounded-xl animate-pulse" />
+                ))}
+              </div>
+              
+              {/* Content Skeleton */}
+              <div className="flex-1 min-w-0 flex flex-col space-y-6 pt-2">
+                <div className="flex justify-between items-center">
+                  <div className="h-7 w-48 bg-white/10 rounded-lg animate-pulse" />
+                  <div className="h-9 w-40 bg-white/5 rounded-lg animate-pulse" />
+                </div>
+                <div className="space-y-4 pt-2">
+                  {[...Array(4)].map((_, i) => (
+                    <div key={i} className="h-24 w-full bg-white/5 border border-white/5 rounded-xl animate-pulse" />
+                  ))}
+                </div>
+              </div>
+            </div>
+          </main>
+        </div>
       </div>
     );
   }
