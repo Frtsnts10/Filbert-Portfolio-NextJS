@@ -89,7 +89,7 @@ export default function Contact({ data }: { data?: any }) {
             className="badge-terminal mb-3 inline-block"
             style={{ fontFamily: "var(--font-mono)" }}
           >
-            06 / contact
+            {data?.badge || "06 / contact"}
           </span>
           <h2
             className="text-4xl sm:text-5xl md:text-6xl font-bold mt-3"
@@ -98,7 +98,7 @@ export default function Contact({ data }: { data?: any }) {
               letterSpacing: "-0.03em",
             }}
           >
-            <span style={{ color: "var(--text-primary)" }}>Get In </span>
+            <span style={{ color: "var(--text-primary)" }}>{data?.titleStart || "Get In "}</span>
             <span
               style={{
                 background: "linear-gradient(135deg, #00ff88, #00d4ff)",
@@ -107,14 +107,14 @@ export default function Contact({ data }: { data?: any }) {
                 WebkitTextFillColor: "transparent",
               }}
             >
-              Touch.
+              {data?.titleHighlight || "Touch."}
             </span>
           </h2>
           <p
             className="mt-3 text-sm max-w-sm mx-auto"
             style={{ fontFamily: "var(--font-mono)", color: "var(--text-muted)" }}
           >
-            I&apos;m always open to interesting projects and collaborations.
+            {data?.description || "I'm always open to interesting projects and collaborations."}
           </p>
         </motion.div>
 
@@ -126,15 +126,15 @@ export default function Contact({ data }: { data?: any }) {
             viewport={{ once: true }}
             transition={{ duration: 0.6 }}
           >
-            <TerminalWindow title="~/filbert/contact — reach-out">
+            <TerminalWindow title={data?.terminalTitle || "~/filbert/contact — reach-out"}>
               <div className="p-5 sm:p-8" style={{ fontFamily: "var(--font-mono)" }}>
                 {/* Intro lines */}
                 <div className="mb-6 space-y-1.5">
                   <div className="text-xs" style={{ color: "var(--text-dim)" }}>
-                    # Choose how you&apos;d like to connect
+                    # {data?.terminalLine1 || "Choose how you'd like to connect"}
                   </div>
                   <div className="text-xs" style={{ color: "var(--text-dim)" }}>
-                    # All channels are monitored regularly
+                    # {data?.terminalLine2 || "All channels are monitored regularly"}
                   </div>
                 </div>
 

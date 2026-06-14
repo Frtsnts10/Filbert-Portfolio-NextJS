@@ -14,22 +14,37 @@ export function ContactTab({ sectionData, onSave, isLoading }: ContactTabProps) 
     return rest;
   });
 
-  const [form, setForm] = useState<{ socials: any[] }>({
-    socials: fallbackSocials
+  const [form, setForm] = useState<any>({
+    socials: fallbackSocials,
+    badge: "06 / contact",
+    titleStart: "Get In ",
+    titleHighlight: "Touch.",
+    description: "I'm always open to interesting projects and collaborations.",
+    terminalTitle: "~/filbert/contact — reach-out",
+    terminalLine1: "Choose how you'd like to connect",
+    terminalLine2: "All channels are monitored regularly"
   });
   const [currentPage, setCurrentPage] = useState(1);
   const itemsPerPage = 4;
 
   useEffect(() => {
-    if (sectionData && sectionData.socials?.length > 0) {
+    if (sectionData && Object.keys(sectionData).length > 0) {
       setForm(prev => ({
         ...prev,
-        socials: sectionData.socials
+        ...sectionData,
+        socials: sectionData.socials?.length > 0 ? sectionData.socials : fallbackSocials
       }));
     } else {
       setForm(prev => ({
         ...prev,
-        socials: fallbackSocials
+        socials: fallbackSocials,
+        badge: "06 / contact",
+        titleStart: "Get In ",
+        titleHighlight: "Touch.",
+        description: "I'm always open to interesting projects and collaborations.",
+        terminalTitle: "~/filbert/contact — reach-out",
+        terminalLine1: "Choose how you'd like to connect",
+        terminalLine2: "All channels are monitored regularly"
       }));
     }
   }, [sectionData]);
@@ -44,6 +59,63 @@ export function ContactTab({ sectionData, onSave, isLoading }: ContactTabProps) 
       <div className="flex-1 overflow-y-auto pr-2 no-scrollbar">
         <div className="bg-black/20 border border-white/5 rounded-2xl p-6 space-y-6">
           <div>
+            <label className="block text-sm font-medium text-white/60 mb-4">Section Headers</label>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-8">
+              <input
+                type="text"
+                value={form.badge || ""}
+                placeholder="Badge (e.g. 06 / contact)"
+                onChange={(e) => setForm({ ...form, badge: e.target.value })}
+                className="w-full bg-black/40 border border-white/10 rounded-lg px-3 py-2 text-sm text-white focus:outline-none focus:border-[var(--accent-green)]"
+              />
+              <input
+                type="text"
+                value={form.titleStart || ""}
+                placeholder="Title Start (e.g. Get In )"
+                onChange={(e) => setForm({ ...form, titleStart: e.target.value })}
+                className="w-full bg-black/40 border border-white/10 rounded-lg px-3 py-2 text-sm text-white focus:outline-none focus:border-[var(--accent-green)]"
+              />
+              <input
+                type="text"
+                value={form.titleHighlight || ""}
+                placeholder="Title Highlight (e.g. Touch.)"
+                onChange={(e) => setForm({ ...form, titleHighlight: e.target.value })}
+                className="w-full bg-black/40 border border-white/10 rounded-lg px-3 py-2 text-sm text-white focus:outline-none focus:border-[var(--accent-green)]"
+              />
+              <input
+                type="text"
+                value={form.description || ""}
+                placeholder="Description"
+                onChange={(e) => setForm({ ...form, description: e.target.value })}
+                className="w-full bg-black/40 border border-white/10 rounded-lg px-3 py-2 text-sm text-white focus:outline-none focus:border-[var(--accent-green)]"
+              />
+            </div>
+
+            <label className="block text-sm font-medium text-white/60 mb-4">Terminal Header</label>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-8">
+              <input
+                type="text"
+                value={form.terminalTitle || ""}
+                placeholder="Terminal Title (e.g. ~/filbert/contact — reach-out)"
+                onChange={(e) => setForm({ ...form, terminalTitle: e.target.value })}
+                className="w-full bg-black/40 border border-white/10 rounded-lg px-3 py-2 text-sm text-white focus:outline-none focus:border-[var(--accent-green)]"
+              />
+              <input
+                type="text"
+                value={form.terminalLine1 || ""}
+                placeholder="Terminal Line 1"
+                onChange={(e) => setForm({ ...form, terminalLine1: e.target.value })}
+                className="w-full bg-black/40 border border-white/10 rounded-lg px-3 py-2 text-sm text-white focus:outline-none focus:border-[var(--accent-green)]"
+              />
+              <input
+                type="text"
+                value={form.terminalLine2 || ""}
+                placeholder="Terminal Line 2"
+                onChange={(e) => setForm({ ...form, terminalLine2: e.target.value })}
+                className="w-full bg-black/40 border border-white/10 rounded-lg px-3 py-2 text-sm text-white focus:outline-none focus:border-[var(--accent-green)]"
+              />
+            </div>
+
         <label className="block text-sm font-medium text-white/60 mb-4">Contact Links</label>
         <div className="space-y-4">
           {currentSocials.map((social: any, idx: number) => {
@@ -62,7 +134,7 @@ export function ContactTab({ sectionData, onSave, isLoading }: ContactTabProps) 
               >
                 <Trash2 size={16} />
               </button>
-              <div className="flex-1 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+              <div className="flex-1 grid grid-cols-1 sm:grid-cols-3 gap-4">
                 <input
                   type="text"
                   value={social.name}
@@ -96,52 +168,6 @@ export function ContactTab({ sectionData, onSave, isLoading }: ContactTabProps) 
                   }}
                   className="w-full bg-black/40 border border-white/10 rounded-lg px-3 py-2 text-sm text-white focus:outline-none focus:border-[var(--accent-green)]"
                 />
-                <input
-                  type="text"
-                  value={social.command || ""}
-                  placeholder="Command (e.g. open github.com)"
-                  onChange={(e) => {
-                    const newSocials = [...form.socials];
-                    newSocials[actualIdx].command = e.target.value;
-                    setForm({ ...form, socials: newSocials });
-                  }}
-                  className="w-full bg-black/40 border border-white/10 rounded-lg px-3 py-2 text-sm text-white focus:outline-none focus:border-[var(--accent-green)]"
-                />
-                <input
-                  type="text"
-                  value={social.description || ""}
-                  placeholder="Description (e.g. My open source projects)"
-                  onChange={(e) => {
-                    const newSocials = [...form.socials];
-                    newSocials[actualIdx].description = e.target.value;
-                    setForm({ ...form, socials: newSocials });
-                  }}
-                  className="w-full bg-black/40 border border-white/10 rounded-lg px-3 py-2 text-sm text-white focus:outline-none focus:border-[var(--accent-green)]"
-                />
-                <div className="flex gap-2">
-                  <input
-                    type="text"
-                    value={social.color || ""}
-                    placeholder="Color (#Hex)"
-                    onChange={(e) => {
-                      const newSocials = [...form.socials];
-                      newSocials[actualIdx].color = e.target.value;
-                      setForm({ ...form, socials: newSocials });
-                    }}
-                    className="w-1/2 bg-black/40 border border-white/10 rounded-lg px-3 py-2 text-sm text-white focus:outline-none focus:border-[var(--accent-green)]"
-                  />
-                  <input
-                    type="text"
-                    value={social.hoverColor || ""}
-                    placeholder="Hover Color (#Hex)"
-                    onChange={(e) => {
-                      const newSocials = [...form.socials];
-                      newSocials[actualIdx].hoverColor = e.target.value;
-                      setForm({ ...form, socials: newSocials });
-                    }}
-                    className="w-1/2 bg-black/40 border border-white/10 rounded-lg px-3 py-2 text-sm text-white focus:outline-none focus:border-[var(--accent-green)]"
-                  />
-                </div>
               </div>
             </div>
             );
