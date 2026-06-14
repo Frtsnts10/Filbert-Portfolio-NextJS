@@ -67,7 +67,7 @@ export const DEFAULT_STATS = [
 
  
 export default function AboutMe({ data }: { data?: any }) {
-  const activeName = data?.name || "Filbert";
+  const activeName = data?.name || "F-Root";
   const activeTitle = data?.title || "Full-Stack Developer";
   const activeLocation = data?.location || "📍 Jakarta, Indonesia";
   const activeBio = data?.bio || "Passionate Front-End Developer and Software Engineer. Currently working as a freelancer and part-time software engineer. I specialize in creating seamless user experiences while bridging technical and creative solutions.";
@@ -307,7 +307,7 @@ export default function AboutMe({ data }: { data?: any }) {
           transition={{ duration: 0.6, delay: 0.1 }}
           className="h-full"
         >
-          <TerminalWindow title="~/filbert/about" className="h-full flex flex-col">
+          <TerminalWindow title="~/f-root/about" className="h-full flex flex-col">
             {/* Tab bar */}
             <div
               className="flex overflow-x-auto no-scrollbar"
@@ -344,7 +344,7 @@ export default function AboutMe({ data }: { data?: any }) {
               {/* Command line */}
               <div className="flex items-center gap-2 mb-4">
                 <span className="text-xs" style={{ color: "var(--accent-green)" }}>
-                  filbert@dev:~$
+                  f-root@dev:~$
                 </span>
                 <span className="text-xs" style={{ color: "var(--text-muted)" }}>
                   {currentTab.command}
@@ -402,7 +402,7 @@ export default function AboutMe({ data }: { data?: any }) {
                   {/* Prompt ready */}
                   <div className="flex items-center gap-2 mt-4 pt-4" style={{ borderTop: "1px solid rgba(0,255,136,0.06)" }}>
                     <span className="text-xs" style={{ color: "var(--accent-green)" }}>
-                      filbert@dev:~$
+                      f-root@dev:~$
                     </span>
                     <span className="cursor-blink" aria-hidden="true" />
                   </div>

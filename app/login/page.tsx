@@ -78,7 +78,7 @@ export default function LoginPage() {
       <div className="w-full max-w-md p-8 rounded-2xl border border-white/10 bg-white/5 backdrop-blur-md">
         <div className="mb-8 text-center">
           <h1 className="text-3xl font-bold mb-2 font-display">
-            <span style={{ color: "var(--accent-green)" }}>admin</span>@filbert
+            <span style={{ color: "var(--accent-green)" }}>admin</span>@f-root
           </h1>
           <p className="text-sm text-white/50 font-mono">
             {isSignUp ? "Create a new account" : "Authenticate to continue"}

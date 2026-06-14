@@ -132,7 +132,7 @@ export default function Hero({ data }: { data?: any }) {
           animate={{ opacity: 1, y: 0, scale: 1 }}
           transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
         >
-          <TerminalWindow title="~/filbert — zsh — 120×40">
+          <TerminalWindow title="~/f-root — zsh — 120×40">
             <div className="scanlines absolute inset-0 pointer-events-none" aria-hidden="true" />
 
             <div
@@ -178,7 +178,7 @@ export default function Hero({ data }: { data?: any }) {
                   {/* Prompt + name */}
                   <div className="flex items-baseline gap-2 flex-wrap mb-3">
                     <span style={{ color: "var(--accent-green)", fontSize: "0.9rem" }}>
-                      visitor@filbert:~$
+                      visitor@f-root:~$
                     </span>
                     <span style={{ color: "var(--text-muted)", fontSize: "0.85rem" }}>
                       whoami
@@ -205,7 +205,7 @@ export default function Hero({ data }: { data?: any }) {
                   {/* Role line */}
                   <div className="flex items-baseline gap-2 flex-wrap mb-3">
                     <span style={{ color: "var(--accent-green)", fontSize: "0.9rem" }}>
-                      visitor@filbert:~$
+                      visitor@f-root:~$
                     </span>
                     <span style={{ color: "var(--text-muted)", fontSize: "0.85rem" }}>
                       cat role.txt
@@ -223,7 +223,7 @@ export default function Hero({ data }: { data?: any }) {
                   {/* Description */}
                   <div className="flex items-baseline gap-2 flex-wrap mb-2">
                     <span style={{ color: "var(--accent-green)", fontSize: "0.9rem" }}>
-                      visitor@filbert:~$
+                      visitor@f-root:~$
                     </span>
                     <span style={{ color: "var(--text-muted)", fontSize: "0.85rem" }}>
                       cat bio.txt

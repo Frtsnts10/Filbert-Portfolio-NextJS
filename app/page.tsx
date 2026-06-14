@@ -9,8 +9,8 @@ import Hero from "@/components/sections/hero";
 import { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Filbert | Full-Stack Developer",
-  description: "Portfolio of Filbert — Front-End Developer & Software Engineer based in Jakarta, Indonesia.",
+  title: "F-Root | Full-Stack Developer",
+  description: "Portfolio of F-Root — Front-End Developer & Software Engineer based in Jakarta, Indonesia.",
 };
 
 const SectionSkeleton = () => (

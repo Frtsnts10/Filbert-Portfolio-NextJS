@@ -12,7 +12,7 @@ interface AboutTabProps {
 
 export function AboutTab({ sectionData, onSave, isLoading }: AboutTabProps) {
   const [form, setForm] = useState<any>({
-    name: "Filbert",
+    name: "F-Root",
     title: "Full-Stack Developer",
     location: "📍 Jakarta, Indonesia",
     bio: "Passionate Front-End Developer and Software Engineer.",
@@ -63,7 +63,7 @@ export function AboutTab({ sectionData, onSave, isLoading }: AboutTabProps) {
   useEffect(() => {
     if (sectionData) {
       setForm({
-        name: sectionData.name || "Filbert",
+        name: sectionData.name || "F-Root",
         title: sectionData.title || "Full-Stack Developer",
         location: sectionData.location || "📍 Jakarta, Indonesia",
         bio: sectionData.bio || "Passionate Front-End Developer and Software Engineer.",

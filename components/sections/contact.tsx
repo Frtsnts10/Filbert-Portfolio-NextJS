@@ -126,7 +126,7 @@ export default function Contact({ data }: { data?: any }) {
             viewport={{ once: true }}
             transition={{ duration: 0.6 }}
           >
-            <TerminalWindow title={data?.terminalTitle || "~/filbert/contact — reach-out"}>
+            <TerminalWindow title={data?.terminalTitle || "~/f-root/contact — reach-out"}>
               <div className="p-5 sm:p-8" style={{ fontFamily: "var(--font-mono)" }}>
                 {/* Intro lines */}
                 <div className="mb-6 space-y-1.5">
@@ -217,7 +217,7 @@ export default function Contact({ data }: { data?: any }) {
                 {/* Prompt at the end */}
                 <div className="flex items-center gap-2 mt-6 pt-4" style={{ borderTop: "1px solid rgba(0,255,136,0.06)" }}>
                   <span className="text-xs" style={{ color: "var(--accent-green)" }}>
-                    filbert@dev:~$
+                    f-root@dev:~$
                   </span>
                   <span className="cursor-blink" aria-hidden="true" />
                 </div>
@@ -242,7 +242,7 @@ export default function Contact({ data }: { data?: any }) {
             className="text-xs"
             style={{ fontFamily: "var(--font-mono)", color: "var(--text-dim)" }}
           >
-            <span style={{ color: "var(--accent-green)" }}>filbert@dev</span>
+            <span style={{ color: "var(--accent-green)" }}>f-root@dev</span>
             :~$ echo &quot;© {hasMounted ? new Date().getFullYear() : 2025} — crafted with Next.js &amp; ♥&quot;
           </div>
           <div

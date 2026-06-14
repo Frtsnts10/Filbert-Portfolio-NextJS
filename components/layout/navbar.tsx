@@ -97,7 +97,7 @@ export default function Navbar() {
                 letterSpacing: "-0.01em",
               }}
             >
-              filbert
+              f-root
             </span>
             <span
               style={{

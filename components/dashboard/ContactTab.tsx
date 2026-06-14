@@ -20,7 +20,7 @@ export function ContactTab({ sectionData, onSave, isLoading }: ContactTabProps) 
     titleStart: "Get In ",
     titleHighlight: "Touch.",
     description: "I'm always open to interesting projects and collaborations.",
-    terminalTitle: "~/filbert/contact — reach-out",
+    terminalTitle: "~/f-root/contact — reach-out",
     terminalLine1: "Choose how you'd like to connect",
     terminalLine2: "All channels are monitored regularly"
   });
@@ -42,7 +42,7 @@ export function ContactTab({ sectionData, onSave, isLoading }: ContactTabProps) 
         titleStart: "Get In ",
         titleHighlight: "Touch.",
         description: "I'm always open to interesting projects and collaborations.",
-        terminalTitle: "~/filbert/contact — reach-out",
+        terminalTitle: "~/f-root/contact — reach-out",
         terminalLine1: "Choose how you'd like to connect",
         terminalLine2: "All channels are monitored regularly"
       }));
@@ -96,7 +96,7 @@ export function ContactTab({ sectionData, onSave, isLoading }: ContactTabProps) 
               <input
                 type="text"
                 value={form.terminalTitle || ""}
-                placeholder="Terminal Title (e.g. ~/filbert/contact — reach-out)"
+                placeholder="Terminal Title (e.g. ~/f-root/contact — reach-out)"
                 onChange={(e) => setForm({ ...form, terminalTitle: e.target.value })}
                 className="w-full bg-black/40 border border-white/10 rounded-lg px-3 py-2 text-sm text-white focus:outline-none focus:border-[var(--accent-green)]"
               />

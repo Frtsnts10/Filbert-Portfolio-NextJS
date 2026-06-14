@@ -1,4 +1,4 @@
-# Filbert | Full-Stack Developer Portfolio
+# F-Root | Full-Stack Developer Portfolio
 
 Welcome to my personal portfolio website, built with **Next.js** (App Router), **React**, and **Tailwind CSS**. It showcases my projects, experience, technical skills, and more.
 
@@ -18,7 +18,7 @@ Welcome to my personal portfolio website, built with **Next.js** (App Router), *
 
 1. Clone the repository:
    ```bash
-   git clone https://github.com/Frtsnts10/Filbert-Portfolio-NextJS.git
+   git clone https://github.com/Frtsnts10/F-Root-Portfolio-NextJS.git
    ```
 2. Install dependencies:
    ```bash

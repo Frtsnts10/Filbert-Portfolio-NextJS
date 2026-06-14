@@ -19,15 +19,15 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://filbert-portfolio.vercel.app"), // Replace with your actual domain
+  metadataBase: new URL("https://f-root.dev"), // Replace with your actual domain
   title: {
-    default: "Filbert | Full-Stack Developer",
-    template: "%s | Filbert",
+    default: "F-Root | Full-Stack Developer",
+    template: "%s | F-Root",
   },
   description:
-    "Portfolio of Filbert — Front-End Developer & Software Engineer based in Jakarta, Indonesia. Specializing in Next.js, React, and modern web technologies.",
+    "Portfolio of F-Root — Front-End Developer & Software Engineer based in Jakarta, Indonesia. Specializing in Next.js, React, and modern web technologies.",
   keywords: [
-    "Filbert", 
+    "F-Root", 
     "Portfolio", 
     "Developer", 
     "Next.js", 
@@ -37,19 +37,19 @@ export const metadata: Metadata = {
     "Software Engineer",
     "Jakarta"
   ],
-  authors: [{ name: "Filbert" }],
-  creator: "Filbert",
+  authors: [{ name: "F-Root" }],
+  creator: "F-Root",
   openGraph: {
-    title: "Filbert | Full-Stack Developer",
+    title: "F-Root | Full-Stack Developer",
     description: "Front-End Developer & Software Engineer based in Jakarta, Indonesia.",
-    url: "https://filbert-portfolio.vercel.app", // Replace with your actual domain
-    siteName: "Filbert Portfolio",
+    url: "https://f-root.dev", // Replace with your actual domain
+    siteName: "F-Root Portfolio",
     locale: "en_US",
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Filbert | Full-Stack Developer",
+    title: "F-Root | Full-Stack Developer",
     description: "Front-End Developer & Software Engineer based in Jakarta, Indonesia.",
   },
   robots: {

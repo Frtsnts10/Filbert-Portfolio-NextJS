@@ -1,8 +1,8 @@
 {
-  "name": "filbert-portfolio",
+  "name": "f-root-portfolio",
   "version": "1.0.0",
-  "description": "Portfolio of Filbert — Front-End Developer & Software Engineer based in Jakarta, Indonesia.",
-  "author": "Filbert",
+  "description": "Portfolio of F-Root — Front-End Developer & Software Engineer based in Jakarta, Indonesia.",
+  "author": "F-Root",
   "private": true,
   "scripts": {
     "dev": "next dev",
