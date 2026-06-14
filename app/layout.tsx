@@ -19,15 +19,49 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Filbert | Full-Stack Developer",
+  metadataBase: new URL("https://filbert-portfolio.vercel.app"), // Replace with your actual domain
+  title: {
+    default: "Filbert | Full-Stack Developer",
+    template: "%s | Filbert",
+  },
   description:
     "Portfolio of Filbert — Front-End Developer & Software Engineer based in Jakarta, Indonesia. Specializing in Next.js, React, and modern web technologies.",
-  keywords: ["Filbert", "Portfolio", "Developer", "Next.js", "React", "Frontend"],
+  keywords: [
+    "Filbert", 
+    "Portfolio", 
+    "Developer", 
+    "Next.js", 
+    "React", 
+    "Frontend",
+    "Full-Stack",
+    "Software Engineer",
+    "Jakarta"
+  ],
   authors: [{ name: "Filbert" }],
+  creator: "Filbert",
   openGraph: {
     title: "Filbert | Full-Stack Developer",
     description: "Front-End Developer & Software Engineer based in Jakarta, Indonesia.",
+    url: "https://filbert-portfolio.vercel.app", // Replace with your actual domain
+    siteName: "Filbert Portfolio",
+    locale: "en_US",
     type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Filbert | Full-Stack Developer",
+    description: "Front-End Developer & Software Engineer based in Jakarta, Indonesia.",
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-video-preview": -1,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+    },
   },
 };
 
