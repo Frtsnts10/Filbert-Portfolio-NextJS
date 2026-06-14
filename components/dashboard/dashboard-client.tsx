@@ -215,7 +215,12 @@ export default function DashboardClient({ initialProjects, initialSections }: { 
       {/* Main Content Area */}
       <div className="flex-1 min-w-0 flex flex-col overflow-hidden">
         {activeTab === "Home" && (
-          <AnalyticsTab metrics={metrics} loadingMetrics={loadingMetrics} />
+          <AnalyticsTab 
+            metrics={metrics} 
+            loadingMetrics={loadingMetrics} 
+            projects={projects}
+            sections={sections}
+          />
         )}
 
         {activeTab === "Projects" && (
