@@ -9,22 +9,27 @@ interface ContactTabProps {
 }
 
 export function ContactTab({ sectionData, onSave, isLoading }: ContactTabProps) {
+  const fallbackSocials = DEFAULT_SOCIALS.map(s => {
+    const { icon, ...rest } = s as any;
+    return rest;
+  });
+
   const [form, setForm] = useState<{ socials: any[] }>({
-    socials: []
+    socials: fallbackSocials
   });
   const [currentPage, setCurrentPage] = useState(1);
   const itemsPerPage = 4;
 
   useEffect(() => {
-    const fallbackSocials = DEFAULT_SOCIALS.map(s => {
-      const { icon, ...rest } = s as any;
-      return rest;
-    });
-
-    if (sectionData) {
+    if (sectionData && sectionData.socials?.length > 0) {
       setForm(prev => ({
         ...prev,
-        socials: sectionData.socials?.length > 0 ? sectionData.socials : fallbackSocials
+        socials: sectionData.socials
+      }));
+    } else {
+      setForm(prev => ({
+        ...prev,
+        socials: fallbackSocials
       }));
     }
   }, [sectionData]);
