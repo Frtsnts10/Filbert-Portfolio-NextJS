@@ -19,7 +19,7 @@ import { ContactTab } from "./ContactTab";
 export default function DashboardClient({ initialProjects, initialSections }: { initialProjects: any[], initialSections: any[] }) {
   const [projects, setProjects] = useState(initialProjects);
   const [sections, setSections] = useState(initialSections);
-  const [activeTab, setActiveTab] = useState("experience"); // Default to experience for testing
+  const [activeTab, setActiveTab] = useState("Home");
   const [loadingId, setLoadingId] = useState<string | null>(null);
   const [isSyncing, setIsSyncing] = useState(false);
   
