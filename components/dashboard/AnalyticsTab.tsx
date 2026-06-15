@@ -1,3 +1,6 @@
+"use client";
+
+import { useState, useEffect } from "react";
 import { Users, MousePointerClick, FolderGit2, Layers, TrendingUp } from "lucide-react";
 import { AreaChart, Area, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer } from "recharts";
 
@@ -20,6 +23,12 @@ const mockChartData = Array.from({ length: 7 }).map((_, i) => {
 });
 
 export function AnalyticsTab({ metrics, loadingMetrics, projects = [], sections = [] }: AnalyticsTabProps) {
+  const [isMounted, setIsMounted] = useState(false);
+  
+  useEffect(() => {
+    setIsMounted(true);
+  }, []);
+
   const visibleProjects = projects.filter(p => p.is_visible).length;
   
   return (
@@ -92,7 +101,8 @@ export function AnalyticsTab({ metrics, loadingMetrics, projects = [], sections 
         </div>
         
         <div className="h-[300px] w-full">
-          <ResponsiveContainer width="100%" height="100%">
+          {isMounted && (
+            <ResponsiveContainer width="100%" height="100%">
             <AreaChart data={mockChartData} margin={{ top: 10, right: 10, left: -20, bottom: 0 }}>
               <defs>
                 <linearGradient id="colorVisits" x1="0" y1="0" x2="0" y2="1">
@@ -148,6 +158,7 @@ export function AnalyticsTab({ metrics, loadingMetrics, projects = [], sections 
               />
             </AreaChart>
           </ResponsiveContainer>
+        )}
         </div>
         <div className="mt-4 text-xs text-white/40 text-center flex items-center justify-center gap-2">
           <span>* Trend data is simulated. Connect Vercel Analytics API to pull live time-series data.</span>
