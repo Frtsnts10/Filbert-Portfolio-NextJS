@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@import "react-easy-crop/react-easy-crop.css";
 
 /* ============================================
    DESIGN SYSTEM — Dev OS / Terminal Theme
@@ -281,4 +282,15 @@ body {
   border: 1px solid var(--border-dim);
   background: rgba(0, 255, 136, 0.07);
   color: var(--accent-green);
+}
+
+/* ============================================
+   CROPPER OVERRIDES
+   ============================================ */
+.reactEasyCrop_Container {
+  position: absolute !important;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
 }

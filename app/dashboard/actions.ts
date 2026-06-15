@@ -1,5 +1,4 @@
-"use server";
-
+// Client-side fetch functions
 import { db } from "@/lib/firebase/config";
 import { collection, getDocs, query, orderBy } from "firebase/firestore";
 
