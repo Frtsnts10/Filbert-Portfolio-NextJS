@@ -3,6 +3,7 @@ import { Space_Grotesk, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import { Toaster } from "react-hot-toast";
 import { Analytics } from "@vercel/analytics/react";
+import { SpeedInsights } from "@vercel/speed-insights/react";
 
 const spaceGrotesk = Space_Grotesk({
   variable: "--font-display",
@@ -80,6 +81,7 @@ export default function RootLayout({
         <div className="grid-bg" aria-hidden="true" />
         {children}
         <Analytics />
+        <SpeedInsights />
         <Toaster position="bottom-right" toastOptions={{
           style: {
             background: '#1a1a1a',

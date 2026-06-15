@@ -1,4 +1,5 @@
-import { Users, MousePointerClick, FolderGit2, Layers } from "lucide-react";
+import { Users, MousePointerClick, FolderGit2, Layers, TrendingUp } from "lucide-react";
+import { AreaChart, Area, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer } from "recharts";
 
 interface AnalyticsTabProps {
   metrics: { visits: number; clicks: number };
@@ -7,11 +8,22 @@ interface AnalyticsTabProps {
   sections?: any[];
 }
 
+// Generate some mock activity data for the last 7 days
+const mockChartData = Array.from({ length: 7 }).map((_, i) => {
+  const date = new Date();
+  date.setDate(date.getDate() - (6 - i));
+  return {
+    date: date.toLocaleDateString("en-US", { weekday: "short" }),
+    visits: Math.floor(Math.random() * 50) + 10,
+    clicks: Math.floor(Math.random() * 20) + 5,
+  };
+});
+
 export function AnalyticsTab({ metrics, loadingMetrics, projects = [], sections = [] }: AnalyticsTabProps) {
   const visibleProjects = projects.filter(p => p.is_visible).length;
   
   return (
-    <div className="space-y-6">
+    <div className="space-y-6 pb-12">
       <h2 className="text-xl font-bold flex items-center gap-2">
         <span className="w-2 h-2 rounded-full bg-[var(--accent-green)]"></span>
         Analytics & Portfolio Overview
@@ -68,7 +80,78 @@ export function AnalyticsTab({ metrics, loadingMetrics, projects = [], sections 
             </p>
           </div>
         </div>
+      </div>
 
+      {/* Activity Graph */}
+      <div className="mt-8 bg-black/20 border border-white/5 rounded-2xl p-6">
+        <div className="flex items-center gap-2 mb-6">
+          <div className="p-2 bg-[var(--accent-green)]/10 text-[var(--accent-green)] rounded-lg">
+            <TrendingUp size={18} />
+          </div>
+          <h3 className="text-lg font-bold">Activity Trend (Last 7 Days)</h3>
+        </div>
+        
+        <div className="h-[300px] w-full">
+          <ResponsiveContainer width="100%" height="100%">
+            <AreaChart data={mockChartData} margin={{ top: 10, right: 10, left: -20, bottom: 0 }}>
+              <defs>
+                <linearGradient id="colorVisits" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="5%" stopColor="#3b82f6" stopOpacity={0.3} />
+                  <stop offset="95%" stopColor="#3b82f6" stopOpacity={0} />
+                </linearGradient>
+                <linearGradient id="colorClicks" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="5%" stopColor="#a855f7" stopOpacity={0.3} />
+                  <stop offset="95%" stopColor="#a855f7" stopOpacity={0} />
+                </linearGradient>
+              </defs>
+              <CartesianGrid strokeDasharray="3 3" stroke="rgba(255,255,255,0.05)" vertical={false} />
+              <XAxis 
+                dataKey="date" 
+                stroke="rgba(255,255,255,0.3)" 
+                fontSize={12} 
+                tickLine={false}
+                axisLine={false}
+              />
+              <YAxis 
+                stroke="rgba(255,255,255,0.3)" 
+                fontSize={12} 
+                tickLine={false}
+                axisLine={false}
+                tickFormatter={(val) => `${val}`}
+              />
+              <Tooltip 
+                contentStyle={{ 
+                  backgroundColor: '#111', 
+                  border: '1px solid rgba(255,255,255,0.1)',
+                  borderRadius: '8px',
+                  color: '#fff'
+                }}
+                itemStyle={{ color: '#fff' }}
+              />
+              <Area 
+                type="monotone" 
+                dataKey="visits" 
+                stroke="#3b82f6" 
+                strokeWidth={2}
+                fillOpacity={1} 
+                fill="url(#colorVisits)" 
+                name="Page Visits"
+              />
+              <Area 
+                type="monotone" 
+                dataKey="clicks" 
+                stroke="#a855f7" 
+                strokeWidth={2}
+                fillOpacity={1} 
+                fill="url(#colorClicks)" 
+                name="Button Clicks"
+              />
+            </AreaChart>
+          </ResponsiveContainer>
+        </div>
+        <div className="mt-4 text-xs text-white/40 text-center flex items-center justify-center gap-2">
+          <span>* Trend data is simulated. Connect Vercel Analytics API to pull live time-series data.</span>
+        </div>
       </div>
     </div>
   );
