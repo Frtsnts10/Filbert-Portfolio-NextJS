@@ -4,6 +4,7 @@ import { storage } from "@/lib/firebase/config";
 import { ref, uploadBytesResumable, getDownloadURL } from "firebase/storage";
 import Image from "next/image";
 import Cropper from "react-easy-crop";
+import "react-easy-crop/react-easy-crop.css";
 import getCroppedImg from "@/lib/utils/cropImage";
 
 interface AboutTabProps {
