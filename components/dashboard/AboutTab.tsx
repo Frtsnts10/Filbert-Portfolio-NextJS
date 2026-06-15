@@ -3,6 +3,8 @@ import { Save, Upload, Image as ImageIcon } from "lucide-react";
 import { storage } from "@/lib/firebase/config";
 import { ref, uploadBytesResumable, getDownloadURL } from "firebase/storage";
 import Image from "next/image";
+import Cropper from "react-easy-crop";
+import getCroppedImg from "@/lib/utils/cropImage";
 
 interface AboutTabProps {
   sectionData: any;
@@ -28,13 +30,40 @@ export function AboutTab({ sectionData, onSave, isLoading }: AboutTabProps) {
   const [uploadProgress, setUploadProgress] = useState(0);
   const fileInputRef = useRef<HTMLInputElement>(null);
 
-  const handleImageUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
-    const file = e.target.files?.[0];
-    if (!file) return;
+  // Crop State
+  const [imageSrc, setImageSrc] = useState<string | null>(null);
+  const [crop, setCrop] = useState({ x: 0, y: 0 });
+  const [zoom, setZoom] = useState(1);
+  const [croppedAreaPixels, setCroppedAreaPixels] = useState<any>(null);
+  const [showCropModal, setShowCropModal] = useState(false);
 
+  const handleFileSelect = (e: React.ChangeEvent<HTMLInputElement>) => {
+    if (e.target.files && e.target.files.length > 0) {
+      const file = e.target.files[0];
+      const reader = new FileReader();
+      reader.addEventListener("load", () => {
+        setImageSrc(reader.result?.toString() || null);
+        setShowCropModal(true);
+      });
+      reader.readAsDataURL(file);
+    }
+  };
+
+  const onCropComplete = (croppedArea: any, croppedAreaPixels: any) => {
+    setCroppedAreaPixels(croppedAreaPixels);
+  };
+
+  const uploadCroppedImage = async () => {
     try {
+      if (!imageSrc || !croppedAreaPixels) return;
       setUploading(true);
-      const storageRef = ref(storage, `avatars/${Date.now()}_${file.name}`);
+      setShowCropModal(false);
+
+      const croppedImageBlob = await getCroppedImg(imageSrc, croppedAreaPixels, 0);
+      if (!croppedImageBlob) throw new Error("Failed to crop image");
+
+      const file = new File([croppedImageBlob], `avatar_${Date.now()}.jpg`, { type: "image/jpeg" });
+      const storageRef = ref(storage, `avatars/${file.name}`);
       const uploadTask = uploadBytesResumable(storageRef, file);
 
       uploadTask.on(
@@ -52,10 +81,11 @@ export function AboutTab({ sectionData, onSave, isLoading }: AboutTabProps) {
           setForm((prev: any) => ({ ...prev, avatarUrl: downloadURL }));
           setUploading(false);
           setUploadProgress(0);
+          setImageSrc(null);
         }
       );
-    } catch (error) {
-      console.error(error);
+    } catch (e) {
+      console.error(e);
       setUploading(false);
     }
   };
@@ -78,7 +108,8 @@ export function AboutTab({ sectionData, onSave, isLoading }: AboutTabProps) {
   }, [sectionData]);
 
   return (
-    <div className="flex flex-col h-full space-y-6">
+    <>
+      <div className="flex flex-col h-full space-y-6">
       <div className="flex-1 overflow-y-auto pr-2 no-scrollbar">
         <div className="bg-black/20 border border-white/5 rounded-2xl p-6 space-y-6">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -141,7 +172,7 @@ export function AboutTab({ sectionData, onSave, isLoading }: AboutTabProps) {
                 accept="image/*"
                 className="hidden"
                 ref={fileInputRef}
-                onChange={handleImageUpload}
+                onChange={handleFileSelect}
               />
               <button
                 onClick={() => fileInputRef.current?.click()}
@@ -192,5 +223,58 @@ export function AboutTab({ sectionData, onSave, isLoading }: AboutTabProps) {
         </button>
       </div>
     </div>
+
+      {/* Crop Modal */}
+      {showCropModal && imageSrc && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-sm p-4">
+          <div className="bg-[#111] border border-white/10 rounded-2xl p-6 w-full max-w-md shadow-2xl">
+            <h3 className="text-xl font-bold mb-4 text-white">Crop Profile Picture</h3>
+            
+            <div className="relative w-full h-64 bg-black/50 rounded-xl overflow-hidden mb-6">
+              <Cropper
+                image={imageSrc}
+                crop={crop}
+                zoom={zoom}
+                aspect={1} // Square aspect ratio
+                cropShape="round"
+                showGrid={false}
+                onCropChange={setCrop}
+                onZoomChange={setZoom}
+                onCropComplete={onCropComplete}
+              />
+            </div>
+            
+            <div className="mb-6">
+              <label className="block text-xs font-mono text-white/50 mb-2 uppercase">Zoom</label>
+              <input
+                type="range"
+                value={zoom}
+                min={1}
+                max={3}
+                step={0.1}
+                aria-labelledby="Zoom"
+                onChange={(e) => setZoom(Number(e.target.value))}
+                className="w-full accent-[var(--accent-green)]"
+              />
+            </div>
+
+            <div className="flex gap-3 justify-end">
+              <button
+                onClick={() => setShowCropModal(false)}
+                className="px-4 py-2 rounded-lg text-sm text-white/60 hover:text-white hover:bg-white/5 transition-colors"
+              >
+                Cancel
+              </button>
+              <button
+                onClick={uploadCroppedImage}
+                className="px-4 py-2 bg-[var(--accent-green)] text-black rounded-lg text-sm font-bold hover:bg-[var(--accent-green)]/90 transition-colors"
+              >
+                Crop & Upload
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+    </>
   );
 }
