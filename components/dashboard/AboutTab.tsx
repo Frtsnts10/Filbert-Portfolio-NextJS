@@ -236,12 +236,27 @@ export function AboutTab({ sectionData, onSave, isLoading }: AboutTabProps) {
                 image={imageSrc}
                 crop={crop}
                 zoom={zoom}
-                aspect={1} // Square aspect ratio
+                aspect={1}
                 cropShape="round"
                 showGrid={false}
                 onCropChange={setCrop}
                 onZoomChange={setZoom}
                 onCropComplete={onCropComplete}
+                style={{
+                  containerStyle: {
+                    position: 'absolute',
+                    top: 0, left: 0, right: 0, bottom: 0,
+                    backgroundColor: 'rgba(0,0,0,0.5)'
+                  },
+                  mediaStyle: {
+                    maxWidth: 'none', // Critical to override Tailwind img reset
+                    willChange: 'transform'
+                  },
+                  cropAreaStyle: {
+                    border: '2px solid rgba(0, 255, 136, 0.5)', // Match theme accent
+                    boxShadow: '0 0 0 9999em rgba(0,0,0,0.5)'
+                  }
+                }}
               />
             </div>
             
