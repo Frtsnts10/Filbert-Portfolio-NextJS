@@ -19,8 +19,7 @@ const tabs = [
       { type: "field", key: "Status", value: "Graduated ✓" },
       { type: "gap" },
       { type: "comment", text: "# Foundation" },
-      { type: "text", text: "Strong grounding in programming, system" },
-      { type: "text", text: "design, and collaborative problem-solving." },
+      { type: "text", text: "Strong grounding in programming, system design, and collaborative problem-solving." },
     ],
   },
   {
@@ -35,8 +34,7 @@ const tabs = [
       { type: "field", key: "Love", value: "Modern frameworks & beautiful UIs" },
       { type: "field", key: "Goal", value: "Push creative boundaries" },
       { type: "gap" },
-      { type: "text", text: "I thrive on creating solutions that matter" },
-      { type: "text", text: "and bringing ideas to life through code." },
+      { type: "text", text: "I thrive on creating solutions that matter and bringing ideas to life through code." },
     ],
   },
   {
@@ -51,8 +49,7 @@ const tabs = [
       { type: "field", key: "Design", value: "Beautiful & functional" },
       { type: "field", key: "Process", value: "Iterative & collaborative" },
       { type: "gap" },
-      { type: "text", text: "Every project is an opportunity to learn," },
-      { type: "text", text: "grow, and deliver real value." },
+      { type: "text", text: "Every project is an opportunity to learn, grow, and deliver real value." },
     ],
   },
 ] as const;

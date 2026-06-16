@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import { Users, MousePointerClick, FolderGit2, Layers, TrendingUp } from "lucide-react";
+import { Users, MousePointerClick, FolderGit2, Layers, TrendingUp, RefreshCw } from "lucide-react";
 import { AreaChart, Area, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer } from "recharts";
 
 interface AnalyticsTabProps {
@@ -9,10 +9,11 @@ interface AnalyticsTabProps {
   loadingMetrics: boolean;
   projects?: any[];
   sections?: any[];
+  onRefresh?: () => void;
 }
 
 // Generate some mock activity data for the last 7 days
-const mockChartData = Array.from({ length: 7 }).map((_, i) => {
+const generateMockData = () => Array.from({ length: 7 }).map((_, i) => {
   const date = new Date();
   date.setDate(date.getDate() - (6 - i));
   return {
@@ -22,21 +23,45 @@ const mockChartData = Array.from({ length: 7 }).map((_, i) => {
   };
 });
 
-export function AnalyticsTab({ metrics, loadingMetrics, projects = [], sections = [] }: AnalyticsTabProps) {
+export function AnalyticsTab({ metrics, loadingMetrics, projects = [], sections = [], onRefresh }: AnalyticsTabProps) {
   const [isMounted, setIsMounted] = useState(false);
+  const [chartData, setChartData] = useState<any[]>([]);
+  const [isSyncing, setIsSyncing] = useState(false);
   
   useEffect(() => {
     setIsMounted(true);
+    setChartData(generateMockData());
   }, []);
+
+  const handleSync = async () => {
+    setIsSyncing(true);
+    if (onRefresh) {
+      await onRefresh();
+    }
+    setChartData(generateMockData());
+    setTimeout(() => {
+      setIsSyncing(false);
+    }, 600); // Simulate network delay for UI feedback
+  };
 
   const visibleProjects = projects.filter(p => p.is_visible).length;
   
   return (
     <div className="space-y-6 pb-12">
-      <h2 className="text-xl font-bold flex items-center gap-2">
-        <span className="w-2 h-2 rounded-full bg-[var(--accent-green)]"></span>
-        Analytics & Portfolio Overview
-      </h2>
+      <div className="flex justify-between items-center">
+        <h2 className="text-xl font-bold flex items-center gap-2">
+          <span className="w-2 h-2 rounded-full bg-[var(--accent-green)]"></span>
+          Analytics & Portfolio Overview
+        </h2>
+        <button
+          onClick={handleSync}
+          disabled={loadingMetrics || isSyncing}
+          className="flex items-center gap-2 px-3 py-1.5 bg-white/5 hover:bg-white/10 border border-white/10 rounded-lg text-sm text-white transition-colors disabled:opacity-50"
+        >
+          <RefreshCw size={16} className={isSyncing || loadingMetrics ? "animate-spin" : ""} />
+          Sync
+        </button>
+      </div>
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         {/* Metric 1: Visits */}
         <div className="p-6 bg-black/20 border border-white/5 rounded-2xl flex items-center gap-4">
@@ -103,7 +128,7 @@ export function AnalyticsTab({ metrics, loadingMetrics, projects = [], sections 
         <div className="h-[300px] w-full">
           {isMounted && (
             <ResponsiveContainer width="100%" height="100%">
-            <AreaChart data={mockChartData} margin={{ top: 10, right: 10, left: -20, bottom: 0 }}>
+            <AreaChart data={chartData} margin={{ top: 10, right: 10, left: -20, bottom: 0 }}>
               <defs>
                 <linearGradient id="colorVisits" x1="0" y1="0" x2="0" y2="1">
                   <stop offset="5%" stopColor="#3b82f6" stopOpacity={0.3} />

@@ -37,22 +37,24 @@ export default function DashboardClient({ initialProjects, initialSections }: { 
     { id: "contact", icon: LayoutTemplate, label: "Contact Section" },
   ];
 
+  const fetchMetrics = async () => {
+    setLoadingMetrics(true);
+    try {
+      const visitDoc = await getDoc(doc(db, "metrics", "visits"));
+      const clickDoc = await getDoc(doc(db, "metrics", "clicks"));
+      
+      setMetrics({
+        visits: visitDoc.exists() ? visitDoc.data().count : 0,
+        clicks: clickDoc.exists() ? clickDoc.data().count : 0,
+      });
+    } catch (err) {
+      console.error("Failed to fetch metrics", err);
+    } finally {
+      setLoadingMetrics(false);
+    }
+  };
+
   useEffect(() => {
-    const fetchMetrics = async () => {
-      try {
-        const visitDoc = await getDoc(doc(db, "metrics", "visits"));
-        const clickDoc = await getDoc(doc(db, "metrics", "clicks"));
-        
-        setMetrics({
-          visits: visitDoc.exists() ? visitDoc.data().count : 0,
-          clicks: clickDoc.exists() ? clickDoc.data().count : 0,
-        });
-      } catch (err) {
-        console.error("Failed to fetch metrics", err);
-      } finally {
-        setLoadingMetrics(false);
-      }
-    };
     fetchMetrics();
 
     // Auto-fetch GitHub projects and merge with Firestore preferences
@@ -78,7 +80,8 @@ export default function DashboardClient({ initialProjects, initialSections }: { 
   const toggleSectionVisibility = async (sectionId: string) => {
     setLoadingId(`visibility-${sectionId}`);
     const existingSection = sections.find(s => s.id === sectionId);
-    const newStatus = existingSection ? !existingSection.is_visible : false;
+    const currentStatus = existingSection?.is_visible ?? true;
+    const newStatus = !currentStatus;
     
     if (existingSection) {
       setSections(prev => prev.map(s => s.id === sectionId ? { ...s, is_visible: newStatus } : s));
@@ -190,7 +193,7 @@ export default function DashboardClient({ initialProjects, initialSections }: { 
   };
 
   const activeSectionData = sections.find(s => s.id === activeTab);
-  const isSectionVisible = activeSectionData ? activeSectionData.is_visible : true;
+  const isSectionVisible = activeSectionData?.is_visible ?? true;
 
   return (
     <div className="flex flex-col md:flex-row gap-8 h-full">
@@ -220,6 +223,7 @@ export default function DashboardClient({ initialProjects, initialSections }: { 
             loadingMetrics={loadingMetrics} 
             projects={projects}
             sections={sections}
+            onRefresh={fetchMetrics}
           />
         )}
 
