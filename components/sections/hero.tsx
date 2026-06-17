@@ -136,7 +136,7 @@ export default function Hero({ data }: { data?: any }) {
             <div className="scanlines absolute inset-0 pointer-events-none" aria-hidden="true" />
 
             <div
-              className="relative p-5 sm:p-8 min-h-[550px]"
+              className="relative p-5 sm:p-8 min-h-[450px] sm:min-h-[550px]"
               style={{ fontFamily: "var(--font-mono)" }}
             >
               {/* Boot sequence */}
@@ -186,7 +186,7 @@ export default function Hero({ data }: { data?: any }) {
 
                   <div className="mb-4 pl-1 sm:pl-2">
                     <h1
-                      className="font-bold leading-none text-4xl xs:text-5xl sm:text-7xl md:text-8xl"
+                      className="font-bold leading-none text-5xl sm:text-7xl md:text-8xl"
                       style={{
                         fontFamily: "var(--font-display)",
                         background:
