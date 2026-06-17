@@ -111,7 +111,7 @@ export default function Hero({ data }: { data?: any }) {
       />
 
       {/* Floating particles (Client-only) */}
-      {hasMounted && [...Array(12)].map((_, i) => (
+      {hasMounted && [...Array(6)].map((_, i) => (
         <span
           key={i}
           className="particle"

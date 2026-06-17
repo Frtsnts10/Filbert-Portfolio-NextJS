@@ -82,12 +82,7 @@ body {
     linear-gradient(90deg, rgba(0, 255, 136, 0.03) 1px, transparent 1px);
   background-size: 48px 48px;
   mask-image: radial-gradient(ellipse at 50% 50%, black 40%, transparent 100%);
-  animation: gridPulse 8s ease-in-out infinite;
-}
-
-@keyframes gridPulse {
-  0%, 100% { opacity: 0.6; }
-  50%       { opacity: 1; }
+  opacity: 0.8;
 }
 
 /* ============================================
@@ -105,12 +100,6 @@ body {
     rgba(0, 0, 0, 0.06) 2px,
     rgba(0, 0, 0, 0.06) 4px
   );
-  animation: scanlineScroll 12s linear infinite;
-}
-
-@keyframes scanlineScroll {
-  from { background-position: 0 0; }
-  to   { background-position: 0 100px; }
 }
 
 /* ============================================

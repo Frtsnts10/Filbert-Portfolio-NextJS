@@ -30,19 +30,26 @@ export default function Navbar() {
   }, []);
 
   useEffect(() => {
+    let ticking = false;
     const handleScroll = () => {
-      setScrolled(window.scrollY > 50);
+      if (!ticking) {
+        window.requestAnimationFrame(() => {
+          setScrolled(window.scrollY > 50);
 
-      // Determine active section
-      const sections = navLinks.map((l) => document.getElementById(l.id));
-      const scrollY = window.scrollY + 120;
+          // Determine active section
+          const sections = navLinks.map((l) => document.getElementById(l.id));
+          const scrollY = window.scrollY + 120;
 
-      for (let i = sections.length - 1; i >= 0; i--) {
-        const section = sections[i];
-        if (section && section.offsetTop <= scrollY) {
-          setActiveSection(navLinks[i].id);
-          break;
-        }
+          for (let i = sections.length - 1; i >= 0; i--) {
+            const section = sections[i];
+            if (section && section.offsetTop <= scrollY) {
+              setActiveSection(navLinks[i].id);
+              break;
+            }
+          }
+          ticking = false;
+        });
+        ticking = true;
       }
     };
 
