@@ -1,8 +1,6 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { db } from "@/lib/firebase/config";
-import { doc, updateDoc, increment, setDoc, getDoc } from "firebase/firestore";
 
 export default function Tracker() {
   const hasTracked = useRef(false);
@@ -15,6 +13,9 @@ export default function Tracker() {
     // Track visit
     const trackVisit = async () => {
       try {
+        const { db } = await import("@/lib/firebase/config");
+        const { doc, updateDoc, increment, setDoc, getDoc } = await import("firebase/firestore");
+        
         const docRef = doc(db, "metrics", "visits");
         
         // Ensure document exists first
@@ -38,6 +39,9 @@ export default function Tracker() {
 // Helper to track generic clicks
 export const trackClick = async (buttonName: string = "generic_click") => {
   try {
+    const { db } = await import("@/lib/firebase/config");
+    const { doc, updateDoc, increment, setDoc, getDoc } = await import("firebase/firestore");
+    
     const docRef = doc(db, "metrics", "clicks");
     
     const snapshot = await getDoc(docRef);
