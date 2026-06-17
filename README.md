@@ -11,7 +11,7 @@
 
 **Personal portfolio & CMS — built with Next.js App Router, Firebase, and Tailwind CSS.**
 
-[🌐 Live Demo](https://f-root.is-a.dev) · [📊 Dashboard](https://f-root.dev/dashboard) · [🐛 Report Bug](https://github.com/Frtsnts10/Filbert-Portfolio-NextJS/issues)
+[🌐 Live Demo](https://f-root.is-a.dev) · [📊 Dashboard](https://f-root.is-a.dev/dashboard) · [🐛 Report Bug](https://github.com/Frtsnts10/Filbert-Portfolio-NextJS/issues)
 
 </div>
 
