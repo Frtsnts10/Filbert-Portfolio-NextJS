@@ -15,8 +15,9 @@ import { ExperienceTab } from "./ExperienceTab";
 import { LanguageTab } from "./LanguageTab";
 import { ContactTab } from "./ContactTab";
 
- 
-export default function DashboardClient({ initialProjects, initialSections }: { initialProjects: any[], initialSections: any[] }) {
+import type { Project, Section } from "@/app/dashboard/actions";
+
+export default function DashboardClient({ initialProjects, initialSections }: { initialProjects: Project[], initialSections: Section[] }) {
   const [projects, setProjects] = useState(initialProjects);
   const [sections, setSections] = useState(initialSections);
   const [activeTab, setActiveTab] = useState("Home");
@@ -75,6 +76,7 @@ export default function DashboardClient({ initialProjects, initialSections }: { 
       }
     };
     fetchGitHub();
+  // eslint-disable-next-line react-hooks/exhaustive-deps -- initialProjects is intentional seed data; adding it as dep would overwrite user drag-and-drop edits
   }, []);
 
   const toggleSectionVisibility = async (sectionId: string) => {

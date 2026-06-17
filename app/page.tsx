@@ -2,6 +2,7 @@ import nextDynamic from "next/dynamic";
 import Navbar from "@/components/layout/navbar";
 import Tracker from "@/components/ui/tracker";
 import { getSections } from "@/app/dashboard/actions";
+import type { Section } from "@/app/dashboard/actions";
 
 // Critical sections — loaded immediately
 import Hero from "@/components/sections/hero";
@@ -49,22 +50,22 @@ const Contact = nextDynamic(() => import("@/components/sections/contact"), {
   loading: () => <SectionSkeleton />,
 });
 
-export const dynamic = "force-dynamic";
+// Revalidate every 60 seconds (ISR) — sections change only via admin dashboard
+export const revalidate = 60;
 
 export default async function Home() {
   const sections = await getSections();
-  
+
   // Helper to get full section data
-  const getSectionData = (id: string) => {
-     
-    return sections.find((s: any) => s.id === id) || null;
+  const getSectionData = (id: string): Section | null => {
+    return sections.find((s: Section) => s.id === id) ?? null;
   };
 
   // Helper to check visibility (default to true if not found in db or undefined)
-  const isVisible = (id: string) => {
+  const isVisible = (id: string): boolean => {
     const section = getSectionData(id);
     if (!section || section.is_visible === undefined) return true;
-    return section.is_visible;
+    return section.is_visible as boolean;
   };
 
   return (
@@ -74,7 +75,7 @@ export default async function Home() {
     >
       <Tracker />
       <Navbar />
-      
+
       {isVisible("hero") && <Hero data={getSectionData("hero")} />}
       {isVisible("about") && <AboutMe data={getSectionData("about")} />}
       {isVisible("experience") && <Experience data={getSectionData("experience")} />}

@@ -47,6 +47,7 @@ export function ContactTab({ sectionData, onSave, isLoading }: ContactTabProps) 
         terminalLine2: "All channels are monitored regularly"
       }));
     }
+  // eslint-disable-next-line react-hooks/exhaustive-deps -- fallbackSocials is derived from a stable import constant and never changes
   }, [sectionData]);
 
   const totalItems = form.socials?.length || 0;

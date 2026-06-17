@@ -5,18 +5,7 @@ import { motion } from "framer-motion";
 import { ExternalLink, Star } from "lucide-react";
 import { FaGithub as Github } from "react-icons/fa";
 import { getProjects } from "@/app/dashboard/actions";
-
-interface Project {
-  id: string | number;
-  name: string;
-  description: string;
-  url: string;
-  language: string;
-  stars: number;
-  topics: string[];
-  updated: string;
-  source?: "github" | "dashboard";
-}
+import type { Project } from "@/app/dashboard/actions";
 
 const LANG_COLORS: Record<string, string> = {
   TypeScript: "#3178c6",
@@ -31,8 +20,8 @@ const LANG_COLORS: Record<string, string> = {
 
 function ProjectCard({ project, index }: { project: Project; index: number }) {
   const [isHovered, setIsHovered] = useState(false);
-  const langColor = LANG_COLORS[project.language] || "#6b7a8d";
-  const repoPath = `~/projects/${project.name.toLowerCase().replace(/ /g, "-")}`;
+  const langColor = LANG_COLORS[project.language ?? ""] || "#6b7a8d";
+  const repoPath = `~/projects/${(project.name ?? "").toLowerCase().replace(/ /g, "-")}`;
 
   return (
     <motion.div
@@ -92,9 +81,9 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
                   transition: "color 0.2s",
                 }}
               >
-                {project.name.replace(/-/g, " ")}
+                {(project.name ?? "").replace(/-/g, " ")}
               </h3>
-              {project.stars > 0 && (
+              {(project.stars ?? 0) > 0 && (
                 <span
                   className="flex items-center gap-1 text-xs flex-shrink-0"
                   style={{ color: "#fbbf24", fontFamily: "var(--font-mono)" }}
@@ -113,9 +102,9 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
           </div>
 
           {/* Topics */}
-          {project.topics.length > 0 && (
+          {(project.topics ?? []).length > 0 && (
             <div className="flex flex-wrap gap-1.5 mb-4">
-              {project.topics.slice(0, 3).map((topic) => (
+              {(project.topics ?? []).slice(0, 3).map((topic) => (
                 <span
                   key={topic}
                   className="text-xs px-2 py-0.5 rounded"
@@ -158,7 +147,7 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
             <motion.a
               whileHover={{ scale: 1.06 }}
               whileTap={{ scale: 0.95 }}
-              href={project.url}
+              href={project.url ?? "#"}
               target="_blank"
               rel="noopener noreferrer"
               className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-all"
@@ -168,7 +157,7 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
                 background: "rgba(0,255,136,0.08)",
                 border: "1px solid rgba(0,255,136,0.2)",
               }}
-              aria-label={`View ${project.name} on ${project.source === "github" ? "GitHub" : "website"}`}
+              aria-label={`View ${project.name ?? "project"} on ${project.source === "github" ? "GitHub" : "website"}`}
             >
               {project.source === "github" ? (
                 <>

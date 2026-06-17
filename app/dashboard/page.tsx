@@ -5,14 +5,13 @@ import { useRouter } from "next/navigation";
 import { auth } from "@/lib/firebase/config";
 import { onAuthStateChanged, signOut } from "firebase/auth";
 import { getProjects, getSections } from "./actions";
+import type { Project, Section } from "./actions";
 import DashboardClient from "@/components/dashboard/dashboard-client";
 
 export default function DashboardPage() {
   const [loading, setLoading] = useState(true);
-   
-  const [projects, setProjects] = useState<any[]>([]);
-   
-  const [sections, setSections] = useState<any[]>([]);
+  const [projects, setProjects] = useState<Project[]>([]);
+  const [sections, setSections] = useState<Section[]>([]);
   const router = useRouter();
 
   useEffect(() => {
@@ -51,8 +50,8 @@ export default function DashboardPage() {
             <h1 className="text-3xl font-bold font-display text-[var(--accent-green)]">Dashboard</h1>
             <p className="text-sm text-white/50 mt-1">Manage portfolio visibility</p>
           </div>
-          
-          <button 
+
+          <button
             onClick={handleSignOut}
             className="px-4 py-2 text-xs rounded-lg border border-red-500/30 text-red-400 hover:bg-red-500/10 transition-colors"
           >
