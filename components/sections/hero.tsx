@@ -128,7 +128,7 @@ export default function Hero({ data }: { data?: any }) {
       <div className="relative z-10 w-full max-w-4xl mx-auto">
         {/* Terminal Window */}
         <motion.div
-          initial={{ opacity: 0, y: 30, scale: 0.97 }}
+          initial={false}
           animate={{ opacity: 1, y: 0, scale: 1 }}
           transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
         >
@@ -136,11 +136,11 @@ export default function Hero({ data }: { data?: any }) {
             <div className="scanlines absolute inset-0 pointer-events-none" aria-hidden="true" />
 
             <div
-              className="relative p-5 sm:p-8"
+              className="relative p-5 sm:p-8 min-h-[550px]"
               style={{ fontFamily: "var(--font-mono)" }}
             >
               {/* Boot sequence */}
-              <div className="mb-6">
+              <div className="mb-6 min-h-[140px]">
                 <AnimatePresence>
                   {bootLines.map((line, i) => (
                     <motion.div
@@ -168,13 +168,12 @@ export default function Hero({ data }: { data?: any }) {
                 </AnimatePresence>
               </div>
 
-              {/* Main content — shown after boot */}
-              {bootLines.length >= bootSequence.length && (
-                <motion.div
-                  initial={{ opacity: 0 }}
-                  animate={{ opacity: 1 }}
-                  transition={{ duration: 0.5 }}
-                >
+              {/* Main content */}
+              <motion.div
+                initial={false}
+                animate={{ opacity: 1 }}
+                transition={{ duration: 0.5 }}
+              >
                   {/* Prompt + name */}
                   <div className="flex items-baseline gap-2 flex-wrap mb-3">
                     <span style={{ color: "var(--accent-green)", fontSize: "0.9rem" }}>
@@ -293,7 +292,6 @@ export default function Hero({ data }: { data?: any }) {
                     </motion.a>
                   </div>
                 </motion.div>
-              )}
             </div>
           </TerminalWindow>
         </motion.div>
