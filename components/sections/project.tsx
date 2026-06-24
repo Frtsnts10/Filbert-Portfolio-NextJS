@@ -1,10 +1,10 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState } from "react";
+
 import { motion } from "framer-motion";
 import { ExternalLink, Star } from "lucide-react";
 import { FaGithub as Github } from "react-icons/fa";
-import { getProjects } from "@/app/dashboard/actions";
 import type { Project } from "@/app/dashboard/actions";
 
 const LANG_COLORS: Record<string, string> = {
@@ -178,27 +178,10 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
   );
 }
 
-export default function Projects() {
-  const [projects, setProjects] = useState<Project[]>([]);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState(false);
-
-  useEffect(() => {
-    const fetchProjects = async () => {
-      try {
-        const allProjects = await getProjects();
-        // Only show visible projects, sorted by order_index
-        const visibleProjects = allProjects.filter((p) => p.is_visible);
-        setProjects(visibleProjects);
-      } catch (err) {
-        console.error(err);
-        setError(true);
-      } finally {
-        setLoading(false);
-      }
-    };
-    fetchProjects();
-  }, []);
+export default function Projects({ initialProjects = [] }: { initialProjects?: Project[] }) {
+  const projects = initialProjects.filter((p) => p.is_visible !== false);
+  const loading = false;
+  const error = false;
 
   return (
     <section

@@ -1,4 +1,6 @@
-// Client-side fetch functions
+"use server";
+
+// Server-side fetch functions
 import { db } from "@/lib/firebase/config";
 import { collection, getDocs, query, orderBy, QueryDocumentSnapshot, DocumentData } from "firebase/firestore";
 

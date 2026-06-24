@@ -1,11 +1,16 @@
 import nextDynamic from "next/dynamic";
 import Navbar from "@/components/layout/navbar";
 import Tracker from "@/components/ui/tracker";
-import { getSections } from "@/app/dashboard/actions";
+import { getSections, getProjects } from "@/app/dashboard/actions";
 import type { Section } from "@/app/dashboard/actions";
 
 // Critical sections — loaded immediately
 import Hero from "@/components/sections/hero";
+import AboutMe from "@/components/sections/about";
+import Experience from "@/components/sections/experience";
+import Languages from "@/components/sections/language";
+import Projects from "@/components/sections/project";
+import Contact from "@/components/sections/contact";
 
 import { Metadata } from "next";
 
@@ -25,28 +30,8 @@ const SectionSkeleton = () => (
   </div>
 );
 
-// Lazy-loaded sections
-const AboutMe = nextDynamic(() => import("@/components/sections/about"), {
-  loading: () => <SectionSkeleton />,
-});
-
-const Experience = nextDynamic(() => import("@/components/sections/experience"), {
-  loading: () => <SectionSkeleton />,
-});
-
-const Languages = nextDynamic(() => import("@/components/sections/language"), {
-  loading: () => <SectionSkeleton />,
-});
-
-const Projects = nextDynamic(() => import("@/components/sections/project"), {
-  loading: () => <SectionSkeleton />,
-});
-
+// Lazy-loaded sections (Heavy ones)
 const ProjectsProgress = nextDynamic(() => import("@/components/sections/progress"), {
-  loading: () => <SectionSkeleton />,
-});
-
-const Contact = nextDynamic(() => import("@/components/sections/contact"), {
   loading: () => <SectionSkeleton />,
 });
 
@@ -54,7 +39,7 @@ const Contact = nextDynamic(() => import("@/components/sections/contact"), {
 export const revalidate = 60;
 
 export default async function Home() {
-  const sections = await getSections();
+  const [sections, projects] = await Promise.all([getSections(), getProjects()]);
 
   // Helper to get full section data
   const getSectionData = (id: string): Section | null => {
@@ -80,7 +65,7 @@ export default async function Home() {
       {isVisible("about") && <AboutMe data={getSectionData("about")} />}
       {isVisible("experience") && <Experience data={getSectionData("experience")} />}
       {isVisible("language") && <Languages data={getSectionData("language")} />}
-      {isVisible("project") && <Projects />}
+      {isVisible("project") && <Projects initialProjects={projects} />}
       {isVisible("progress") && <ProjectsProgress />}
       {isVisible("contact") && <Contact data={getSectionData("contact")} />}
     </main>
