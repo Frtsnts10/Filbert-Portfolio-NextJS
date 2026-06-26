@@ -19,6 +19,7 @@ const securityHeaders = [
 const nextConfig: NextConfig = {
   compress: true,
   poweredByHeader: false,
+  serverExternalPackages: ["octokit"],
   images: {
     formats: ["image/avif", "image/webp"],
     remotePatterns: [
