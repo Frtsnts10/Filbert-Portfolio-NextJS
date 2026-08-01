@@ -133,4 +133,12 @@ See [.github/BRANCH_PROTECTION.md](.github/BRANCH_PROTECTION.md) for the full se
 
 This project is licensed under the **MIT License** — see the [LICENSE](LICENSE) file for details.
 
+---
+
+## 📝 Changelog
+
+### v1.0.1
+- Updated `next` to `v16.2.12` to address security vulnerabilities.
+- Resolved high-severity npm audit findings.
+
 Copyright © 2026 [Filbert](https://github.com/Frtsnts10)
