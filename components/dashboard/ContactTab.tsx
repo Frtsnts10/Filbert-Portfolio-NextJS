@@ -60,62 +60,6 @@ export function ContactTab({ sectionData, onSave, isLoading }: ContactTabProps) 
       <div className="flex-1 overflow-y-auto pr-2 no-scrollbar">
         <div className="bg-black/20 border border-white/5 rounded-2xl p-6 space-y-6">
           <div>
-            <label className="block text-sm font-medium text-white/60 mb-4">Section Headers</label>
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-8">
-              <input
-                type="text"
-                value={form.badge || ""}
-                placeholder="Badge (e.g. 06 / contact)"
-                onChange={(e) => setForm({ ...form, badge: e.target.value })}
-                className="w-full bg-black/40 border border-white/10 rounded-lg px-3 py-2 text-sm text-white focus:outline-none focus:border-[var(--accent-green)]"
-              />
-              <input
-                type="text"
-                value={form.titleStart || ""}
-                placeholder="Title Start (e.g. Get In )"
-                onChange={(e) => setForm({ ...form, titleStart: e.target.value })}
-                className="w-full bg-black/40 border border-white/10 rounded-lg px-3 py-2 text-sm text-white focus:outline-none focus:border-[var(--accent-green)]"
-              />
-              <input
-                type="text"
-                value={form.titleHighlight || ""}
-                placeholder="Title Highlight (e.g. Touch.)"
-                onChange={(e) => setForm({ ...form, titleHighlight: e.target.value })}
-                className="w-full bg-black/40 border border-white/10 rounded-lg px-3 py-2 text-sm text-white focus:outline-none focus:border-[var(--accent-green)]"
-              />
-              <input
-                type="text"
-                value={form.description || ""}
-                placeholder="Description"
-                onChange={(e) => setForm({ ...form, description: e.target.value })}
-                className="w-full bg-black/40 border border-white/10 rounded-lg px-3 py-2 text-sm text-white focus:outline-none focus:border-[var(--accent-green)]"
-              />
-            </div>
-
-            <label className="block text-sm font-medium text-white/60 mb-4">Terminal Header</label>
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-8">
-              <input
-                type="text"
-                value={form.terminalTitle || ""}
-                placeholder="Terminal Title (e.g. ~/f-root/contact — reach-out)"
-                onChange={(e) => setForm({ ...form, terminalTitle: e.target.value })}
-                className="w-full bg-black/40 border border-white/10 rounded-lg px-3 py-2 text-sm text-white focus:outline-none focus:border-[var(--accent-green)]"
-              />
-              <input
-                type="text"
-                value={form.terminalLine1 || ""}
-                placeholder="Terminal Line 1"
-                onChange={(e) => setForm({ ...form, terminalLine1: e.target.value })}
-                className="w-full bg-black/40 border border-white/10 rounded-lg px-3 py-2 text-sm text-white focus:outline-none focus:border-[var(--accent-green)]"
-              />
-              <input
-                type="text"
-                value={form.terminalLine2 || ""}
-                placeholder="Terminal Line 2"
-                onChange={(e) => setForm({ ...form, terminalLine2: e.target.value })}
-                className="w-full bg-black/40 border border-white/10 rounded-lg px-3 py-2 text-sm text-white focus:outline-none focus:border-[var(--accent-green)]"
-              />
-            </div>
 
         <label className="block text-sm font-medium text-white/60 mb-4">Contact Links</label>
         <div className="space-y-4">
