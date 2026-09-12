@@ -7,13 +7,13 @@ import Cropper from "react-easy-crop";
 import "react-easy-crop/react-easy-crop.css";
 import getCroppedImg from "@/lib/utils/cropImage";
 
-interface AboutTabProps {
+interface AboutEditorProps {
   sectionData: any;
   onSave: (sectionId: string, data: any) => void;
   isLoading: boolean;
 }
 
-export function AboutTab({ sectionData, onSave, isLoading }: AboutTabProps) {
+export function AboutEditor({ sectionData, onSave, isLoading }: AboutEditorProps) {
   const [form, setForm] = useState<any>({
     name: "F-Root",
     title: "Full-Stack Developer",
@@ -230,7 +230,7 @@ export function AboutTab({ sectionData, onSave, isLoading }: AboutTabProps) {
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-sm p-4">
           <div className="bg-[#111] border border-white/10 rounded-2xl p-6 w-full max-w-md shadow-2xl">
             <h3 className="text-xl font-bold mb-4 text-white">Crop Profile Picture</h3>
-            
+
             <div className="relative w-full h-64 bg-black/50 rounded-xl overflow-hidden mb-6">
               <Cropper
                 image={imageSrc}
@@ -259,7 +259,7 @@ export function AboutTab({ sectionData, onSave, isLoading }: AboutTabProps) {
                 }}
               />
             </div>
-            
+
             <div className="mb-6">
               <label className="block text-xs font-mono text-white/50 mb-2 uppercase">Zoom</label>
               <input

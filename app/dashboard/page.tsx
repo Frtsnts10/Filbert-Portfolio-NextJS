@@ -1,70 +1,15 @@
-"use client";
-
-import { useEffect, useState } from "react";
-import { useRouter } from "next/navigation";
-import { auth } from "@/lib/firebase/config";
-import { onAuthStateChanged, signOut } from "firebase/auth";
+import { Metadata } from "next";
 import { getProjects, getSections } from "./actions";
-import type { Project, Section } from "./actions";
-import DashboardClient from "@/components/dashboard/dashboard-client";
+import { OverviewPanel } from "@/components/dashboard/OverviewPanel";
 
-export default function DashboardPage() {
-  const [loading, setLoading] = useState(true);
-  const [projects, setProjects] = useState<Project[]>([]);
-  const [sections, setSections] = useState<Section[]>([]);
-  const router = useRouter();
+export const metadata: Metadata = {
+  // absolute avoids the root layout's "%s | F-Root" template, since a layout's
+  // own title.template does not apply to its co-located page.tsx.
+  title: { absolute: "Overview | Dashboard" },
+};
 
-  useEffect(() => {
-    const unsubscribe = onAuthStateChanged(auth, async (user) => {
-      if (!user) {
-        router.push("/login");
-      } else {
-        const [projData, secData] = await Promise.all([getProjects(), getSections()]);
-        setProjects(projData);
-        setSections(secData);
-        setLoading(false);
-      }
-    });
+export default async function DashboardOverviewPage() {
+  const [projects, sections] = await Promise.all([getProjects(), getSections()]);
 
-    return () => unsubscribe();
-  }, [router]);
-
-  const handleSignOut = async () => {
-    await signOut(auth);
-    router.push("/login");
-  };
-
-  if (loading) {
-    return (
-      <div className="min-h-screen bg-[#0a0a0a] flex items-center justify-center text-[var(--accent-green)] font-mono text-sm">
-        $ loading dashboard...
-      </div>
-    );
-  }
-
-  return (
-    <div className="h-screen overflow-hidden bg-[#0a0a0a] text-white p-6 sm:p-12 font-mono flex flex-col">
-      <div className="w-full max-w-[95%] mx-auto flex flex-col h-full">
-        <header className="flex-shrink-0 flex flex-col sm:flex-row sm:items-center justify-between mb-8 gap-4 border-b border-white/10 pb-6">
-          <div>
-            <h1 className="text-3xl font-bold font-display text-[var(--accent-green)]">Dashboard</h1>
-            <p className="text-sm text-white/50 mt-1">Manage portfolio visibility</p>
-          </div>
-
-          <button
-            onClick={handleSignOut}
-            className="px-4 py-2 text-xs rounded-lg border border-red-500/30 text-red-400 hover:bg-red-500/10 transition-colors"
-          >
-            Sign Out
-          </button>
-        </header>
-
-        <main className="flex-1 min-h-0 overflow-hidden flex flex-col pb-6">
-          <div className="flex-1 min-h-0 overflow-hidden bg-white/5 border border-white/10 rounded-2xl p-6 sm:p-8 flex flex-col">
-            <DashboardClient initialProjects={projects} initialSections={sections} />
-          </div>
-        </main>
-      </div>
-    </div>
-  );
+  return <OverviewPanel initialProjects={projects} initialSections={sections} />;
 }

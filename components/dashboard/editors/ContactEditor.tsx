@@ -2,13 +2,13 @@ import { useState, useEffect } from "react";
 import { Trash2, Plus, Save } from "lucide-react";
 import { DEFAULT_SOCIALS } from "@/components/sections/contact";
 
-interface ContactTabProps {
+interface ContactEditorProps {
   sectionData: any;
   onSave: (sectionId: string, data: any) => void;
   isLoading: boolean;
 }
 
-export function ContactTab({ sectionData, onSave, isLoading }: ContactTabProps) {
+export function ContactEditor({ sectionData, onSave, isLoading }: ContactEditorProps) {
   const fallbackSocials = DEFAULT_SOCIALS.map(s => {
     const { icon, ...rest } = s as any;
     return rest;

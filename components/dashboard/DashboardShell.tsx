@@ -1,0 +1,100 @@
+"use client";
+
+import { useEffect, useState } from "react";
+import Link from "next/link";
+import { usePathname, useRouter } from "next/navigation";
+import { onAuthStateChanged, signOut } from "firebase/auth";
+import { Home, LayoutTemplate, FolderGit2 } from "lucide-react";
+
+import { auth } from "@/lib/firebase/config";
+
+const NAV_ITEMS = [
+  { href: "/dashboard", label: "Overview", icon: Home },
+  { href: "/dashboard/projects", label: "Projects", icon: FolderGit2 },
+  { href: "/dashboard/hero", label: "Hero Section", icon: LayoutTemplate },
+  { href: "/dashboard/about", label: "About Section", icon: LayoutTemplate },
+  { href: "/dashboard/experience", label: "Experience Section", icon: LayoutTemplate },
+  { href: "/dashboard/language", label: "Languages Section", icon: LayoutTemplate },
+  { href: "/dashboard/contact", label: "Contact Section", icon: LayoutTemplate },
+];
+
+export function DashboardShell({ children }: { children: React.ReactNode }) {
+  const [checkingAuth, setCheckingAuth] = useState(true);
+  const router = useRouter();
+  const pathname = usePathname();
+
+  useEffect(() => {
+    const unsubscribe = onAuthStateChanged(auth, (user) => {
+      if (!user) {
+        router.push("/login");
+      } else {
+        setCheckingAuth(false);
+      }
+    });
+
+    return () => unsubscribe();
+  }, [router]);
+
+  const handleSignOut = async () => {
+    await signOut(auth);
+    router.push("/login");
+  };
+
+  if (checkingAuth) {
+    return (
+      <div className="min-h-screen bg-[#0a0a0a] flex items-center justify-center text-[var(--accent-green)] font-mono text-sm">
+        $ loading dashboard...
+      </div>
+    );
+  }
+
+  const activeItem = NAV_ITEMS.find((item) => item.href === pathname);
+
+  return (
+    <div className="h-screen overflow-hidden bg-[#0a0a0a] text-white p-6 sm:p-12 font-mono flex flex-col">
+      <div className="w-full max-w-[95%] mx-auto flex flex-col h-full">
+        <header className="flex-shrink-0 flex flex-col sm:flex-row sm:items-center justify-between mb-8 gap-4 border-b border-white/10 pb-6">
+          <div>
+            <h1 className="text-3xl font-bold font-display text-[var(--accent-green)]">Dashboard</h1>
+            <p className="text-sm text-white/50 mt-1">{activeItem?.label ?? "Manage portfolio visibility"}</p>
+          </div>
+
+          <button
+            onClick={handleSignOut}
+            className="px-4 py-2 text-xs rounded-lg border border-red-500/30 text-red-400 hover:bg-red-500/10 transition-colors"
+          >
+            Sign Out
+          </button>
+        </header>
+
+        <main className="flex-1 min-h-0 overflow-hidden flex flex-col pb-6">
+          <div className="flex-1 min-h-0 overflow-hidden bg-white/5 border border-white/10 rounded-2xl p-6 sm:p-8 flex flex-col md:flex-row gap-8">
+            {/* Sidebar Navigation */}
+            <aside className="w-full md:w-64 flex-shrink-0 border-b md:border-b-0 md:border-r border-white/10 pb-6 md:pb-0 md:pr-6 space-y-2 overflow-y-auto no-scrollbar">
+              {NAV_ITEMS.map((item) => {
+                const isActive = pathname === item.href;
+                return (
+                  <Link
+                    key={item.href}
+                    href={item.href}
+                    className={`w-full flex items-center gap-3 px-4 py-3 rounded-xl transition-all text-sm font-medium ${
+                      isActive
+                        ? "bg-[var(--accent-green)]/10 text-[var(--accent-green)] border border-[var(--accent-green)]/20 shadow-[0_0_15px_rgba(46,213,115,0.1)]"
+                        : "text-white/60 hover:bg-white/5 hover:text-white border border-transparent"
+                    }`}
+                  >
+                    <item.icon size={18} />
+                    {item.label}
+                  </Link>
+                );
+              })}
+            </aside>
+
+            {/* Route Content */}
+            <div className="flex-1 min-w-0 flex flex-col overflow-hidden">{children}</div>
+          </div>
+        </main>
+      </div>
+    </div>
+  );
+}

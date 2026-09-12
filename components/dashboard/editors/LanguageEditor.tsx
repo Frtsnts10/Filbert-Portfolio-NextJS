@@ -3,13 +3,13 @@ import { Trash2, Plus, Save } from "lucide-react";
 import { Input, Select, ListBox, Label } from "@heroui/react";
 import { DEFAULT_TECHSTACK } from "@/components/sections/language";
 
-interface LanguageTabProps {
+interface LanguageEditorProps {
   sectionData: any;
   onSave: (sectionId: string, data: any) => void;
   isLoading: boolean;
 }
 
-export function LanguageTab({ sectionData, onSave, isLoading }: LanguageTabProps) {
+export function LanguageEditor({ sectionData, onSave, isLoading }: LanguageEditorProps) {
   const [form, setForm] = useState<{ techStack: any[] }>({
     techStack: DEFAULT_TECHSTACK
   });
@@ -106,16 +106,16 @@ export function LanguageTab({ sectionData, onSave, isLoading }: LanguageTabProps
                     ? <span className="truncate">{tech.category.map((c: string) => c.charAt(0).toUpperCase() + c.slice(1)).join(", ")}</span>
                     : <span className="text-white/40 truncate">Select items</span>}
                 </button>
-                
+
                 {openDropdownIdx === actualIdx && (
                   <>
-                    <div 
-                      className="fixed inset-0 z-40" 
-                      onClick={() => setOpenDropdownIdx(null)} 
+                    <div
+                      className="fixed inset-0 z-40"
+                      onClick={() => setOpenDropdownIdx(null)}
                     />
                     <div className="absolute z-50 w-full mt-2 bg-[#111] border border-white/10 rounded-xl overflow-hidden shadow-2xl">
-                      <ListBox 
-                        selectionMode="multiple" 
+                      <ListBox
+                        selectionMode="multiple"
                         selectedKeys={new Set(tech.category)}
                         onSelectionChange={(keys: any) => {
                           const newTech = [...form.techStack];
@@ -163,7 +163,7 @@ export function LanguageTab({ sectionData, onSave, isLoading }: LanguageTabProps
         );
       })}
       </div>
-      
+
       {totalPages > 1 && (
         <div className="flex justify-center items-center gap-4 py-2 flex-shrink-0">
           <button
@@ -183,7 +183,7 @@ export function LanguageTab({ sectionData, onSave, isLoading }: LanguageTabProps
           </button>
         </div>
       )}
-      
+
       <div className="flex justify-between items-center pt-4 flex-shrink-0 border-t border-white/5">
         <button
           onClick={() => {

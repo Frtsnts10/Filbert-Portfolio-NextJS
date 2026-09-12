@@ -3,13 +3,13 @@ import { Trash2, Plus, Save, GripVertical } from "lucide-react";
 import { DragDropContext, Droppable, Draggable, DropResult } from "@hello-pangea/dnd";
 import { DEFAULT_ROLES } from "@/components/sections/hero";
 
-interface HeroTabProps {
+interface HeroEditorProps {
   sectionData: any;
   onSave: (sectionId: string, data: any) => void;
   isLoading: boolean;
 }
 
-export function HeroTab({ sectionData, onSave, isLoading }: HeroTabProps) {
+export function HeroEditor({ sectionData, onSave, isLoading }: HeroEditorProps) {
   const [form, setForm] = useState<any>({
     roles: DEFAULT_ROLES,
     bio: "Jakarta-based developer crafting beautiful, interactive web experiences."
