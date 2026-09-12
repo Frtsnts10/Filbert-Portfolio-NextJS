@@ -84,7 +84,7 @@ cp .env.example .env.local
 | `NEXT_PUBLIC_FIREBASE_STORAGE_BUCKET` | Firebase Storage Bucket |
 | `NEXT_PUBLIC_FIREBASE_MESSAGING_SENDER_ID` | Firebase Messaging Sender ID |
 | `NEXT_PUBLIC_FIREBASE_APP_ID` | Firebase App ID |
-| `NEXT_PUBLIC_GITHUB_TOKEN` | GitHub PAT for repo fetching (optional) |
+| `GITHUB_TOKEN` | GitHub PAT for repo fetching (optional, server-only — do not prefix with `NEXT_PUBLIC_`) |
 
 ### 4 — Run the development server
 
@@ -100,14 +100,28 @@ Open [http://localhost:3000](http://localhost:3000) in your browser.
 
 ```
 ├── app/
-│   ├── dashboard/        # Admin dashboard (protected route)
+│   ├── dashboard/            # Admin dashboard (protected route group)
+│   │   ├── layout.tsx        # Auth-guarded shell (sidebar nav + sign out)
+│   │   ├── page.tsx          # /dashboard            — analytics overview
+│   │   ├── projects/         # /dashboard/projects    — GitHub project sync & ordering
+│   │   ├── hero/             # /dashboard/hero        — Hero section content
+│   │   ├── about/            # /dashboard/about       — About section content
+│   │   ├── experience/       # /dashboard/experience  — Experience section content
+│   │   ├── language/         # /dashboard/language    — Languages section content
+│   │   ├── contact/          # /dashboard/contact     — Contact section content
+│   │   └── actions.ts        # Server actions — getProjects, getSections
 │   ├── login/            # Firebase auth login page
-│   ├── api/              # API routes
+│   ├── api/              # API routes (GitHub repo/progress, languages)
 │   ├── layout.tsx        # Root layout (fonts, metadata, analytics)
 │   └── page.tsx          # Homepage (ISR, section rendering)
 ├── components/
-│   ├── sections/         # Portfolio sections (Hero, About, Experience, …)
-│   ├── dashboard/        # Dashboard tab components
+│   ├── sections/         # Public portfolio sections (Hero, About, Experience, …)
+│   ├── dashboard/        # Dashboard route components
+│   │   ├── DashboardShell.tsx     # Sidebar nav + header + auth guard
+│   │   ├── OverviewPanel.tsx      # Analytics overview panel
+│   │   ├── ProjectsPanel.tsx      # GitHub sync, drag-reorder, visibility
+│   │   ├── SectionEditorPanel.tsx # Generic visibility toggle + save wrapper
+│   │   └── editors/               # Per-section content forms (Hero, About, …)
 │   ├── layout/           # Navbar
 │   └── ui/               # Shared UI (TerminalWindow, Tracker)
 ├── lib/
@@ -116,6 +130,8 @@ Open [http://localhost:3000](http://localhost:3000) in your browser.
 └── .github/
     └── workflows/        # CI and lock file automation
 ```
+
+Each dashboard section lives at its own URL (e.g. `/dashboard/projects`) instead of a client-side tab switcher, so pages are bookmarkable, share their own metadata title, and fetch their own data server-side.
 
 ---
 
@@ -136,6 +152,11 @@ This project is licensed under the **MIT License** — see the [LICENSE](LICENSE
 ---
 
 ## 📝 Changelog
+
+### v1.1.0
+- Fixed a bug where projects missing an `order_index` field silently disappeared from the homepage (Firestore's `orderBy` excludes documents lacking the ordered field); projects are now sorted client-side after fetching.
+- Fixed the GitHub token env var: docs referenced `NEXT_PUBLIC_GITHUB_TOKEN`, but the code reads the server-only `GITHUB_TOKEN` (never prefix a secret with `NEXT_PUBLIC_`, or it leaks into the client bundle).
+- Restructured the dashboard from a single-page tab switcher into real routes (`/dashboard`, `/dashboard/projects`, `/dashboard/hero`, etc.), each with its own metadata title and server-fetched data.
 
 ### v1.0.1
 - Updated `next` to `v16.2.12` to address security vulnerabilities.

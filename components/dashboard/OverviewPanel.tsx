@@ -1,16 +1,12 @@
 "use client";
 
 import { useState, useEffect } from "react";
+import { doc, getDoc } from "firebase/firestore";
 import { Users, MousePointerClick, FolderGit2, Layers, TrendingUp, RefreshCw } from "lucide-react";
 import { AreaChart, Area, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer } from "recharts";
 
-interface AnalyticsTabProps {
-  metrics: { visits: number; clicks: number };
-  loadingMetrics: boolean;
-  projects?: any[];
-  sections?: any[];
-  onRefresh?: () => void;
-}
+import { db } from "@/lib/firebase/config";
+import type { Project, Section } from "@/app/dashboard/actions";
 
 // Generate some mock activity data for the last 7 days
 const generateMockData = () => Array.from({ length: 7 }).map((_, i) => {
@@ -23,29 +19,53 @@ const generateMockData = () => Array.from({ length: 7 }).map((_, i) => {
   };
 });
 
-export function AnalyticsTab({ metrics, loadingMetrics, projects = [], sections = [], onRefresh }: AnalyticsTabProps) {
+export function OverviewPanel({
+  initialProjects,
+  initialSections,
+}: {
+  initialProjects: Project[];
+  initialSections: Section[];
+}) {
   const [isMounted, setIsMounted] = useState(false);
   const [chartData, setChartData] = useState<any[]>([]);
   const [isSyncing, setIsSyncing] = useState(false);
-  
+  const [metrics, setMetrics] = useState({ visits: 0, clicks: 0 });
+  const [loadingMetrics, setLoadingMetrics] = useState(true);
+
+  const fetchMetrics = async () => {
+    setLoadingMetrics(true);
+    try {
+      const visitDoc = await getDoc(doc(db, "metrics", "visits"));
+      const clickDoc = await getDoc(doc(db, "metrics", "clicks"));
+
+      setMetrics({
+        visits: visitDoc.exists() ? visitDoc.data().count : 0,
+        clicks: clickDoc.exists() ? clickDoc.data().count : 0,
+      });
+    } catch (err) {
+      console.error("Failed to fetch metrics", err);
+    } finally {
+      setLoadingMetrics(false);
+    }
+  };
+
   useEffect(() => {
     setIsMounted(true);
     setChartData(generateMockData());
+    fetchMetrics();
   }, []);
 
   const handleSync = async () => {
     setIsSyncing(true);
-    if (onRefresh) {
-      await onRefresh();
-    }
+    await fetchMetrics();
     setChartData(generateMockData());
     setTimeout(() => {
       setIsSyncing(false);
     }, 600); // Simulate network delay for UI feedback
   };
 
-  const visibleProjects = projects.filter(p => p.is_visible).length;
-  
+  const visibleProjects = initialProjects.filter((p) => p.is_visible).length;
+
   return (
     <div className="space-y-6 pb-12">
       <div className="flex justify-between items-center">
@@ -75,7 +95,7 @@ export function AnalyticsTab({ metrics, loadingMetrics, projects = [], sections 
             </p>
           </div>
         </div>
-        
+
         {/* Metric 2: Clicks */}
         <div className="p-6 bg-black/20 border border-white/5 rounded-2xl flex items-center gap-4">
           <div className="p-4 bg-purple-500/10 text-purple-400 rounded-xl">
@@ -97,7 +117,7 @@ export function AnalyticsTab({ metrics, loadingMetrics, projects = [], sections 
           <div>
             <p className="text-sm text-white/40 mb-1">Visible Projects</p>
             <p className="text-3xl font-bold font-mono">
-              {visibleProjects} <span className="text-sm text-white/30 font-sans">/ {projects.length}</span>
+              {visibleProjects} <span className="text-sm text-white/30 font-sans">/ {initialProjects.length}</span>
             </p>
           </div>
         </div>
@@ -109,9 +129,7 @@ export function AnalyticsTab({ metrics, loadingMetrics, projects = [], sections 
           </div>
           <div>
             <p className="text-sm text-white/40 mb-1">Configured Sections</p>
-            <p className="text-3xl font-bold font-mono">
-              {sections.length}
-            </p>
+            <p className="text-3xl font-bold font-mono">{initialSections.length}</p>
           </div>
         </div>
       </div>
@@ -124,7 +142,7 @@ export function AnalyticsTab({ metrics, loadingMetrics, projects = [], sections 
           </div>
           <h3 className="text-lg font-bold">Activity Trend (Last 7 Days)</h3>
         </div>
-        
+
         <div className="h-[300px] w-full relative">
           {isMounted && (
             <ResponsiveContainer width="99%" height={300}>
@@ -140,45 +158,45 @@ export function AnalyticsTab({ metrics, loadingMetrics, projects = [], sections 
                 </linearGradient>
               </defs>
               <CartesianGrid strokeDasharray="3 3" stroke="rgba(255,255,255,0.05)" vertical={false} />
-              <XAxis 
-                dataKey="date" 
-                stroke="rgba(255,255,255,0.3)" 
-                fontSize={12} 
+              <XAxis
+                dataKey="date"
+                stroke="rgba(255,255,255,0.3)"
+                fontSize={12}
                 tickLine={false}
                 axisLine={false}
               />
-              <YAxis 
-                stroke="rgba(255,255,255,0.3)" 
-                fontSize={12} 
+              <YAxis
+                stroke="rgba(255,255,255,0.3)"
+                fontSize={12}
                 tickLine={false}
                 axisLine={false}
                 tickFormatter={(val) => `${val}`}
               />
-              <Tooltip 
-                contentStyle={{ 
-                  backgroundColor: '#111', 
+              <Tooltip
+                contentStyle={{
+                  backgroundColor: '#111',
                   border: '1px solid rgba(255,255,255,0.1)',
                   borderRadius: '8px',
                   color: '#fff'
                 }}
                 itemStyle={{ color: '#fff' }}
               />
-              <Area 
-                type="monotone" 
-                dataKey="visits" 
-                stroke="#3b82f6" 
+              <Area
+                type="monotone"
+                dataKey="visits"
+                stroke="#3b82f6"
                 strokeWidth={2}
-                fillOpacity={1} 
-                fill="url(#colorVisits)" 
+                fillOpacity={1}
+                fill="url(#colorVisits)"
                 name="Page Visits"
               />
-              <Area 
-                type="monotone" 
-                dataKey="clicks" 
-                stroke="#a855f7" 
+              <Area
+                type="monotone"
+                dataKey="clicks"
+                stroke="#a855f7"
                 strokeWidth={2}
-                fillOpacity={1} 
-                fill="url(#colorClicks)" 
+                fillOpacity={1}
+                fill="url(#colorClicks)"
                 name="Button Clicks"
               />
             </AreaChart>

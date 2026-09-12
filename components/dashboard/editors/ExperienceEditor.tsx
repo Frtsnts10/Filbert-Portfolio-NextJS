@@ -3,13 +3,13 @@ import { Trash2, Plus, Save } from "lucide-react";
 import { Input, TextArea, Select, ListBox, Label } from "@heroui/react";
 import { DEFAULT_EXPERIENCES } from "@/components/sections/experience";
 
-interface ExperienceTabProps {
+interface ExperienceEditorProps {
   sectionData: any;
   onSave: (sectionId: string, data: any) => void;
   isLoading: boolean;
 }
 
-export function ExperienceTab({ sectionData, onSave, isLoading }: ExperienceTabProps) {
+export function ExperienceEditor({ sectionData, onSave, isLoading }: ExperienceEditorProps) {
   const [form, setForm] = useState<any>({
     experiences: DEFAULT_EXPERIENCES
   });
@@ -157,7 +157,7 @@ export function ExperienceTab({ sectionData, onSave, isLoading }: ExperienceTabP
           );
         })}
       </div>
-      
+
       {totalPages > 1 && (
         <div className="flex justify-center items-center gap-4 py-2 flex-shrink-0">
           <button
@@ -177,7 +177,7 @@ export function ExperienceTab({ sectionData, onSave, isLoading }: ExperienceTabP
           </button>
         </div>
       )}
-      
+
       <div className="flex justify-between items-center pt-4 flex-shrink-0 border-t border-white/5">
         <button
           onClick={() => {

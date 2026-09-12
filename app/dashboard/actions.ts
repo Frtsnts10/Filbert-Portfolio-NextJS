@@ -2,7 +2,7 @@
 
 // Server-side fetch functions
 import { db } from "@/lib/firebase/config";
-import { collection, getDocs, query, orderBy, QueryDocumentSnapshot, DocumentData } from "firebase/firestore";
+import { collection, getDocs, QueryDocumentSnapshot, DocumentData } from "firebase/firestore";
 
 export interface Project {
   id: string | number;
@@ -36,9 +36,14 @@ export async function getProjects(): Promise<Project[]> {
   }
 
   try {
-    const q = query(collection(db, "projects"), orderBy("order_index", "asc"));
-    const snapshot = await getDocs(q);
-    return snapshot.docs.map((doc) => mapDoc<Project>(doc));
+    // Sorted client-side (not via Firestore orderBy) because orderBy silently
+    // excludes any doc missing the order_index field, which would drop
+    // projects from the homepage.
+    const snapshot = await getDocs(collection(db, "projects"));
+    const projects = snapshot.docs.map((doc) => mapDoc<Project>(doc));
+    return projects.sort(
+      (a, b) => (a.order_index ?? Number.MAX_SAFE_INTEGER) - (b.order_index ?? Number.MAX_SAFE_INTEGER)
+    );
   } catch (error) {
     console.error("Failed to fetch projects from Firebase", error);
     return [];
