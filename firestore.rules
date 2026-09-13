@@ -63,6 +63,36 @@ service cloud.firestore {
       allow delete: if isAdmin();
     }
 
+    // ---------- Daily activity buckets ----------
+    // One doc per UTC calendar day (id = "YYYY-MM-DD"), powering the
+    // dashboard's real activity chart (components/dashboard/OverviewPanel.tsx).
+    // Written by the same anonymous visitors as metrics/ above
+    // (components/ui/tracker.tsx), same shape constraints: every create
+    // writes exactly {visits, clicks} (one of them 1, the other 0), and
+    // every update touches exactly one of those two fields, incrementing it
+    // by exactly 1.
+
+    match /dailyMetrics/{date} {
+      allow read: if true;
+
+      allow create: if request.resource.data.keys().hasOnly(['visits', 'clicks'])
+        && request.resource.data.visits is int && request.resource.data.visits in [0, 1]
+        && request.resource.data.clicks is int && request.resource.data.clicks in [0, 1]
+        && request.resource.data.visits + request.resource.data.clicks == 1;
+
+      allow update: if (
+          request.resource.data.diff(resource.data).affectedKeys().hasOnly(['visits'])
+          && request.resource.data.visits == resource.data.visits + 1
+          && request.resource.data.clicks == resource.data.clicks
+        ) || (
+          request.resource.data.diff(resource.data).affectedKeys().hasOnly(['clicks'])
+          && request.resource.data.clicks == resource.data.clicks + 1
+          && request.resource.data.visits == resource.data.visits
+        );
+
+      allow delete: if isAdmin();
+    }
+
     // ---------- Admin allowlist ----------
     // Only existing admins can read or manage this collection, so a
     // freshly self-signed-up visitor can never add themselves. The first
