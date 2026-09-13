@@ -1,23 +1,29 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import { doc, getDoc } from "firebase/firestore";
+import { doc, getDoc, collection, query, orderBy, limit, getDocs } from "firebase/firestore";
 import { Users, MousePointerClick, FolderGit2, Layers, TrendingUp, RefreshCw } from "lucide-react";
 import { AreaChart, Area, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer } from "recharts";
 
 import { db } from "@/lib/firebase/config";
 import type { Project, Section } from "@/app/dashboard/actions";
 
-// Generate some mock activity data for the last 7 days
-const generateMockData = () => Array.from({ length: 7 }).map((_, i) => {
-  const date = new Date();
-  date.setDate(date.getDate() - (6 - i));
-  return {
-    date: date.toLocaleDateString("en-US", { weekday: "short" }),
-    visits: Math.floor(Math.random() * 50) + 10,
-    clicks: Math.floor(Math.random() * 20) + 5,
-  };
-});
+// Reads the last 7 dailyMetrics docs (id = "YYYY-MM-DD", written by
+// components/ui/tracker.tsx on every real visit/click) and returns them in
+// chronological order. Fewer than 7 days of history just means fewer points
+// — no padding with fake data.
+async function fetchWeeklyActivity() {
+  const q = query(collection(db, "dailyMetrics"), orderBy("__name__", "desc"), limit(7));
+  const snapshot = await getDocs(q);
+
+  return snapshot.docs
+    .map((d) => ({
+      date: new Date(`${d.id}T00:00:00Z`).toLocaleDateString("en-US", { weekday: "short", timeZone: "UTC" }),
+      visits: d.data().visits ?? 0,
+      clicks: d.data().clicks ?? 0,
+    }))
+    .reverse();
+}
 
 export function OverviewPanel({
   initialProjects,
@@ -51,17 +57,21 @@ export function OverviewPanel({
 
   useEffect(() => {
     setIsMounted(true);
-    setChartData(generateMockData());
     fetchMetrics();
+    fetchWeeklyActivity()
+      .then(setChartData)
+      .catch((err) => console.error("Failed to fetch weekly activity", err));
   }, []);
 
   const handleSync = async () => {
     setIsSyncing(true);
-    await fetchMetrics();
-    setChartData(generateMockData());
-    setTimeout(() => {
-      setIsSyncing(false);
-    }, 600); // Simulate network delay for UI feedback
+    await Promise.all([
+      fetchMetrics(),
+      fetchWeeklyActivity()
+        .then(setChartData)
+        .catch((err) => console.error("Failed to fetch weekly activity", err)),
+    ]);
+    setIsSyncing(false);
   };
 
   const visibleProjects = initialProjects.filter((p) => p.is_visible).length;
@@ -144,7 +154,12 @@ export function OverviewPanel({
         </div>
 
         <div className="h-[300px] w-full relative">
-          {isMounted && (
+          {isMounted && chartData.length === 0 && (
+            <div className="h-full w-full flex items-center justify-center text-sm text-white/30 font-mono">
+              No activity tracked yet — check back after your first visitor.
+            </div>
+          )}
+          {isMounted && chartData.length > 0 && (
             <ResponsiveContainer width="99%" height={300}>
             <AreaChart data={chartData} margin={{ top: 10, right: 10, left: -20, bottom: 0 }}>
               <defs>
@@ -204,7 +219,7 @@ export function OverviewPanel({
         )}
         </div>
         <div className="mt-4 text-xs text-white/40 text-center flex items-center justify-center gap-2">
-          <span>* Trend data is simulated. Connect Vercel Analytics API to pull live time-series data.</span>
+          <span>Live data from Firestore — one point per day since tracking started.</span>
         </div>
       </div>
     </div>
