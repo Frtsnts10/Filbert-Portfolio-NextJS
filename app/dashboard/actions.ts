@@ -31,10 +31,6 @@ function mapDoc<T extends { id: string | number }>(doc: QueryDocumentSnapshot<Do
 }
 
 export async function getProjects(): Promise<Project[]> {
-  if (!process.env.NEXT_PUBLIC_FIREBASE_PROJECT_ID) {
-    return [];
-  }
-
   try {
     // Sorted client-side (not via Firestore orderBy) because orderBy silently
     // excludes any doc missing the order_index field, which would drop
@@ -51,10 +47,6 @@ export async function getProjects(): Promise<Project[]> {
 }
 
 export async function getSections(): Promise<Section[]> {
-  if (!process.env.NEXT_PUBLIC_FIREBASE_PROJECT_ID) {
-    return [];
-  }
-
   try {
     const snapshot = await getDocs(collection(db, "sections"));
     return snapshot.docs.map((doc) => mapDoc<Section>(doc));

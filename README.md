@@ -70,7 +70,7 @@ npm install
 
 ### 3 — Set up environment variables
 
-Copy the example file and fill in your Firebase credentials:
+Firebase config is hardcoded in `lib/firebase/config.ts` (no `.env.local` needed for it). Optionally copy the example file for the GitHub token:
 
 ```bash
 cp .env.example .env.local
@@ -78,12 +78,6 @@ cp .env.example .env.local
 
 | Variable | Description |
 |----------|-------------|
-| `NEXT_PUBLIC_FIREBASE_API_KEY` | Firebase Web API Key |
-| `NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN` | Firebase Auth Domain |
-| `NEXT_PUBLIC_FIREBASE_PROJECT_ID` | Firebase Project ID |
-| `NEXT_PUBLIC_FIREBASE_STORAGE_BUCKET` | Firebase Storage Bucket |
-| `NEXT_PUBLIC_FIREBASE_MESSAGING_SENDER_ID` | Firebase Messaging Sender ID |
-| `NEXT_PUBLIC_FIREBASE_APP_ID` | Firebase App ID |
 | `GITHUB_TOKEN` | GitHub PAT for repo fetching (optional, server-only — do not prefix with `NEXT_PUBLIC_`) |
 
 ### 4 — Run the development server
