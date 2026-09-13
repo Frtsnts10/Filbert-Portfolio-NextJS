@@ -1,0 +1,84 @@
+rules_version = '2';
+
+// F-Root Portfolio — Firestore Security Rules
+//
+// Access model: single-tenant personal portfolio + CMS. There is no
+// tenant/shop concept and no custom-claim role system (no Admin SDK /
+// Cloud Functions in this project) — "admin" is implemented as an
+// allowlist collection (`admins/{uid}`) that must be seeded by hand in the
+// Firebase Console. See README / setup notes for the bootstrap step.
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ---------- Helpers ----------
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    // Admins are looked up by UID in the `admins` collection rather than
+    // Auth custom claims, since this project has no server-side Admin SDK
+    // to set claims with. Membership is managed manually in the console.
+    function isAdmin() {
+      return isSignedIn() &&
+        exists(/databases/$(database)/documents/admins/$(request.auth.uid));
+    }
+
+    // ---------- Portfolio content ----------
+    // Read by the public homepage (unauthenticated SSR fetch), written
+    // only from the authenticated admin dashboard.
+
+    match /projects/{projectId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    match /sections/{sectionId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    // ---------- Visit / click counters ----------
+    // Written by anonymous visitors on the public site itself
+    // (components/ui/tracker.tsx) — this MUST stay writable without auth,
+    // so instead of an auth check we constrain the shape of the write:
+    // only the two known counter docs, only a single integer `count`
+    // field, and updates may only increment by exactly 1 (no resetting,
+    // no arbitrary jumps).
+
+    match /metrics/{metricId} {
+      allow read: if true;
+
+      allow create: if metricId in ['visits', 'clicks']
+        && request.resource.data.keys().hasOnly(['count'])
+        && request.resource.data.count is int
+        && request.resource.data.count == 1;
+
+      allow update: if metricId in ['visits', 'clicks']
+        && request.resource.data.keys().hasOnly(['count'])
+        && request.resource.data.count is int
+        && request.resource.data.count == resource.data.count + 1;
+
+      allow delete: if isAdmin();
+    }
+
+    // ---------- Admin allowlist ----------
+    // Only existing admins can read or manage this collection, so a
+    // freshly self-signed-up visitor can never add themselves. The first
+    // admin document must be created manually in the Firebase Console
+    // (Firestore Data tab -> admins/{your-auth-uid}).
+
+    match /admins/{uid} {
+      allow read, write: if isAdmin();
+    }
+
+    // ---------- Default deny ----------
+    // Anything not explicitly matched above is denied, including any
+    // future collection added without a matching rule.
+
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
