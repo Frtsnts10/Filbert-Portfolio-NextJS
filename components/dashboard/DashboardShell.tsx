@@ -4,13 +4,14 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { onAuthStateChanged, signOut } from "firebase/auth";
-import { Home, LayoutTemplate, FolderGit2 } from "lucide-react";
+import { Home, LayoutTemplate, FolderGit2, TrendingUp } from "lucide-react";
 
 import { auth } from "@/lib/firebase/config";
 
 const NAV_ITEMS = [
   { href: "/dashboard", label: "Overview", icon: Home },
   { href: "/dashboard/projects", label: "Projects", icon: FolderGit2 },
+  { href: "/dashboard/progress", label: "Progress Section", icon: TrendingUp },
   { href: "/dashboard/hero", label: "Hero Section", icon: LayoutTemplate },
   { href: "/dashboard/about", label: "About Section", icon: LayoutTemplate },
   { href: "/dashboard/experience", label: "Experience Section", icon: LayoutTemplate },
