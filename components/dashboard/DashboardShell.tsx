@@ -69,7 +69,7 @@ export function DashboardShell({ children }: { children: React.ReactNode }) {
         </header>
 
         <main className="flex-1 min-h-0 overflow-hidden flex flex-col pb-6">
-          <div className="flex-1 min-h-0 overflow-hidden bg-white/5 border border-white/10 rounded-2xl p-6 sm:p-8 flex flex-col md:flex-row gap-8">
+          <div className="min-h-0 max-h-full overflow-y-auto bg-white/5 border border-white/10 rounded-2xl p-6 sm:p-8 flex flex-col md:flex-row gap-8">
             {/* Sidebar Navigation — horizontal scrollable pills on mobile, vertical list on desktop */}
             <aside className="w-full md:w-64 flex-shrink-0 border-b md:border-b-0 md:border-r border-white/10 pb-3 md:pb-0 md:pr-6 flex flex-row md:flex-col gap-2 md:space-y-2 overflow-x-auto md:overflow-x-visible md:overflow-y-auto no-scrollbar">
               {NAV_ITEMS.map((item) => {
