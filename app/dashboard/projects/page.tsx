@@ -1,5 +1,5 @@
 import { Metadata } from "next";
-import { getProjects } from "../actions";
+import { getProjects, getSections } from "../actions";
 import { ProjectsPanel } from "@/components/dashboard/ProjectsPanel";
 
 export const metadata: Metadata = {
@@ -7,7 +7,8 @@ export const metadata: Metadata = {
 };
 
 export default async function DashboardProjectsPage() {
-  const projects = await getProjects();
+  const [projects, sections] = await Promise.all([getProjects(), getSections()]);
+  const section = sections.find((s) => s.id === "project") ?? null;
 
-  return <ProjectsPanel initialProjects={projects} />;
+  return <ProjectsPanel initialProjects={projects} initialSectionVisible={section?.is_visible ?? true} />;
 }

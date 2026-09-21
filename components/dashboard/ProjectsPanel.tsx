@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import { doc, writeBatch } from "firebase/firestore";
+import { doc, writeBatch, setDoc } from "firebase/firestore";
 import { DragDropContext, Droppable, Draggable, DropResult } from "@hello-pangea/dnd";
 import { toast } from "react-hot-toast";
 import { RefreshCw, GripVertical, Star, Eye, EyeOff } from "lucide-react";
@@ -9,11 +9,36 @@ import { RefreshCw, GripVertical, Star, Eye, EyeOff } from "lucide-react";
 import { db } from "@/lib/firebase/config";
 import type { Project } from "@/app/dashboard/actions";
 
-export function ProjectsPanel({ initialProjects }: { initialProjects: Project[] }) {
+export function ProjectsPanel({
+  initialProjects,
+  initialSectionVisible,
+}: {
+  initialProjects: Project[];
+  initialSectionVisible: boolean;
+}) {
   const [projects, setProjects] = useState<any[]>(initialProjects);
   const [isSyncing, setIsSyncing] = useState(false);
   const [currentPage, setCurrentPage] = useState(1);
+  const [sectionVisible, setSectionVisible] = useState(initialSectionVisible);
+  const [isTogglingSection, setIsTogglingSection] = useState(false);
   const itemsPerPage = 6;
+
+  const toggleSectionVisibility = async () => {
+    setIsTogglingSection(true);
+    const newStatus = !sectionVisible;
+    setSectionVisible(newStatus);
+
+    try {
+      await setDoc(doc(db, "sections", "project"), { is_visible: newStatus }, { merge: true });
+      toast.success(`Projects section is now ${newStatus ? "visible" : "hidden"}`);
+    } catch (error) {
+      console.error("Failed to update section", error);
+      toast.error("Failed to update visibility");
+      setSectionVisible(!newStatus);
+    } finally {
+      setIsTogglingSection(false);
+    }
+  };
 
   useEffect(() => {
     // Auto-fetch GitHub repos and merge with saved Firestore preferences so
@@ -25,7 +50,7 @@ export function ProjectsPanel({ initialProjects }: { initialProjects: Project[] 
 
         const merged = githubData.map((ghRepo: any) => {
           const existing = initialProjects.find((p) => String(p.id) === String(ghRepo.id));
-          return existing ? { ...ghRepo, ...existing } : { ...ghRepo, is_visible: false, order_index: 999 };
+          return existing ? { ...ghRepo, ...existing } : { ...ghRepo, is_visible: true, order_index: 999 };
         });
 
         merged.sort((a: any, b: any) => (a.order_index ?? 0) - (b.order_index ?? 0));
@@ -107,14 +132,28 @@ export function ProjectsPanel({ initialProjects }: { initialProjects: Project[] 
           <span className="w-2 h-2 rounded-full bg-[var(--accent-green)]"></span>
           GitHub Projects
         </h2>
-        <button
-          onClick={savePreferences}
-          disabled={isSyncing}
-          className="flex items-center gap-2 px-4 py-2 bg-white/5 hover:bg-white/10 text-white rounded-lg text-sm border border-white/10 transition-colors disabled:opacity-50"
-        >
-          <RefreshCw size={14} className={isSyncing ? "animate-spin" : ""} />
-          {isSyncing ? "Saving..." : "Save Preferences"}
-        </button>
+        <div className="flex items-center gap-3">
+          <button
+            onClick={toggleSectionVisibility}
+            disabled={isTogglingSection}
+            className={`flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-medium transition-all ${
+              sectionVisible
+                ? "bg-[var(--accent-green)]/10 text-[var(--accent-green)] border border-[var(--accent-green)]/20 shadow-[0_0_15px_rgba(46,213,115,0.1)]"
+                : "bg-white/5 text-white/40 border border-white/10 hover:bg-white/10 hover:text-white"
+            }`}
+          >
+            {sectionVisible ? <Eye size={16} /> : <EyeOff size={16} />}
+            {sectionVisible ? "Section Visible" : "Section Hidden"}
+          </button>
+          <button
+            onClick={savePreferences}
+            disabled={isSyncing}
+            className="flex items-center gap-2 px-4 py-2 bg-white/5 hover:bg-white/10 text-white rounded-lg text-sm border border-white/10 transition-colors disabled:opacity-50"
+          >
+            <RefreshCw size={14} className={isSyncing ? "animate-spin" : ""} />
+            {isSyncing ? "Saving..." : "Save Preferences"}
+          </button>
+        </div>
       </div>
       <p className="text-xs text-white/40 uppercase tracking-wider mb-4">Drag to reorder on your portfolio</p>
 
