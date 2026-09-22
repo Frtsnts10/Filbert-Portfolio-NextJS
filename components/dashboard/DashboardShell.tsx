@@ -4,9 +4,10 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { onAuthStateChanged, signOut } from "firebase/auth";
+import { doc, getDoc } from "firebase/firestore";
 import { Home, LayoutTemplate, FolderGit2, TrendingUp } from "lucide-react";
 
-import { auth } from "@/lib/firebase/config";
+import { auth, db } from "@/lib/firebase/config";
 
 const NAV_ITEMS = [
   { href: "/dashboard", label: "Overview", icon: Home },
@@ -25,12 +26,23 @@ export function DashboardShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
 
   useEffect(() => {
-    const unsubscribe = onAuthStateChanged(auth, (user) => {
+    const unsubscribe = onAuthStateChanged(auth, async (user) => {
       if (!user) {
         router.push("/login");
-      } else {
-        setCheckingAuth(false);
+        return;
       }
+
+      // Defense-in-depth: the login page already gates on this same
+      // admins/{uid} allowlist, but re-check here too in case a session
+      // predates that check or /dashboard is reached directly.
+      const adminDoc = await getDoc(doc(db, "admins", user.uid));
+      if (!adminDoc.exists()) {
+        await signOut(auth);
+        router.push("/login");
+        return;
+      }
+
+      setCheckingAuth(false);
     });
 
     return () => unsubscribe();

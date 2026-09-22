@@ -2,14 +2,15 @@
 
 import { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
-import { auth } from "@/lib/firebase/config";
-import { 
-  signInWithEmailAndPassword, 
-  createUserWithEmailAndPassword,
+import { auth, db } from "@/lib/firebase/config";
+import {
+  signInWithEmailAndPassword,
   signInWithPopup,
   GoogleAuthProvider,
-  signOut
+  signOut,
+  type User,
 } from "firebase/auth";
+import { doc, getDoc } from "firebase/firestore";
 import { Eye, EyeOff } from "lucide-react";
 import { FcGoogle } from "react-icons/fc";
 import { toast } from "react-hot-toast";
@@ -19,7 +20,6 @@ export default function LoginPage() {
   const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
   const [error, setError] = useState("");
-  const [isSignUp, setIsSignUp] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
   const router = useRouter();
 
@@ -28,21 +28,29 @@ export default function LoginPage() {
     signOut(auth).catch(console.error);
   }, []);
 
+  // Only accounts listed in the admins/{uid} allowlist (Firestore) may use
+  // the dashboard — this is the same allowlist firestore.rules checks, so
+  // there's one source of truth for "who is admin". Anyone else who
+  // authenticates (e.g. an existing Google account) is signed back out
+  // immediately rather than reaching the dashboard.
+  const requireAdmin = async (user: User) => {
+    const adminDoc = await getDoc(doc(db, "admins", user.uid));
+    if (!adminDoc.exists()) {
+      await signOut(auth);
+      throw new Error("This account is not authorized to access the dashboard.");
+    }
+  };
+
   const handleEmailAuth = async (e: React.FormEvent) => {
     e.preventDefault();
     setIsLoading(true);
     setError("");
-    
+
     try {
-      if (isSignUp) {
-        await createUserWithEmailAndPassword(auth, email, password);
-        toast.success("Successfully created account!");
-      } else {
-        await signInWithEmailAndPassword(auth, email, password);
-        toast.success("Successfully signed in!");
-      }
+      const credential = await signInWithEmailAndPassword(auth, email, password);
+      await requireAdmin(credential.user);
+      toast.success("Successfully signed in!");
       router.push("/dashboard");
-     
     } catch (err: any) {
       toast.error(err.message || "Authentication failed");
       setError(err.message || "Authentication failed");
@@ -55,12 +63,12 @@ export default function LoginPage() {
     setIsLoading(true);
     setError("");
     const provider = new GoogleAuthProvider();
-    
+
     try {
-      await signInWithPopup(auth, provider);
+      const credential = await signInWithPopup(auth, provider);
+      await requireAdmin(credential.user);
       toast.success("Successfully signed in with Google!");
       router.push("/dashboard");
-     
     } catch (err: any) {
       console.error("Google Auth Error:", err);
       if (err.code === "auth/popup-closed-by-user") {
@@ -80,9 +88,7 @@ export default function LoginPage() {
           <h1 className="text-3xl font-bold mb-2 font-display">
             <span style={{ color: "var(--accent-green)" }}>admin</span>@f-root
           </h1>
-          <p className="text-sm text-white/50 font-mono">
-            {isSignUp ? "Create a new account" : "Authenticate to continue"}
-          </p>
+          <p className="text-sm text-white/50 font-mono">Authenticate to continue</p>
         </div>
 
         <button
@@ -91,7 +97,7 @@ export default function LoginPage() {
           className="w-full mb-6 flex items-center justify-center gap-3 bg-white text-black rounded-lg px-4 py-2.5 text-sm font-semibold hover:bg-white/90 transition-colors disabled:opacity-50"
         >
           <FcGoogle size={20} />
-          {isSignUp ? "Sign up with Google" : "Sign in with Google"}
+          Sign in with Google
         </button>
 
         <div className="flex items-center gap-4 mb-6">
@@ -149,28 +155,15 @@ export default function LoginPage() {
               border: "1px solid rgba(0,255,136,0.3)",
             }}
           >
-            $ {isSignUp ? "sign_up" : "login"}
+            $ login
           </button>
-          
+
           {error && (
             <p className="mt-2 text-xs text-center text-red-400">
               {error}
             </p>
           )}
         </form>
-      </div>
-
-      <div className="mt-6 text-center font-mono text-sm text-white/50">
-        {isSignUp ? "Already have an account?" : "Don't have an account?"}
-        <button
-          onClick={() => {
-            setIsSignUp(!isSignUp);
-            setError("");
-          }}
-          className="ml-2 text-[var(--accent-green)] hover:underline"
-        >
-          {isSignUp ? "Sign In" : "Sign Up"}
-        </button>
       </div>
     </div>
   );
