@@ -18,6 +18,9 @@ const LANG_COLORS: Record<string, string> = {
   Java: "#007396",
 };
 
+const LIMIT_OPTIONS: (number | "all")[] = [6, 9, 12, 20, "all"];
+const DEFAULT_LIMIT = 12;
+
 function ProjectCard({ project, index }: { project: Project; index: number }) {
   const [isHovered, setIsHovered] = useState(false);
   const langColor = LANG_COLORS[project.language ?? ""] || "#6b7a8d";
@@ -197,7 +200,8 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
 }
 
 export default function Projects({ initialProjects = [] }: { initialProjects?: Project[] }) {
-  const projects = initialProjects;
+  const [limit, setLimit] = useState<number | "all">(DEFAULT_LIMIT);
+  const projects = limit === "all" ? initialProjects : initialProjects.slice(0, limit);
   const loading = false;
   const error = false;
 
@@ -253,7 +257,7 @@ export default function Projects({ initialProjects = [] }: { initialProjects?: P
           className="mt-3 text-sm max-w-sm mx-auto"
           style={{ fontFamily: "var(--font-mono)", color: "var(--text-muted)" }}
         >
-          gh repo list Frtsnts10 --limit 20
+          gh repo list Frtsnts10 --limit {limit === "all" ? initialProjects.length : limit}
         </p>
       </motion.div>
 
@@ -290,6 +294,42 @@ export default function Projects({ initialProjects = [] }: { initialProjects?: P
           }}
         >
           Error: failed to fetch repositories from GitHub
+        </div>
+      )}
+
+      {/* Limit picker */}
+      {!loading && !error && initialProjects.length > LIMIT_OPTIONS[0] && (
+        <div
+          className="flex flex-wrap items-center justify-center gap-2 mb-8"
+          role="group"
+          aria-label="Number of projects to show"
+        >
+          <span
+            className="text-xs mr-1"
+            style={{ fontFamily: "var(--font-mono)", color: "var(--text-muted)" }}
+          >
+            --limit
+          </span>
+          {LIMIT_OPTIONS.map((option) => {
+            const active = option === limit;
+            return (
+              <button
+                key={option}
+                type="button"
+                onClick={() => setLimit(option)}
+                aria-pressed={active}
+                className="px-3 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer"
+                style={{
+                  fontFamily: "var(--font-mono)",
+                  color: active ? "var(--accent-green)" : "var(--text-muted)",
+                  background: active ? "rgba(0,255,136,0.08)" : "rgba(255,255,255,0.04)",
+                  border: `1px solid ${active ? "rgba(0,255,136,0.3)" : "rgba(255,255,255,0.08)"}`,
+                }}
+              >
+                {option}
+              </button>
+            );
+          })}
         </div>
       )}
 
