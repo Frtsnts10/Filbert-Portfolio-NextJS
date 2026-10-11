@@ -19,6 +19,7 @@ const LANG_COLORS: Record<string, string> = {
 };
 
 const LIMIT_OPTIONS: (number | "all")[] = [6, 9, 12, 20, "all"];
+const SMALLEST_LIMIT = 6;
 const DEFAULT_LIMIT = 12;
 
 function ProjectCard({ project, index }: { project: Project; index: number }) {
@@ -298,7 +299,7 @@ export default function Projects({ initialProjects = [] }: { initialProjects?: P
       )}
 
       {/* Limit picker */}
-      {!loading && !error && initialProjects.length > LIMIT_OPTIONS[0] && (
+      {!loading && !error && initialProjects.length > SMALLEST_LIMIT && (
         <div
           className="flex flex-wrap items-center justify-center gap-2 mb-8"
           role="group"
