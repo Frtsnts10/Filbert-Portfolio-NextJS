@@ -5,13 +5,12 @@
 [![Next.js](https://img.shields.io/badge/Next.js-16-black?logo=next.js&logoColor=white)](https://nextjs.org)
 [![React](https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=black)](https://react.dev)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5-3178C6?logo=typescript&logoColor=white)](https://www.typescriptlang.org)
-[![Firebase](https://img.shields.io/badge/Firebase-12-FFCA28?logo=firebase&logoColor=black)](https://firebase.google.com)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 [![Deploy](https://img.shields.io/badge/Deployed%20on-Vercel-black?logo=vercel)](https://f-root.dev)
 
-**Personal portfolio & CMS — built with Next.js App Router, Firebase, and Tailwind CSS.**
+**Personal portfolio website — built with Next.js App Router and Tailwind CSS.**
 
-[🌐 Live Demo](https://f-root.is-a.dev) · [📊 Dashboard](https://f-root.is-a.dev/dashboard) · [🐛 Report Bug](https://github.com/Frtsnts10/Filbert-Portfolio-NextJS/issues)
+[🌐 Live Demo](https://f-root.is-a.dev) · [🐛 Report Bug](https://github.com/Frtsnts10/Filbert-Portfolio-NextJS/issues)
 
 </div>
 
@@ -19,14 +18,10 @@
 
 ## ✨ Features
 
-- **Dynamic GitHub integration** — fetches live repo data via Octokit
-- **Firebase CMS** — full content management via a private admin dashboard
-- **Section visibility controls** — toggle any portfolio section on/off from the dashboard
-- **Drag-and-drop project ordering** — powered by `@hello-pangea/dnd`
+- **Dynamic GitHub integration** — projects are fetched from your public GitHub repos at build/ISR time
 - **Terminal-inspired UI** — glitch effects, scanlines, animated grid background
-- **ISR (Incremental Static Regeneration)** — fast page loads with 60-second cache revalidation
+- **ISR (Incremental Static Regeneration)** — fast page loads, projects refresh every 10 minutes
 - **Analytics** — Vercel Analytics + Speed Insights built-in
-- **Profile picture cropper** — upload and crop images directly in the dashboard
 - **Fully responsive** — optimized for all screen sizes
 
 ---
@@ -39,8 +34,6 @@
 | **UI Library** | [React 19](https://react.dev) |
 | **Styling** | [Tailwind CSS 4](https://tailwindcss.com) + [HeroUI](https://heroui.com) |
 | **Animations** | [Framer Motion](https://www.framer.com/motion/) |
-| **Database / Auth** | [Firebase](https://firebase.google.com) (Firestore + Auth + Storage) |
-| **Charts** | [Recharts](https://recharts.org) |
 | **Icons** | [Lucide React](https://lucide.dev) + [React Icons](https://react-icons.github.io/react-icons/) |
 | **GitHub API** | [Octokit](https://github.com/octokit/octokit.js) |
 | **Language** | [TypeScript 5](https://www.typescriptlang.org) |
@@ -53,7 +46,6 @@
 ### Prerequisites
 
 - Node.js 20+
-- A Firebase project (Firestore + Authentication + Storage enabled)
 
 ### 1 — Clone the repository
 
@@ -70,7 +62,7 @@ npm install
 
 ### 3 — Set up environment variables
 
-Firebase config is hardcoded in `lib/firebase/config.ts` (no `.env.local` needed for it). Optionally copy the example file for the GitHub token:
+No environment variables are required. Optionally copy the example file to set a GitHub token (higher API rate limit):
 
 ```bash
 cp .env.example .env.local
@@ -94,38 +86,20 @@ Open [http://localhost:3000](http://localhost:3000) in your browser.
 
 ```
 ├── app/
-│   ├── dashboard/            # Admin dashboard (protected route group)
-│   │   ├── layout.tsx        # Auth-guarded shell (sidebar nav + sign out)
-│   │   ├── page.tsx          # /dashboard            — analytics overview
-│   │   ├── projects/         # /dashboard/projects    — GitHub project sync & ordering
-│   │   ├── hero/             # /dashboard/hero        — Hero section content
-│   │   ├── about/            # /dashboard/about       — About section content
-│   │   ├── experience/       # /dashboard/experience  — Experience section content
-│   │   ├── language/         # /dashboard/language    — Languages section content
-│   │   ├── contact/          # /dashboard/contact     — Contact section content
-│   │   └── actions.ts        # Server actions — getProjects, getSections
-│   ├── login/            # Firebase auth login page
-│   ├── api/              # API routes (GitHub repo/progress, languages)
+│   ├── api/              # API routes (GitHub progress, languages)
 │   ├── layout.tsx        # Root layout (fonts, metadata, analytics)
-│   └── page.tsx          # Homepage (ISR, section rendering)
+│   └── page.tsx          # Homepage (ISR)
 ├── components/
-│   ├── sections/         # Public portfolio sections (Hero, About, Experience, …)
-│   ├── dashboard/        # Dashboard route components
-│   │   ├── DashboardShell.tsx     # Sidebar nav + header + auth guard
-│   │   ├── OverviewPanel.tsx      # Analytics overview panel
-│   │   ├── ProjectsPanel.tsx      # GitHub sync, drag-reorder, visibility
-│   │   ├── SectionEditorPanel.tsx # Generic visibility toggle + save wrapper
-│   │   └── editors/               # Per-section content forms (Hero, About, …)
+│   ├── sections/         # Portfolio sections (Hero, About, Experience, …)
 │   ├── layout/           # Navbar
-│   └── ui/               # Shared UI (TerminalWindow, Tracker)
+│   └── ui/               # Shared UI (TerminalWindow)
 ├── lib/
-│   ├── firebase/         # Firebase client config
-│   └── utils/            # Utility functions (image cropping, etc.)
+│   └── projects.ts       # Fetches projects from GitHub
 └── .github/
     └── workflows/        # CI and lock file automation
 ```
 
-Each dashboard section lives at its own URL (e.g. `/dashboard/projects`) instead of a client-side tab switcher, so pages are bookmarkable, share their own metadata title, and fetch their own data server-side.
+Section content (hero, about, experience, …) lives directly in `components/sections/*`; edit the defaults there.
 
 ---
 
@@ -146,6 +120,9 @@ This project is licensed under the **MIT License** — see the [LICENSE](LICENSE
 ---
 
 ## 📝 Changelog
+
+### v2.0.0
+- Removed the admin dashboard, login, and Firebase. The site is now a plain website; projects are fetched straight from GitHub, which fixes projects not appearing on the live site.
 
 ### v1.1.0
 - Fixed a bug where projects missing an `order_index` field silently disappeared from the homepage (Firestore's `orderBy` excludes documents lacking the ordered field); projects are now sorted client-side after fetching.

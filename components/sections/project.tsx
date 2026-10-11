@@ -5,7 +5,7 @@ import { useState } from "react";
 import { motion } from "framer-motion";
 import { ExternalLink, Star } from "lucide-react";
 import { FaGithub as Github } from "react-icons/fa";
-import type { Project } from "@/app/dashboard/actions";
+import type { Project } from "@/lib/projects";
 
 const LANG_COLORS: Record<string, string> = {
   TypeScript: "#3178c6",
@@ -157,7 +157,7 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
                 background: "rgba(0,255,136,0.08)",
                 border: "1px solid rgba(0,255,136,0.2)",
               }}
-              aria-label={`View ${project.name ?? "project"} on ${project.source === "github" ? "GitHub" : "website"}`}
+              aria-label={`View ${project.name ?? "project"} on ${"GitHub"}`}
             >
               {project.source === "github" ? (
                 <>
@@ -179,7 +179,7 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
 }
 
 export default function Projects({ initialProjects = [] }: { initialProjects?: Project[] }) {
-  const projects = initialProjects.filter((p) => p.is_visible !== false);
+  const projects = initialProjects;
   const loading = false;
   const error = false;
 
