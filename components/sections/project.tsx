@@ -21,6 +21,11 @@ const LANG_COLORS: Record<string, string> = {
 function ProjectCard({ project, index }: { project: Project; index: number }) {
   const [isHovered, setIsHovered] = useState(false);
   const langColor = LANG_COLORS[project.language ?? ""] || "#6b7a8d";
+  // GitHub's "Website" field; accept bare domains and ignore non-http values.
+  const homepage = project.homepage?.trim();
+  const liveUrl = homepage
+    ? /^https?:\/\//i.test(homepage) ? homepage : `https://${homepage}`
+    : null;
   const repoPath = `~/projects/${(project.name ?? "").toLowerCase().replace(/ /g, "-")}`;
 
   return (
@@ -144,33 +149,46 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
             </div>
 
             {/* CTA */}
-            <motion.a
-              whileHover={{ scale: 1.06 }}
-              whileTap={{ scale: 0.95 }}
-              href={project.url ?? "#"}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-all"
-              style={{
-                fontFamily: "var(--font-mono)",
-                color: "var(--accent-green)",
-                background: "rgba(0,255,136,0.08)",
-                border: "1px solid rgba(0,255,136,0.2)",
-              }}
-              aria-label={`View ${project.name ?? "project"} on ${"GitHub"}`}
-            >
-              {project.source === "github" ? (
-                <>
-                  <Github size={12} />
-                  github
-                </>
-              ) : (
-                <>
+            <div className="flex items-center gap-2">
+              {liveUrl && (
+                <motion.a
+                  whileHover={{ scale: 1.06 }}
+                  whileTap={{ scale: 0.95 }}
+                  href={liveUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-all"
+                  style={{
+                    fontFamily: "var(--font-mono)",
+                    color: "var(--accent-cyan)",
+                    background: "rgba(0,212,255,0.08)",
+                    border: "1px solid rgba(0,212,255,0.2)",
+                  }}
+                  aria-label={`Open ${project.name ?? "project"} live demo`}
+                >
                   <ExternalLink size={12} />
                   live
-                </>
+                </motion.a>
               )}
-            </motion.a>
+              <motion.a
+                whileHover={{ scale: 1.06 }}
+                whileTap={{ scale: 0.95 }}
+                href={project.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-all"
+                style={{
+                  fontFamily: "var(--font-mono)",
+                  color: "var(--accent-green)",
+                  background: "rgba(0,255,136,0.08)",
+                  border: "1px solid rgba(0,255,136,0.2)",
+                }}
+                aria-label={`View ${project.name ?? "project"} on GitHub`}
+              >
+                <Github size={12} />
+                github
+              </motion.a>
+            </div>
           </div>
         </div>
       </div>
