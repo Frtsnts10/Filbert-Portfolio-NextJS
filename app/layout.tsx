@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { Space_Grotesk, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
-import { Toaster } from "react-hot-toast";
 import { Analytics } from "@vercel/analytics/react";
 import { SpeedInsights } from "@vercel/speed-insights/react";
 
@@ -82,20 +81,6 @@ export default function RootLayout({
         {children}
         <Analytics />
         <SpeedInsights />
-        <Toaster position="bottom-right" toastOptions={{
-          style: {
-            background: '#1a1a1a',
-            color: '#fff',
-            border: '1px solid rgba(255,255,255,0.1)',
-            fontFamily: 'var(--font-mono)',
-          },
-          success: {
-            iconTheme: {
-              primary: '#2ed573',
-              secondary: '#1a1a1a',
-            },
-          },
-        }} />
       </body>
     </html>
   );

@@ -22,12 +22,6 @@ const nextConfig: NextConfig = {
   serverExternalPackages: ["octokit"],
   images: {
     formats: ["image/avif", "image/webp"],
-    remotePatterns: [
-      {
-        protocol: "https",
-        hostname: "firebasestorage.googleapis.com",
-      },
-    ],
   },
   async headers() {
     return [

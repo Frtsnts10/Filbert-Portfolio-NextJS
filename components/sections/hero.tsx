@@ -3,7 +3,6 @@
 import { useState, useCallback, useEffect, useRef } from "react";
 import { animate, motion, AnimatePresence } from "framer-motion";
 import TerminalWindow from "../ui/terminal-window";
-import { trackClick } from "@/components/ui/tracker";
 
 export const DEFAULT_ROLES: string[] = [
   "Web Developer",

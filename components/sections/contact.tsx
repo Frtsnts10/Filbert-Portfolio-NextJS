@@ -5,7 +5,6 @@ import { motion } from "framer-motion";
 import { Mail, ExternalLink } from "lucide-react";
 import { FaGithub, FaLinkedin } from "react-icons/fa";
 import TerminalWindow from "../ui/terminal-window";
-import { trackClick } from "@/components/ui/tracker";
 
 export const DEFAULT_SOCIALS = [
   {

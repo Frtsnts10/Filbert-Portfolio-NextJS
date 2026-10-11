@@ -1,8 +1,6 @@
 import nextDynamic from "next/dynamic";
 import Navbar from "@/components/layout/navbar";
-import Tracker from "@/components/ui/tracker";
-import { getSections, getProjects } from "@/app/dashboard/actions";
-import type { Section } from "@/app/dashboard/actions";
+import { getProjects } from "@/lib/projects";
 
 // Critical sections — loaded immediately
 import Hero from "@/components/sections/hero";
@@ -35,39 +33,26 @@ const ProjectsProgress = nextDynamic(() => import("@/components/sections/progres
   loading: () => <SectionSkeleton />,
 });
 
-// Revalidate every 60 seconds (ISR) — sections change only via admin dashboard
-export const revalidate = 60;
+// Revalidate every 10 minutes (ISR) — projects are pulled from GitHub
+export const revalidate = 600;
 
 export default async function Home() {
-  const [sections, projects] = await Promise.all([getSections(), getProjects()]);
-
-  // Helper to get full section data
-  const getSectionData = (id: string): Section | null => {
-    return sections.find((s: Section) => s.id === id) ?? null;
-  };
-
-  // Helper to check visibility (default to true if not found in db or undefined)
-  const isVisible = (id: string): boolean => {
-    const section = getSectionData(id);
-    if (!section || section.is_visible === undefined) return true;
-    return section.is_visible as boolean;
-  };
+  const projects = await getProjects();
 
   return (
     <main
       className="relative min-h-screen overflow-y-auto"
       style={{ background: "var(--bg-primary)" }}
     >
-      <Tracker />
       <Navbar />
 
-      {isVisible("hero") && <Hero data={getSectionData("hero")} />}
-      {isVisible("about") && <AboutMe data={getSectionData("about")} />}
-      {isVisible("experience") && <Experience data={getSectionData("experience")} />}
-      {isVisible("language") && <Languages data={getSectionData("language")} />}
-      {isVisible("project") && <Projects initialProjects={projects} />}
-      {isVisible("progress") && <ProjectsProgress />}
-      {isVisible("contact") && <Contact data={getSectionData("contact")} />}
+      <Hero />
+      <AboutMe />
+      <Experience />
+      <Languages />
+      <Projects initialProjects={projects} />
+      <ProjectsProgress />
+      <Contact />
     </main>
   );
 }
