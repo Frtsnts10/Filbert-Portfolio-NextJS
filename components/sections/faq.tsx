@@ -1,8 +1,11 @@
 "use client";
 
-import { useState } from "react";
-import { motion } from "framer-motion";
+import { useRef, useState } from "react";
 import { ChevronDown } from "lucide-react";
+import Chapter from "@/components/ui/Chapter";
+import Label from "@/components/ui/Label";
+import Words from "@/components/ui/Words";
+import { useStory } from "@/lib/useStoryScroll";
 
 const FAQS = [
   {
@@ -25,32 +28,33 @@ const FAQS = [
 
 export default function Faq() {
   const [open, setOpen] = useState<number | null>(0);
+  const listRef = useRef<HTMLDivElement>(null);
+
+  useStory(listRef, ({ gsap, root, reduced }) => {
+    if (reduced) return;
+    gsap.fromTo(
+      root.querySelectorAll("[data-item]"),
+      { opacity: 0, y: 28 },
+      { opacity: 1, y: 0, duration: 0.7, stagger: 0.1, ease: "power3.out", scrollTrigger: { trigger: root, start: "top 80%", once: true } }
+    );
+  });
 
   return (
-    <section id="faq" className="relative flex flex-col items-center px-6 py-24 sm:px-10 sm:py-32">
-      <div className="w-full max-w-3xl">
-        <div className="mb-10 text-center">
-          <span className="badge-terminal inline-block mb-3">why me</span>
-          <h2
-            className="text-4xl sm:text-5xl font-bold mt-3"
-            style={{ fontFamily: "var(--font-display)", letterSpacing: "-0.03em" }}
-          >
-            Why work <span className="grad-text">with me.</span>
-          </h2>
+    <Chapter id="faq" scene={7} className="px-6 py-28 sm:px-10 lg:px-16">
+      <div className="max-w-6xl mx-auto grid lg:grid-cols-[1fr_1.4fr] gap-12 lg:gap-20">
+        <div className="lg:sticky lg:top-32 lg:self-start">
+          <Label index={8}>Why me</Label>
+          <Words as="h2" text="Why work with me." accentFrom={2} className="mt-4 text-4xl sm:text-6xl font-bold" />
+          <p className="mt-5 max-w-sm text-sm leading-relaxed" style={{ color: "var(--text-muted)" }}>
+            The short answers to what clients ask before we start.
+          </p>
         </div>
 
-        <div className="space-y-3">
+        <div ref={listRef} className="space-y-3">
           {FAQS.map((f, i) => {
             const isOpen = open === i;
             return (
-              <motion.div
-                key={f.q}
-                initial={{ opacity: 0, y: 14 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: i * 0.05 }}
-                className="glass !rounded-2xl overflow-hidden"
-              >
+              <div key={f.q} data-item className="glass !rounded-2xl overflow-hidden">
                 <button
                   type="button"
                   onClick={() => setOpen(isOpen ? null : i)}
@@ -59,25 +63,16 @@ export default function Faq() {
                   className="w-full flex items-center justify-between gap-4 text-left px-6 py-5 cursor-pointer"
                 >
                   <span className="font-medium">{f.q}</span>
-                  <ChevronDown
-                    size={18}
-                    className="flex-shrink-0 transition-transform"
-                    style={{ transform: isOpen ? "rotate(180deg)" : "none", color: "var(--accent-cyan)" }}
-                  />
+                  <ChevronDown size={18} className="flex-shrink-0 transition-transform" style={{ transform: isOpen ? "rotate(180deg)" : "none", color: "var(--accent-cyan)" }} />
                 </button>
-                <div
-                  id={`faq-${i}`}
-                  hidden={!isOpen}
-                  className="px-6 pb-5 text-sm leading-relaxed"
-                  style={{ color: "var(--text-muted)" }}
-                >
+                <div id={`faq-${i}`} hidden={!isOpen} className="px-6 pb-5 text-sm leading-relaxed" style={{ color: "var(--text-muted)" }}>
                   {f.a}
                 </div>
-              </motion.div>
+              </div>
             );
           })}
         </div>
       </div>
-    </section>
+    </Chapter>
   );
 }

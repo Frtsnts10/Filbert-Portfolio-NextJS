@@ -4,6 +4,8 @@ import { useEffect, useState } from "react";
 import { animate, motion } from "framer-motion";
 import { ArrowRight, Download } from "lucide-react";
 import { SITE, whatsappUrl } from "@/lib/site";
+import Chapter from "@/components/ui/Chapter";
+import Words from "@/components/ui/Words";
 
 const ROLES = [
   "SaaS & Web Platforms",
@@ -30,26 +32,23 @@ export default function Hero() {
   }, []);
 
   return (
-    <section id="hero" className="relative min-h-screen flex items-center px-6 pt-28 pb-20 sm:px-10 lg:px-16">
+    <Chapter id="hero" scene={0} className="min-h-screen flex items-center px-6 pt-28 pb-20 sm:px-10 lg:px-16">
       <div className="relative z-10 w-full max-w-6xl mx-auto">
         <div className="max-w-2xl pt-40 lg:pt-0">
-          <motion.span
-            initial={{ opacity: 0, y: 10 }}
-            animate={{ opacity: 1, y: 0 }}
-            className="badge-terminal inline-block mb-6"
-          >
-            F-Root · Full-Stack Developer & UI/UX Architect
+          <motion.span initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} className="chapter-label mb-6">
+            <span className="chapter-label__n">F-Root</span>
+            <span className="chapter-label__rule" aria-hidden="true" />
+            Full-Stack Developer &amp; UI/UX Architect
           </motion.span>
 
-          <motion.h1
-            initial={{ opacity: 0, y: 24 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
+          <Words
+            as="h1"
+            text="Crafting High-Performance SaaS & Interactive Web Experiences."
+            accentFrom={1}
+            accentTo={2}
+            delay={0.25}
             className="font-bold leading-[1.02] text-4xl sm:text-6xl lg:text-7xl"
-            style={{ fontFamily: "var(--font-display)", letterSpacing: "-0.035em" }}
-          >
-            Crafting <span className="grad-text">High-Performance SaaS</span> &amp; Interactive Web Experiences.
-          </motion.h1>
+          />
 
           <p
             className="mt-6 text-base sm:text-lg flex items-center gap-2 min-h-[1.75rem]"
@@ -136,6 +135,6 @@ export default function Hero() {
           style={{ background: "linear-gradient(to bottom, var(--accent-violet), transparent)" }}
         />
       </div>
-    </section>
+    </Chapter>
   );
 }

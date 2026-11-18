@@ -71,60 +71,6 @@ body {
 }
 
 /* ============================================
-   TYPING CURSOR
-   ============================================ */
-.cursor-blink {
-  display: inline-block;
-  width: 2px;
-  height: 1em;
-  background: var(--accent-violet);
-  margin-left: 2px;
-  vertical-align: text-bottom;
-  animation: blink 1.2s step-end infinite;
-}
-
-@keyframes blink {
-  0%, 100% { opacity: 1; }
-  50%       { opacity: 0; }
-}
-
-/* ============================================
-   TERMINAL WINDOW CHROME
-   ============================================ */
-.terminal-chrome {
-  background: var(--glass);
-  -webkit-backdrop-filter: blur(16px);
-  backdrop-filter: blur(16px);
-  border: 1px solid var(--border-dim);
-  border-radius: 16px;
-  overflow: hidden;
-  box-shadow:
-    0 0 0 1px rgba(139,92,246, 0.05),
-    0 20px 60px rgba(0, 0, 0, 0.6),
-    inset 0 1px 0 rgba(255,255,255,0.04);
-}
-
-.terminal-titlebar {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  padding: 10px 16px;
-  background: rgba(255,255,255,0.03);
-  border-bottom: 1px solid var(--border-dim);
-}
-
-.traffic-dot {
-  width: 12px;
-  height: 12px;
-  border-radius: 50%;
-  flex-shrink: 0;
-}
-
-.traffic-dot.red    { background: #ff5f57; box-shadow: 0 0 6px rgba(255, 95, 87, 0.6); }
-.traffic-dot.yellow { background: #febc2e; box-shadow: 0 0 6px rgba(254, 188, 46, 0.6); }
-.traffic-dot.green  { background: #28c840; box-shadow: 0 0 6px rgba(40, 200, 64, 0.6); }
-
-/* ============================================
    NEON GLOW UTILITIES
    ============================================ */
 .glow-green {
@@ -137,25 +83,6 @@ body {
 
 .border-glow-green {
   box-shadow: 0 0 20px rgba(139,92,246, 0.2), inset 0 0 20px rgba(139,92,246, 0.03);
-}
-
-/* ============================================
-   FLOATING PARTICLE DOTS
-   ============================================ */
-.particle {
-  position: absolute;
-  width: 2px;
-  height: 2px;
-  background: var(--accent-violet);
-  border-radius: 50%;
-  animation: float var(--dur, 6s) ease-in-out infinite;
-  opacity: 0.4;
-}
-
-@keyframes float {
-  0%, 100% { transform: translateY(0px) translateX(0px); opacity: 0.4; }
-  33%       { transform: translateY(-20px) translateX(8px); opacity: 0.8; }
-  66%       { transform: translateY(-10px) translateX(-8px); opacity: 0.6; }
 }
 
 /* ============================================
@@ -188,16 +115,6 @@ body {
 .text-cyan   { color: var(--accent-cyan); }
 .text-muted  { color: var(--text-muted); }
 
-/* Accent highlight badge */
-.badge-terminal {
-  font-family: var(--font-mono);
-  font-size: 0.7rem;
-  padding: 2px 8px;
-  border-radius: 4px;
-  border: 1px solid var(--border-dim);
-  background: rgba(139,92,246, 0.07);
-  color: var(--accent-violet);
-}
 
 /* ============================================
    AMBIENT BACKGROUND (CSS fallback under the WebGL scene)
@@ -236,4 +153,44 @@ body {
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
+}
+
+/* ============================================
+   CHAPTER LABEL
+   ============================================ */
+.chapter-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+.chapter-label__n { color: var(--accent-cyan); }
+.chapter-label__rule { width: 36px; height: 1px; background: linear-gradient(90deg, var(--accent-violet), transparent); }
+
+/* ============================================
+   MARQUEE
+   ============================================ */
+.marquee { overflow: hidden; mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
+.marquee__track { display: flex; width: max-content; animation: marquee var(--dur, 40s) linear infinite; }
+.marquee__track--reverse { animation-direction: reverse; }
+.marquee:hover .marquee__track { animation-play-state: paused; }
+.marquee__group { display: flex; gap: 14px; padding-right: 14px; }
+@keyframes marquee { to { transform: translateX(-50%); } }
+@media (prefers-reduced-motion: reduce) { .marquee__track { animation: none; } }
+
+/* ============================================
+   TIMELINE
+   ============================================ */
+@keyframes pulse-ring {
+  0% { box-shadow: 0 0 0 0 rgba(34, 211, 238, 0.55); }
+  100% { box-shadow: 0 0 0 14px rgba(34, 211, 238, 0); }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-14px); }
 }

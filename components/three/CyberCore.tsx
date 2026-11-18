@@ -4,6 +4,7 @@ import { useMemo, useRef } from "react";
 import { useFrame, useThree } from "@react-three/fiber";
 import * as THREE from "three";
 import { sceneState } from "@/lib/sceneState";
+import { SCENE_PRESETS } from "@/lib/scenePresets";
 
 const VERT = /* glsl */ `
   uniform float uExplode, uTime;
@@ -103,30 +104,41 @@ export default function CyberCore({ detail = 1 }: { detail?: number }) {
     []
   );
 
-  useFrame((state) => {
+  useFrame((state, dt) => {
     const g = group.current;
     const fu = fillMat.current?.uniforms;
     const wu = wireMat.current?.uniforms;
     if (!g || !fu || !wu) return;
     const t = state.clock.elapsedTime;
-    const h = sceneState.hero;
-    // Core is assembled on first load, then comes apart as the visitor scrolls away from the hero.
-    const intro = Math.min(1, t / 2.2);
-    const explode = (1 - intro) * 1.4 + h * 2.2;
-    const opacity = Math.max(0, 1 - h * 1.15);
+    const k = Math.min(1, dt * 2.6);
+
+    // Ease the core towards the active chapter's pose.
+    const target = SCENE_PRESETS[sceneState.scene]?.core ?? SCENE_PRESETS[0].core;
+    const c = sceneState.core;
+    const intro = Math.min(1, t / 2.2); // assembled once on first load
+    const pinned = sceneState.scene === 2 ? sceneState.local : 0; // Services: core comes apart panel by panel
+    c.x += (target.x - c.x) * k;
+    c.y += (target.y - c.y) * k;
+    c.scale += (target.scale - c.scale) * k;
+    c.opacity += (target.opacity - c.opacity) * k;
+    c.explode += (target.explode + pinned * 1.8 - c.explode) * k;
+    const explode = c.explode + (1 - intro) * 1.4;
+    // On phones the core only shows at full strength in the hero; behind body text it stays faint.
+    const opacity = c.opacity * (wide || sceneState.scene === 0 ? 1 : 0.4);
+
     for (const u of [fu, wu]) {
       u.uExplode.value = explode;
       u.uTime.value = t;
       u.uOpacity.value = opacity;
     }
-    g.visible = h < 0.98;
+    g.visible = opacity > 0.01;
 
-    g.rotation.y = t * 0.25 + sceneState.pointerX * 0.7 + h * 2;
+    g.rotation.y = t * 0.25 + sceneState.pointerX * 0.7 + sceneState.progress * 6;
     g.rotation.x = Math.sin(t * 0.3) * 0.15 - sceneState.pointerY * 0.5;
-    const tx = wide ? 3.6 : 0;
-    const ty = wide ? 0.1 : 3.3;
-    g.position.set(tx, ty + Math.sin(t * 0.8) * 0.12 + h * 6, -h * 4);
-    g.scale.setScalar((wide ? 1 : 0.62) * (1 - h * 0.3));
+    const side = wide ? 3.6 : 0;
+    const mobileLift = wide ? 0 : 3.3;
+    g.position.set(c.x * side, c.y * 3 + mobileLift * (sceneState.scene === 0 ? 1 : 0.4) + Math.sin(t * 0.8) * 0.12, -Math.abs(c.explode) * 0.3);
+    g.scale.setScalar((wide ? 1 : 0.62) * c.scale);
 
     rings.current.forEach((r, i) => {
       if (!r) return;

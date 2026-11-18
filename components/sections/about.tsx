@@ -1,435 +1,188 @@
 "use client";
 
-import { useState } from "react";
+import { useRef } from "react";
 import Image from "next/image";
-import { motion, AnimatePresence } from "framer-motion";
-import TerminalWindow from "../ui/terminal-window";
+import { Download } from "lucide-react";
+import Chapter from "@/components/ui/Chapter";
+import Label from "@/components/ui/Label";
+import Tilt from "@/components/ui/Tilt";
+import Words from "@/components/ui/Words";
+import { useStory } from "@/lib/useStoryScroll";
+import { SITE } from "@/lib/site";
 
-const tabs = [
-  {
-    id: "education",
-    label: "education.txt",
-    icon: "🎓",
-    command: "cat education.txt",
-    output: [
-      { type: "comment", text: "# Academic Background" },
-      { type: "gap" },
-      { type: "field", key: "University", value: "Tarumanagara University" },
-      { type: "field", key: "Major", value: "Information Technology" },
-      { type: "field", key: "Status", value: "Graduated ✓" },
-      { type: "gap" },
-      { type: "comment", text: "# Foundation" },
-      { type: "text", text: "Strong grounding in programming, system design, and collaborative problem-solving." },
-    ],
-  },
-  {
-    id: "passion",
-    label: "passion.txt",
-    icon: "🚀",
-    command: "cat passion.txt",
-    output: [
-      { type: "comment", text: "# What Drives Me" },
-      { type: "gap" },
-      { type: "field", key: "Focus", value: "Interactive web experiences" },
-      { type: "field", key: "Love", value: "Modern frameworks & beautiful UIs" },
-      { type: "field", key: "Goal", value: "Push creative boundaries" },
-      { type: "gap" },
-      { type: "text", text: "I thrive on creating solutions that matter and bringing ideas to life through code." },
-    ],
-  },
-  {
-    id: "approach",
-    label: "approach.txt",
-    icon: "💡",
-    command: "cat approach.txt",
-    output: [
-      { type: "comment", text: "# Engineering Philosophy" },
-      { type: "gap" },
-      { type: "field", key: "Code", value: "Clean & maintainable" },
-      { type: "field", key: "Design", value: "Beautiful & functional" },
-      { type: "field", key: "Process", value: "Iterative & collaborative" },
-      { type: "gap" },
-      { type: "text", text: "Every project is an opportunity to learn, grow, and deliver real value." },
-    ],
-  },
-] as const;
+const STATEMENT =
+  "Passionate Front-End Developer and Software Engineer. Currently working as a freelancer and part-time software engineer. I specialize in creating seamless user experiences while bridging technical and creative solutions.";
 
-type TabId = (typeof tabs)[number]["id"];
-
-export const DEFAULT_STATS = [
-  { label: "Years Exp", value: "4+" },
-  { label: "Projects", value: "20+" },
-  { label: "Technologies", value: "15+" },
+const STATS = [
+  { label: "Years of experience", value: 4, suffix: "+" },
+  { label: "Projects shipped", value: 20, suffix: "+" },
+  { label: "Technologies", value: 15, suffix: "+" },
 ];
 
- 
-export default function AboutMe({ data }: { data?: any }) {
-  const activeName = data?.name || "F-Root";
-  const activeTitle = data?.title || "Full-Stack Developer";
-  const activeLocation = data?.location || "📍 Jakarta, Indonesia";
-  const activeBio = data?.bio || "Passionate Front-End Developer and Software Engineer. Currently working as a freelancer and part-time software engineer. I specialize in creating seamless user experiences while bridging technical and creative solutions.";
-  const activeStats = data?.stats?.length > 0 ? data.stats : DEFAULT_STATS;
+const CHAPTERS = [
+  {
+    title: "Education",
+    kicker: "Academic background",
+    rows: [
+      ["University", "Tarumanagara University"],
+      ["Major", "Information Technology"],
+      ["Status", "Graduated"],
+    ],
+    body: "Strong grounding in programming, system design, and collaborative problem-solving.",
+  },
+  {
+    title: "Passion",
+    kicker: "What drives me",
+    rows: [
+      ["Focus", "Interactive web experiences"],
+      ["Love", "Modern frameworks & beautiful UIs"],
+      ["Goal", "Push creative boundaries"],
+    ],
+    body: "I thrive on creating solutions that matter and bringing ideas to life through code.",
+  },
+  {
+    title: "Approach",
+    kicker: "Engineering philosophy",
+    rows: [
+      ["Code", "Clean & maintainable"],
+      ["Design", "Beautiful & functional"],
+      ["Process", "Iterative & collaborative"],
+    ],
+    body: "Every project is an opportunity to learn, grow, and deliver real value.",
+  },
+];
 
-  const [activeTab, setActiveTab] = useState<TabId>("education");
+export default function AboutMe() {
+  const rootRef = useRef<HTMLDivElement>(null);
 
-  const currentTab = tabs.find((t) => t.id === activeTab)!;
-
-  const cycleTab = () => {
-    setActiveTab((current) => {
-      const idx = tabs.findIndex((t) => t.id === current);
-      return tabs[(idx + 1) % tabs.length].id;
+  useStory(rootRef, ({ gsap, root, reduced }) => {
+    const nums = root.querySelectorAll<HTMLElement>("[data-count]");
+    nums.forEach((el) => {
+      const end = Number(el.dataset.count);
+      if (reduced) {
+        el.textContent = String(end);
+        return;
+      }
+      const o = { v: 0 };
+      gsap.to(o, {
+        v: end,
+        duration: 1.6,
+        ease: "power2.out",
+        onUpdate: () => (el.textContent = String(Math.round(o.v))),
+        scrollTrigger: { trigger: el, start: "top 90%", once: true },
+      });
     });
-  };
+    if (reduced) return;
+    gsap.utils.toArray<HTMLElement>("[data-panel]").forEach((panel) => {
+      gsap.fromTo(
+        panel,
+        { x: 90, opacity: 0, rotateY: -8 },
+        { x: 0, opacity: 1, rotateY: 0, ease: "power3.out", duration: 1, scrollTrigger: { trigger: panel, start: "top 85%", once: true } }
+      );
+    });
+  });
 
   return (
-    <section
-      id="about"
-      className="relative min-h-screen flex flex-col items-center justify-center px-6 py-20 sm:px-8 sm:py-32 overflow-hidden"
-    >
-      {/* Ambient glow */}
-      <div
-        className="absolute inset-0 pointer-events-none"
-        aria-hidden="true"
-        style={{
-          background:
-            "radial-gradient(ellipse 60% 50% at 30% 60%, rgba(34,211,238,0.04) 0%, transparent 70%)",
-        }}
-      />
+    <Chapter id="about" scene={1} className="px-6 py-28 sm:px-10 lg:px-16">
+      <div ref={rootRef} className="max-w-6xl mx-auto grid lg:grid-cols-[1.05fr_1fr] gap-14 lg:gap-20">
+        {/* Sticky story */}
+        <div className="lg:sticky lg:top-28 lg:self-start">
+          <Label index={2}>About</Label>
+          <Words
+            as="h2"
+            mode="scrub"
+            text={STATEMENT}
+            className="mt-6 text-2xl sm:text-3xl lg:text-[2.1rem] leading-[1.25] font-semibold"
+          />
 
-      {/* Section Label */}
-      <motion.div
-        initial={{ opacity: 0, y: 16 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true }}
-        transition={{ duration: 0.5 }}
-        className="mb-12 text-center"
-      >
-        <span
-          className="badge-terminal mb-3 inline-block"
-          style={{ fontFamily: "var(--font-mono)" }}
-        >
-          about
-        </span>
-        <h2
-          className="text-4xl sm:text-5xl md:text-6xl font-bold mt-3"
-          style={{
-            fontFamily: "var(--font-display)",
-            background: "linear-gradient(135deg, #fff 0%, rgba(255,255,255,0.6) 100%)",
-            WebkitBackgroundClip: "text",
-            backgroundClip: "text",
-            WebkitTextFillColor: "transparent",
-            letterSpacing: "-0.03em",
-          }}
-        >
-          About{" "}
-          <span
-            style={{
-              background: "linear-gradient(135deg, #8b5cf6, #22d3ee)",
-              WebkitBackgroundClip: "text",
-              backgroundClip: "text",
-              WebkitTextFillColor: "transparent",
-            }}
-          >
-            Me.
-          </span>
-        </h2>
-      </motion.div>
-
-      <div className="w-full max-w-5xl grid grid-cols-1 lg:grid-cols-2 gap-8 items-stretch">
-        {/* Left — Developer ID Card */}
-        <motion.div
-          initial={{ opacity: 0, x: -24 }}
-          whileInView={{ opacity: 1, x: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
-          className="h-full"
-        >
-          <div
-            className="rounded-2xl overflow-hidden h-full flex flex-col"
-            style={{
-              background: "rgba(15, 15, 30, 0.9)",
-              border: "1px solid rgba(139,92,246,0.12)",
-              boxShadow: "0 20px 60px rgba(0,0,0,0.5), 0 0 0 1px rgba(139,92,246,0.04)",
-            }}
-          >
-            {/* Card header */}
-            <div
-              className="px-5 py-3 flex items-center gap-2"
-              style={{
-                background: "rgba(139,92,246,0.04)",
-                borderBottom: "1px solid rgba(139,92,246,0.08)",
-              }}
-            >
-              <div className="w-2 h-2 rounded-full" style={{ background: "var(--accent-violet)" }} />
-              <span
-                className="text-xs"
-                style={{ fontFamily: "var(--font-mono)", color: "var(--text-muted)" }}
-              >
-                developer.profile
-              </span>
-            </div>
-
-            {/* Avatar + name */}
-            <div className="p-5 sm:p-6 flex-1 flex flex-col">
-              <div className="flex items-center gap-4 mb-6">
-                <div className="relative flex-shrink-0">
-                  <div
-                    className="absolute inset-0 rounded-full"
-                    style={{
-                      background: "linear-gradient(135deg, #8b5cf6, #22d3ee)",
-                      padding: "2px",
-                      borderRadius: "9999px",
-                    }}
-                  />
-                  <div
-                    className="relative rounded-full overflow-hidden"
-                    style={{
-                      width: 80,
-                      height: 80,
-                      border: "2px solid var(--accent-violet)",
-                      boxShadow: "0 0 20px rgba(139,92,246,0.3)",
-                    }}
-                  >
-                    <Image
-                      src={data?.avatarUrl || "/assets/user1.jpg"}
-                      alt={activeName}
-                      width={80}
-                      height={80}
-                      priority
-                      className="object-cover w-full h-full"
-                    />
-                  </div>
-                  {/* Online indicator */}
-                  <div
-                    className="absolute bottom-0 right-0 w-4 h-4 rounded-full border-2"
-                    style={{
-                      background: "var(--accent-violet)",
-                      borderColor: "var(--bg-card)",
-                      boxShadow: "0 0 8px var(--accent-violet)",
-                    }}
-                  />
-                </div>
-
-                <div>
-                  <h3
-                    className="text-xl font-bold mb-0.5"
-                    style={{ fontFamily: "var(--font-display)", color: "var(--text-primary)" }}
-                  >
-                    {activeName}
-                  </h3>
-                  <div
-                    className="text-xs mb-1"
-                    style={{ fontFamily: "var(--font-mono)", color: "var(--accent-violet)" }}
-                  >
-                    {activeTitle}
-                  </div>
-                  <div
-                    className="text-xs"
-                    style={{ color: "var(--text-muted)" }}
-                  >
-                    {activeLocation}
-                  </div>
-                </div>
-              </div>
-
-              {/* Bio */}
-              <p
-                className="text-sm leading-relaxed mb-5"
-                style={{ color: "rgba(232,244,248,0.65)" }}
-              >
-                {activeBio}
-              </p>
-
-              {/* Stats */}
-              <div className="grid grid-cols-3 gap-4 sm:gap-6 mb-5">
-                {activeStats.map((stat: any) => (
-                  <div
-                    key={stat.label}
-                    className="text-left rounded-xl p-4 sm:p-5"
-                    style={{
-                      background: "rgba(139,92,246,0.05)",
-                      border: "1px solid rgba(139,92,246,0.1)",
-                    }}
-                  >
-                    <div
-                      className="text-2xl font-bold mb-0.5"
-                      style={{
-                        fontFamily: "var(--font-mono)",
-                        color: "var(--accent-violet)",
-                      }}
-                    >
-                      {stat.value}
-                    </div>
-                    <div
-                      className="text-xs"
-                      style={{ color: "var(--text-muted)" }}
-                    >
-                      {stat.label}
-                    </div>
-                  </div>
-                ))}
-              </div>
-
-              {/* Status badge */}
-              <div
-                className="flex items-center gap-2 px-3 py-2 rounded-lg w-full justify-center mt-auto"
-                style={{
-                  background: "rgba(139,92,246,0.07)",
-                  border: "1px solid rgba(139,92,246,0.15)",
-                }}
-              >
-                <span
-                  className="w-2 h-2 rounded-full animate-pulse"
-                  style={{ background: "var(--accent-violet)" }}
+          <div className="mt-10 flex flex-wrap items-center gap-6">
+            <Tilt max={10}>
+              <div className="glass !rounded-3xl p-2 w-40 sm:w-48">
+                <Image
+                  src="/assets/user1.jpg"
+                  alt="Portrait of F-Root"
+                  width={384}
+                  height={384}
+                  className="rounded-[1.25rem] object-cover w-full aspect-square"
+                  priority={false}
                 />
-                <span
-                  className="text-xs font-medium"
-                  style={{
-                    fontFamily: "var(--font-mono)",
-                    color: "var(--accent-violet)",
-                  }}
-                >
-                  Available for opportunities
-                </span>
+              </div>
+            </Tilt>
+            <div>
+              <div className="text-xl font-semibold">F-Root</div>
+              <div className="text-sm" style={{ color: "var(--accent-cyan)", fontFamily: "var(--font-mono)" }}>
+                Full-Stack Developer
+              </div>
+              <div className="text-sm mt-1" style={{ color: "var(--text-muted)" }}>
+                Jakarta, Indonesia
+              </div>
+              <div
+                className="mt-3 inline-flex items-center gap-2 text-xs px-3 py-1.5 rounded-full"
+                style={{ fontFamily: "var(--font-mono)", background: "rgba(34,211,238,0.08)", border: "1px solid rgba(34,211,238,0.25)", color: "var(--accent-cyan)" }}
+              >
+                <span className="w-2 h-2 rounded-full" style={{ background: "#22d3ee", animation: "pulse-ring 1.6s infinite" }} />
+                Available for opportunities
               </div>
             </div>
           </div>
-        </motion.div>
 
-        {/* Right — Terminal with tabs */}
-        <motion.div
-          initial={{ opacity: 0, x: 24 }}
-          whileInView={{ opacity: 1, x: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6, delay: 0.1 }}
-          className="h-full"
-        >
-          <TerminalWindow title="~/f-root/about" className="h-full flex flex-col">
-            {/* Tab bar */}
-            <div
-              className="flex overflow-x-auto no-scrollbar"
-              style={{ borderBottom: "1px solid rgba(139,92,246,0.08)" }}
-            >
-              {tabs.map((tab) => {
-                const isActive = tab.id === activeTab;
-                return (
-                  <button
-                    key={tab.id}
-                    onClick={() => setActiveTab(tab.id)}
-                    className="flex items-center gap-1.5 px-4 py-2.5 text-xs whitespace-nowrap flex-shrink-0 transition-colors relative"
-                    style={{
-                      fontFamily: "var(--font-mono)",
-                      color: isActive ? "var(--accent-violet)" : "var(--text-muted)",
-                      borderBottom: isActive
-                        ? "1px solid var(--accent-violet)"
-                        : "1px solid transparent",
-                      background: isActive ? "rgba(139,92,246,0.05)" : "transparent",
-                    }}
-                  >
-                    <span>{tab.icon}</span>
-                    {tab.label}
-                  </button>
-                );
-              })}
-            </div>
+          <div className="mt-10 grid grid-cols-3 gap-3 max-w-md">
+            {STATS.map((s) => (
+              <div key={s.label}>
+                <div className="text-4xl sm:text-5xl font-bold grad-text leading-none" style={{ letterSpacing: "-0.03em" }}>
+                  <span data-count={s.value}>{s.value}</span>
+                  {s.suffix}
+                </div>
+                <div className="mt-2 text-[11px] leading-snug" style={{ color: "var(--text-muted)", fontFamily: "var(--font-mono)" }}>
+                  {s.label}
+                </div>
+              </div>
+            ))}
+          </div>
 
-            {/* Terminal output content */}
-            <div
-              className="p-5 sm:p-8 min-h-72"
-              style={{ fontFamily: "var(--font-mono)" }}
-            >
-              {/* Command line */}
-              <div className="flex items-center gap-2 mb-4">
-                <span className="text-xs" style={{ color: "var(--accent-violet)" }}>
-                  f-root@dev:~$
-                </span>
-                <span className="text-xs" style={{ color: "var(--text-muted)" }}>
-                  {currentTab.command}
+          <a
+            href={SITE.resume}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="glass mt-10 inline-flex items-center gap-2 px-5 py-3 !rounded-xl text-sm font-semibold transition-transform hover:scale-[1.03]"
+            style={{ fontFamily: "var(--font-mono)" }}
+          >
+            <Download size={15} /> Download Resume
+          </a>
+        </div>
+
+        {/* Chapters */}
+        <div className="flex flex-col gap-8 lg:pt-24 [perspective:1200px]">
+          {CHAPTERS.map((c, i) => (
+            <article key={c.title} data-panel className="glass p-8 sm:p-10">
+              <div className="flex items-baseline justify-between gap-4">
+                <h3 className="text-3xl sm:text-4xl font-bold" style={{ letterSpacing: "-0.02em" }}>
+                  {c.title}
+                </h3>
+                <span className="text-xs" style={{ fontFamily: "var(--font-mono)", color: "var(--text-dim)" }}>
+                  {String(i + 1).padStart(2, "0")}/03
                 </span>
               </div>
-
-              {/* Output lines */}
-              <AnimatePresence mode="wait">
-                <motion.div
-                  key={activeTab}
-                  initial={{ opacity: 0, y: 8 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: -8 }}
-                  transition={{ duration: 0.25 }}
-                  className="space-y-1.5"
-                >
-                  {currentTab.output.map((line, i) => {
-                    if (line.type === "gap") {
-                      return <div key={i} className="h-2" />;
-                    }
-                    if (line.type === "comment") {
-                      return (
-                        <div
-                          key={i}
-                          className="text-xs"
-                          style={{ color: "rgba(139,92,246,0.45)" }}
-                        >
-                          {line.text}
-                        </div>
-                      );
-                    }
-                    if (line.type === "field") {
-                      return (
-                        <div key={i} className="flex items-start gap-2 text-xs">
-                          <span style={{ color: "var(--accent-cyan)", minWidth: 90 }}>
-                            {line.key}:
-                          </span>
-                          <span style={{ color: "var(--text-primary)" }}>
-                            {line.value}
-                          </span>
-                        </div>
-                      );
-                    }
-                    return (
-                      <div
-                        key={i}
-                        className="text-xs"
-                        style={{ color: "rgba(232,244,248,0.6)" }}
-                      >
-                        {line.text}
-                      </div>
-                    );
-                  })}
-
-                  {/* Prompt ready */}
-                  <div className="flex items-center gap-2 mt-4 pt-4" style={{ borderTop: "1px solid rgba(139,92,246,0.06)" }}>
-                    <span className="text-xs" style={{ color: "var(--accent-violet)" }}>
-                      f-root@dev:~$
-                    </span>
-                    <span className="cursor-blink" aria-hidden="true" />
+              <p className="mt-1 text-xs uppercase tracking-[0.14em]" style={{ color: "var(--accent-violet)", fontFamily: "var(--font-mono)" }}>
+                {c.kicker}
+              </p>
+              <dl className="mt-6 divide-y" style={{ borderColor: "var(--border-dim)" }}>
+                {c.rows.map(([k, v]) => (
+                  <div key={k} className="flex justify-between gap-6 py-3" style={{ borderColor: "var(--border-dim)" }}>
+                    <dt className="text-sm" style={{ color: "var(--text-muted)" }}>
+                      {k}
+                    </dt>
+                    <dd className="text-sm font-medium text-right">{v}</dd>
                   </div>
-                </motion.div>
-              </AnimatePresence>
-            </div>
-
-            {/* Next tab button */}
-            <div
-              className="px-5 pb-4 flex justify-end"
-              style={{ borderTop: "1px solid rgba(139,92,246,0.06)" }}
-            >
-              <motion.button
-                whileHover={{ scale: 1.04 }}
-                whileTap={{ scale: 0.96 }}
-                onClick={cycleTab}
-                className="text-xs px-4 py-2 rounded-lg transition-all"
-                style={{
-                  fontFamily: "var(--font-mono)",
-                  color: "var(--text-muted)",
-                  border: "1px solid rgba(255,255,255,0.06)",
-                  background: "rgba(255,255,255,0.03)",
-                }}
-              >
-                next --file →
-              </motion.button>
-            </div>
-          </TerminalWindow>
-        </motion.div>
+                ))}
+              </dl>
+              <p className="mt-5 text-sm leading-relaxed" style={{ color: "var(--text-muted)" }}>
+                {c.body}
+              </p>
+            </article>
+          ))}
+        </div>
       </div>
-    </section>
+    </Chapter>
   );
 }

@@ -15,11 +15,6 @@ export function useScrollScene() {
         ease: "none",
         scrollTrigger: { trigger: document.body, start: "top top", end: "bottom bottom", scrub: 0.8 },
       });
-      gsap.to(sceneState, {
-        hero: 1,
-        ease: "none",
-        scrollTrigger: { trigger: document.body, start: "top top", end: () => `+=${window.innerHeight}`, scrub: 0.6 },
-      });
     });
 
     const onMove = (e: PointerEvent) => {

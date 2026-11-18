@@ -42,7 +42,7 @@ export default async function Home() {
   const projects = await getProjects();
 
   return (
-    <main className="relative min-h-screen overflow-y-auto">
+    <main className="relative min-h-screen">
       <Navbar />
 
       <Hero />

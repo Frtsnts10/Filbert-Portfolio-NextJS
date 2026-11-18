@@ -4,6 +4,7 @@ import { useMemo, useRef } from "react";
 import { useFrame } from "@react-three/fiber";
 import * as THREE from "three";
 import { sceneState } from "@/lib/sceneState";
+import { SCENE_PRESETS } from "@/lib/scenePresets";
 import { buildRandoms, buildShapes, SHAPE_COUNT } from "./shapes";
 
 const VERT = /* glsl */ `
@@ -62,11 +63,14 @@ export default function Ambient({ count }: { count: number }) {
     []
   );
 
-  useFrame((state) => {
+  useFrame((state, dt) => {
     const geo = geoRef.current;
     const u = matRef.current?.uniforms;
     if (!geo || !u) return;
-    const f = sceneState.progress * (SHAPE_COUNT - 1);
+    // Ease the blended shape towards the active chapter's preset (shortest, slow morph).
+    const target = SCENE_PRESETS[sceneState.scene]?.shape ?? 0;
+    sceneState.shape += (target - sceneState.shape) * Math.min(1, dt * 2.2);
+    const f = Math.min(SHAPE_COUNT - 1 - 1e-3, Math.max(0, sceneState.shape));
     const idx = Math.min(SHAPE_COUNT - 2, Math.floor(f));
     if (pair.current.from !== idx) {
       pair.current = { from: idx, to: idx + 1 };
