@@ -92,7 +92,7 @@ export default function AboutMe({ data }: { data?: any }) {
         aria-hidden="true"
         style={{
           background:
-            "radial-gradient(ellipse 60% 50% at 30% 60%, rgba(0,212,255,0.04) 0%, transparent 70%)",
+            "radial-gradient(ellipse 60% 50% at 30% 60%, rgba(34,211,238,0.04) 0%, transparent 70%)",
         }}
       />
 
@@ -108,7 +108,7 @@ export default function AboutMe({ data }: { data?: any }) {
           className="badge-terminal mb-3 inline-block"
           style={{ fontFamily: "var(--font-mono)" }}
         >
-          01 / about
+          about
         </span>
         <h2
           className="text-4xl sm:text-5xl md:text-6xl font-bold mt-3"
@@ -124,7 +124,7 @@ export default function AboutMe({ data }: { data?: any }) {
           About{" "}
           <span
             style={{
-              background: "linear-gradient(135deg, #00ff88, #00d4ff)",
+              background: "linear-gradient(135deg, #8b5cf6, #22d3ee)",
               WebkitBackgroundClip: "text",
               backgroundClip: "text",
               WebkitTextFillColor: "transparent",
@@ -148,19 +148,19 @@ export default function AboutMe({ data }: { data?: any }) {
             className="rounded-2xl overflow-hidden h-full flex flex-col"
             style={{
               background: "rgba(15, 15, 30, 0.9)",
-              border: "1px solid rgba(0,255,136,0.12)",
-              boxShadow: "0 20px 60px rgba(0,0,0,0.5), 0 0 0 1px rgba(0,255,136,0.04)",
+              border: "1px solid rgba(139,92,246,0.12)",
+              boxShadow: "0 20px 60px rgba(0,0,0,0.5), 0 0 0 1px rgba(139,92,246,0.04)",
             }}
           >
             {/* Card header */}
             <div
               className="px-5 py-3 flex items-center gap-2"
               style={{
-                background: "rgba(0,255,136,0.04)",
-                borderBottom: "1px solid rgba(0,255,136,0.08)",
+                background: "rgba(139,92,246,0.04)",
+                borderBottom: "1px solid rgba(139,92,246,0.08)",
               }}
             >
-              <div className="w-2 h-2 rounded-full" style={{ background: "var(--accent-green)" }} />
+              <div className="w-2 h-2 rounded-full" style={{ background: "var(--accent-violet)" }} />
               <span
                 className="text-xs"
                 style={{ fontFamily: "var(--font-mono)", color: "var(--text-muted)" }}
@@ -176,7 +176,7 @@ export default function AboutMe({ data }: { data?: any }) {
                   <div
                     className="absolute inset-0 rounded-full"
                     style={{
-                      background: "linear-gradient(135deg, #00ff88, #00d4ff)",
+                      background: "linear-gradient(135deg, #8b5cf6, #22d3ee)",
                       padding: "2px",
                       borderRadius: "9999px",
                     }}
@@ -186,8 +186,8 @@ export default function AboutMe({ data }: { data?: any }) {
                     style={{
                       width: 80,
                       height: 80,
-                      border: "2px solid var(--accent-green)",
-                      boxShadow: "0 0 20px rgba(0,255,136,0.3)",
+                      border: "2px solid var(--accent-violet)",
+                      boxShadow: "0 0 20px rgba(139,92,246,0.3)",
                     }}
                   >
                     <Image
@@ -203,9 +203,9 @@ export default function AboutMe({ data }: { data?: any }) {
                   <div
                     className="absolute bottom-0 right-0 w-4 h-4 rounded-full border-2"
                     style={{
-                      background: "var(--accent-green)",
+                      background: "var(--accent-violet)",
                       borderColor: "var(--bg-card)",
-                      boxShadow: "0 0 8px var(--accent-green)",
+                      boxShadow: "0 0 8px var(--accent-violet)",
                     }}
                   />
                 </div>
@@ -219,7 +219,7 @@ export default function AboutMe({ data }: { data?: any }) {
                   </h3>
                   <div
                     className="text-xs mb-1"
-                    style={{ fontFamily: "var(--font-mono)", color: "var(--accent-green)" }}
+                    style={{ fontFamily: "var(--font-mono)", color: "var(--accent-violet)" }}
                   >
                     {activeTitle}
                   </div>
@@ -247,15 +247,15 @@ export default function AboutMe({ data }: { data?: any }) {
                     key={stat.label}
                     className="text-left rounded-xl p-4 sm:p-5"
                     style={{
-                      background: "rgba(0,255,136,0.05)",
-                      border: "1px solid rgba(0,255,136,0.1)",
+                      background: "rgba(139,92,246,0.05)",
+                      border: "1px solid rgba(139,92,246,0.1)",
                     }}
                   >
                     <div
                       className="text-2xl font-bold mb-0.5"
                       style={{
                         fontFamily: "var(--font-mono)",
-                        color: "var(--accent-green)",
+                        color: "var(--accent-violet)",
                       }}
                     >
                       {stat.value}
@@ -274,19 +274,19 @@ export default function AboutMe({ data }: { data?: any }) {
               <div
                 className="flex items-center gap-2 px-3 py-2 rounded-lg w-full justify-center mt-auto"
                 style={{
-                  background: "rgba(0,255,136,0.07)",
-                  border: "1px solid rgba(0,255,136,0.15)",
+                  background: "rgba(139,92,246,0.07)",
+                  border: "1px solid rgba(139,92,246,0.15)",
                 }}
               >
                 <span
                   className="w-2 h-2 rounded-full animate-pulse"
-                  style={{ background: "var(--accent-green)" }}
+                  style={{ background: "var(--accent-violet)" }}
                 />
                 <span
                   className="text-xs font-medium"
                   style={{
                     fontFamily: "var(--font-mono)",
-                    color: "var(--accent-green)",
+                    color: "var(--accent-violet)",
                   }}
                 >
                   Available for opportunities
@@ -308,7 +308,7 @@ export default function AboutMe({ data }: { data?: any }) {
             {/* Tab bar */}
             <div
               className="flex overflow-x-auto no-scrollbar"
-              style={{ borderBottom: "1px solid rgba(0,255,136,0.08)" }}
+              style={{ borderBottom: "1px solid rgba(139,92,246,0.08)" }}
             >
               {tabs.map((tab) => {
                 const isActive = tab.id === activeTab;
@@ -319,11 +319,11 @@ export default function AboutMe({ data }: { data?: any }) {
                     className="flex items-center gap-1.5 px-4 py-2.5 text-xs whitespace-nowrap flex-shrink-0 transition-colors relative"
                     style={{
                       fontFamily: "var(--font-mono)",
-                      color: isActive ? "var(--accent-green)" : "var(--text-muted)",
+                      color: isActive ? "var(--accent-violet)" : "var(--text-muted)",
                       borderBottom: isActive
-                        ? "1px solid var(--accent-green)"
+                        ? "1px solid var(--accent-violet)"
                         : "1px solid transparent",
-                      background: isActive ? "rgba(0,255,136,0.05)" : "transparent",
+                      background: isActive ? "rgba(139,92,246,0.05)" : "transparent",
                     }}
                   >
                     <span>{tab.icon}</span>
@@ -340,7 +340,7 @@ export default function AboutMe({ data }: { data?: any }) {
             >
               {/* Command line */}
               <div className="flex items-center gap-2 mb-4">
-                <span className="text-xs" style={{ color: "var(--accent-green)" }}>
+                <span className="text-xs" style={{ color: "var(--accent-violet)" }}>
                   f-root@dev:~$
                 </span>
                 <span className="text-xs" style={{ color: "var(--text-muted)" }}>
@@ -367,7 +367,7 @@ export default function AboutMe({ data }: { data?: any }) {
                         <div
                           key={i}
                           className="text-xs"
-                          style={{ color: "rgba(0,255,136,0.45)" }}
+                          style={{ color: "rgba(139,92,246,0.45)" }}
                         >
                           {line.text}
                         </div>
@@ -397,8 +397,8 @@ export default function AboutMe({ data }: { data?: any }) {
                   })}
 
                   {/* Prompt ready */}
-                  <div className="flex items-center gap-2 mt-4 pt-4" style={{ borderTop: "1px solid rgba(0,255,136,0.06)" }}>
-                    <span className="text-xs" style={{ color: "var(--accent-green)" }}>
+                  <div className="flex items-center gap-2 mt-4 pt-4" style={{ borderTop: "1px solid rgba(139,92,246,0.06)" }}>
+                    <span className="text-xs" style={{ color: "var(--accent-violet)" }}>
                       f-root@dev:~$
                     </span>
                     <span className="cursor-blink" aria-hidden="true" />
@@ -410,7 +410,7 @@ export default function AboutMe({ data }: { data?: any }) {
             {/* Next tab button */}
             <div
               className="px-5 pb-4 flex justify-end"
-              style={{ borderTop: "1px solid rgba(0,255,136,0.06)" }}
+              style={{ borderTop: "1px solid rgba(139,92,246,0.06)" }}
             >
               <motion.button
                 whileHover={{ scale: 1.04 }}

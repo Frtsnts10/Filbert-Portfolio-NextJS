@@ -14,7 +14,7 @@ export default function TerminalWindow({
   title = "terminal",
   children,
   className = "",
-  accentColor = "#00ff88",
+  accentColor = "#8b5cf6",
   showTrafficLights = true,
 }: TerminalWindowProps) {
   return (

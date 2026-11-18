@@ -21,7 +21,7 @@ export const DEFAULT_EXPERIENCES = [
       "Streamlined data validation processes reducing errors by 40%",
       "Implemented automated data entry tools improving productivity",
     ],
-    accent: "#00ff88",
+    accent: "#8b5cf6",
     branch: "main",
   },
   {
@@ -38,7 +38,7 @@ export const DEFAULT_EXPERIENCES = [
       "Participated in code reviews and collaborative development",
       "Optimized application performance and user experience",
     ],
-    accent: "#00d4ff",
+    accent: "#22d3ee",
     branch: "feature/web-apps",
   },
   {
@@ -89,7 +89,7 @@ export const DEFAULT_EXPERIENCES = [
       "Facilitated 20% more frequent inter-division communication",
       "Fostered collaborative work environment",
     ],
-    accent: "#00ff88",
+    accent: "#8b5cf6",
     branch: "hotfix/ops",
   },
   {
@@ -138,7 +138,7 @@ export const DEFAULT_EXPERIENCES = [
       "Created responsive front-end interfaces",
       "Integrated databases and implemented authentication",
     ],
-    accent: "#00d4ff",
+    accent: "#22d3ee",
     branch: "intern/fullstack",
   },
 ];
@@ -162,7 +162,7 @@ export default function Experience({ data }: { data?: any }) {
         aria-hidden="true"
         style={{
           background:
-            "radial-gradient(ellipse 60% 50% at 70% 40%, rgba(0,255,136,0.04) 0%, transparent 70%)",
+            "radial-gradient(ellipse 60% 50% at 70% 40%, rgba(139,92,246,0.04) 0%, transparent 70%)",
         }}
       />
 
@@ -178,7 +178,7 @@ export default function Experience({ data }: { data?: any }) {
           className="badge-terminal mb-3 inline-block"
           style={{ fontFamily: "var(--font-mono)" }}
         >
-          02 / experience
+          experience
         </span>
         <h2
           className="text-4xl sm:text-5xl md:text-6xl font-bold mt-3"
@@ -190,7 +190,7 @@ export default function Experience({ data }: { data?: any }) {
           <span style={{ color: "var(--text-primary)" }}>Working </span>
           <span
             style={{
-              background: "linear-gradient(135deg, #00ff88, #00d4ff)",
+              background: "linear-gradient(135deg, #8b5cf6, #22d3ee)",
               WebkitBackgroundClip: "text",
               backgroundClip: "text",
               WebkitTextFillColor: "transparent",
@@ -227,12 +227,12 @@ export default function Experience({ data }: { data?: any }) {
                 className="flex items-center gap-2 px-4 py-2 rounded-lg text-sm transition-all"
                 style={{
                   fontFamily: "var(--font-mono)",
-                  color: isActive ? "var(--accent-green)" : "var(--text-muted)",
+                  color: isActive ? "var(--accent-violet)" : "var(--text-muted)",
                   background: isActive
-                    ? "rgba(0,255,136,0.1)"
+                    ? "rgba(139,92,246,0.1)"
                     : "rgba(255,255,255,0.03)",
                   border: isActive
-                    ? "1px solid rgba(0,255,136,0.3)"
+                    ? "1px solid rgba(139,92,246,0.3)"
                     : "1px solid rgba(255,255,255,0.06)",
                 }}
               >
@@ -250,7 +250,7 @@ export default function Experience({ data }: { data?: any }) {
           {/* Vertical line */}
           <div
             className="absolute left-4 sm:left-6 top-0 bottom-0 w-px"
-            style={{ background: "rgba(0,255,136,0.15)" }}
+            style={{ background: "rgba(139,92,246,0.15)" }}
             aria-hidden="true"
           />
 

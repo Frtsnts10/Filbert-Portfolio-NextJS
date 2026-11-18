@@ -143,10 +143,10 @@ function ProjectsProgressContent() {
         style={{
           fontFamily: "var(--font-mono)",
           background: "rgba(12,12,24,0.85)",
-          border: "1px solid rgba(0,255,136,0.1)",
+          border: "1px solid rgba(139,92,246,0.1)",
         }}
       >
-        <div className="text-xs" style={{ color: "var(--accent-green)" }}>
+        <div className="text-xs" style={{ color: "var(--accent-violet)" }}>
           $ git status --porcelain
         </div>
         <div className="text-xs mt-1" style={{ color: "var(--text-muted)" }}>
@@ -235,7 +235,7 @@ function ProjectsProgressContent() {
                       background: "rgba(0,0,0,0.2)",
                     }}
                   >
-                    <FaGithub size={20} style={{ color: "var(--accent-green)" }} />
+                    <FaGithub size={20} style={{ color: "var(--accent-violet)" }} />
                     <span
                       className="text-xs flex-1 truncate"
                       style={{ fontFamily: "var(--font-mono)", color: "var(--text-muted)" }}
@@ -275,8 +275,8 @@ function ProjectsProgressContent() {
                           style={{
                             fontFamily: "var(--font-mono)",
                             color: "var(--accent-cyan)",
-                            background: "rgba(0,212,255,0.08)",
-                            border: "1px solid rgba(0,212,255,0.15)",
+                            background: "rgba(34,211,238,0.08)",
+                            border: "1px solid rgba(34,211,238,0.15)",
                           }}
                         >
                           <GitBranch size={12} />
@@ -367,7 +367,7 @@ export default function ProjectsProgress() {
           className="badge-terminal mb-3 inline-block"
           style={{ fontFamily: "var(--font-mono)" }}
         >
-          05 / in-progress
+          in-progress
         </span>
         <h2
           className="text-4xl sm:text-5xl md:text-6xl font-bold mt-3"

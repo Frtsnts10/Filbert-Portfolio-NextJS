@@ -98,7 +98,7 @@ export default function Languages({ data }: { data?: any }) {
         aria-hidden="true"
         style={{
           background:
-            "radial-gradient(ellipse 60% 50% at 50% 50%, rgba(0,212,255,0.04) 0%, transparent 70%)",
+            "radial-gradient(ellipse 60% 50% at 50% 50%, rgba(34,211,238,0.04) 0%, transparent 70%)",
         }}
       />
 
@@ -114,7 +114,7 @@ export default function Languages({ data }: { data?: any }) {
           className="badge-terminal mb-3 inline-block"
           style={{ fontFamily: "var(--font-mono)" }}
         >
-          03 / tech-stack
+          tech-stack
         </span>
         <h2
           className="text-4xl sm:text-5xl md:text-6xl font-bold mt-3"
@@ -126,7 +126,7 @@ export default function Languages({ data }: { data?: any }) {
           <span style={{ color: "var(--text-primary)" }}>Languages &amp; </span>
           <span
             style={{
-              background: "linear-gradient(135deg, #00ff88, #00d4ff)",
+              background: "linear-gradient(135deg, #8b5cf6, #22d3ee)",
               WebkitBackgroundClip: "text",
               backgroundClip: "text",
               WebkitTextFillColor: "transparent",
@@ -162,12 +162,12 @@ export default function Languages({ data }: { data?: any }) {
               className="flex items-center gap-1.5 px-4 py-2 rounded-lg text-sm transition-all"
               style={{
                 fontFamily: "var(--font-mono)",
-                color: isActive ? "var(--accent-green)" : "var(--text-muted)",
+                color: isActive ? "var(--accent-violet)" : "var(--text-muted)",
                 background: isActive
-                  ? "rgba(0,255,136,0.1)"
+                  ? "rgba(139,92,246,0.1)"
                   : "rgba(255,255,255,0.03)",
                 border: isActive
-                  ? "1px solid rgba(0,255,136,0.3)"
+                  ? "1px solid rgba(139,92,246,0.3)"
                   : "1px solid rgba(255,255,255,0.05)",
               }}
             >
@@ -240,9 +240,9 @@ export default function Languages({ data }: { data?: any }) {
                     className="absolute -top-1 -right-1 w-2.5 h-2.5 rounded-full border"
                     title="Used in GitHub projects"
                     style={{
-                      background: "var(--accent-green)",
+                      background: "var(--accent-violet)",
                       borderColor: "var(--bg-primary)",
-                      boxShadow: "0 0 6px var(--accent-green)",
+                      boxShadow: "0 0 6px var(--accent-violet)",
                     }}
                   />
                 )}
@@ -270,7 +270,7 @@ export default function Languages({ data }: { data?: any }) {
         className="mt-10 text-xs text-left w-full max-w-4xl"
         style={{ fontFamily: "var(--font-mono)", color: "var(--text-dim)" }}
       >
-        <span style={{ color: "var(--accent-green)" }}>●</span>
+        <span style={{ color: "var(--accent-violet)" }}>●</span>
         {" "}= confirmed in GitHub repos &nbsp;|&nbsp; {activeTechStack.length} technologies and counting
       </motion.p>
     </section>

@@ -9,6 +9,8 @@ import Experience from "@/components/sections/experience";
 import Languages from "@/components/sections/language";
 import Projects from "@/components/sections/project";
 import Contact from "@/components/sections/contact";
+import Services from "@/components/sections/services";
+import Faq from "@/components/sections/faq";
 
 import { Metadata } from "next";
 
@@ -40,18 +42,17 @@ export default async function Home() {
   const projects = await getProjects();
 
   return (
-    <main
-      className="relative min-h-screen overflow-y-auto"
-      style={{ background: "var(--bg-primary)" }}
-    >
+    <main className="relative min-h-screen overflow-y-auto">
       <Navbar />
 
       <Hero />
       <AboutMe />
+      <Services />
+      <Projects initialProjects={projects} />
       <Experience />
       <Languages />
-      <Projects initialProjects={projects} />
       <ProjectsProgress />
+      <Faq />
       <Contact />
     </main>
   );

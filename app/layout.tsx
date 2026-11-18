@@ -3,6 +3,8 @@ import { Space_Grotesk, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import { Analytics } from "@vercel/analytics/react";
 import { SpeedInsights } from "@vercel/speed-insights/react";
+import SceneLoader from "@/components/three/SceneLoader";
+import SoundBridge from "@/components/ui/sound-bridge";
 
 const spaceGrotesk = Space_Grotesk({
   variable: "--font-display",
@@ -76,8 +78,8 @@ export default function RootLayout({
         className={`${spaceGrotesk.variable} ${jetbrainsMono.variable} antialiased`}
         style={{ fontFamily: "var(--font-display)" }}
       >
-        {/* Persistent animated grid background */}
-        <div className="grid-bg" aria-hidden="true" />
+        <SceneLoader />
+        <SoundBridge />
         {children}
         <Analytics />
         <SpeedInsights />

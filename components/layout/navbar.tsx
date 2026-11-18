@@ -1,16 +1,39 @@
 "use client";
 
-import { useState, useEffect, useCallback } from "react";
+import { useState, useEffect, useCallback, useSyncExternalStore } from "react";
 import { motion, AnimatePresence, animate } from "framer-motion";
-import { Menu, X } from "lucide-react";
+import { Menu, X, Volume2, VolumeX } from "lucide-react";
+import { uiSound } from "@/lib/uiSound";
 
 const navLinks = [
   { name: "about", id: "about" },
+  { name: "services", id: "services" },
+  { name: "works", id: "projects" },
   { name: "experience", id: "experience" },
   { name: "stack", id: "languages" },
-  { name: "projects", id: "projects" },
   { name: "contact", id: "contact" },
 ];
+
+function SoundToggle() {
+  const on = useSyncExternalStore(uiSound.subscribe, uiSound.isEnabled, () => false);
+  return (
+    <button
+      type="button"
+      onClick={() => uiSound.setEnabled(!on)}
+      aria-pressed={on}
+      aria-label={on ? "Turn UI sounds off" : "Turn UI sounds on"}
+      title={on ? "Sound on" : "Sound off"}
+      className="p-2 rounded-lg transition-colors cursor-pointer"
+      style={{
+        color: on ? "var(--accent-cyan)" : "var(--text-muted)",
+        background: "rgba(255,255,255,0.04)",
+        border: `1px solid ${on ? "rgba(34,211,238,0.4)" : "rgba(255,255,255,0.07)"}`,
+      }}
+    >
+      {on ? <Volume2 size={16} /> : <VolumeX size={16} />}
+    </button>
+  );
+}
 
 export default function Navbar() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -69,12 +92,12 @@ export default function Navbar() {
           className="flex items-center justify-between px-4 py-2.5 rounded-xl transition-all duration-300"
           style={{
             background: scrolled
-              ? "rgba(8, 8, 16, 0.92)"
-              : "rgba(8, 8, 16, 0.6)",
-            border: "1px solid rgba(0, 255, 136, 0.12)",
+              ? "rgba(10, 12, 28, 0.82)"
+              : "rgba(10, 12, 28, 0.5)",
+            border: "1px solid rgba(139,92,246, 0.12)",
             backdropFilter: "blur(16px)",
             boxShadow: scrolled
-              ? "0 4px 32px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(0, 255, 136, 0.06)"
+              ? "0 4px 32px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(139,92,246, 0.06)"
               : "none",
           }}
         >
@@ -98,7 +121,7 @@ export default function Navbar() {
             <span
               style={{
                 fontFamily: "var(--font-mono)",
-                color: "var(--accent-green)",
+                color: "var(--accent-violet)",
                 fontWeight: 700,
                 fontSize: "1rem",
                 letterSpacing: "-0.01em",
@@ -131,9 +154,9 @@ export default function Navbar() {
                   className="relative px-3 py-1.5 rounded-lg text-sm font-medium transition-colors cursor-pointer"
                   style={{
                     fontFamily: "var(--font-mono)",
-                    color: isActive ? "var(--accent-green)" : "var(--text-muted)",
+                    color: isActive ? "var(--accent-violet)" : "var(--text-muted)",
                     background: isActive
-                      ? "rgba(0, 255, 136, 0.08)"
+                      ? "rgba(139,92,246, 0.08)"
                       : "transparent",
                   }}
                 >
@@ -142,14 +165,14 @@ export default function Navbar() {
                       layoutId="nav-pill"
                       className="absolute inset-0 rounded-lg"
                       style={{
-                        background: "rgba(0, 255, 136, 0.08)",
-                        border: "1px solid rgba(0, 255, 136, 0.2)",
+                        background: "rgba(139,92,246, 0.08)",
+                        border: "1px solid rgba(139,92,246, 0.2)",
                       }}
                       transition={{ type: "spring", stiffness: 380, damping: 30 }}
                     />
                   )}
                   <span className="relative">
-                    <span style={{ color: "var(--accent-green)", opacity: 0.5 }}>
+                    <span style={{ color: "var(--accent-violet)", opacity: 0.5 }}>
                       ./
                     </span>
                     {link.name}
@@ -159,6 +182,8 @@ export default function Navbar() {
             })}
           </div>
 
+          <div className="flex items-center gap-2">
+          <SoundToggle />
           {/* Mobile Toggle */}
           <button
             className="md:hidden p-2 rounded-lg transition-colors"
@@ -172,6 +197,7 @@ export default function Navbar() {
           >
             {mobileMenuOpen ? <X size={18} /> : <Menu size={18} />}
           </button>
+          </div>
         </div>
 
         {/* Mobile Menu */}
@@ -184,8 +210,8 @@ export default function Navbar() {
               transition={{ duration: 0.2 }}
               className="mt-2 rounded-xl overflow-hidden"
               style={{
-                background: "rgba(8, 8, 16, 0.96)",
-                border: "1px solid rgba(0, 255, 136, 0.12)",
+                background: "rgba(10, 12, 28, 0.92)",
+                border: "1px solid rgba(139,92,246, 0.12)",
                 backdropFilter: "blur(16px)",
               }}
             >
@@ -204,9 +230,9 @@ export default function Navbar() {
                     }}
                     onMouseEnter={(e) => {
                       (e.target as HTMLButtonElement).style.color =
-                        "var(--accent-green)";
+                        "var(--accent-violet)";
                       (e.target as HTMLButtonElement).style.background =
-                        "rgba(0,255,136,0.06)";
+                        "rgba(139,92,246,0.06)";
                     }}
                     onMouseLeave={(e) => {
                       (e.target as HTMLButtonElement).style.color =
@@ -214,7 +240,7 @@ export default function Navbar() {
                       (e.target as HTMLButtonElement).style.background = "";
                     }}
                   >
-                    <span style={{ color: "var(--accent-green)", opacity: 0.5 }}>
+                    <span style={{ color: "var(--accent-violet)", opacity: 0.5 }}>
                       ~/
                     </span>
                     {link.name}

@@ -46,9 +46,9 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
         className="flex flex-col h-full rounded-xl overflow-hidden transition-all duration-300"
         style={{
           background: isHovered ? "rgba(15,15,30,0.98)" : "rgba(12,12,24,0.85)",
-          border: `1px solid ${isHovered ? "rgba(0,255,136,0.25)" : "rgba(255,255,255,0.06)"}`,
+          border: `1px solid ${isHovered ? "rgba(139,92,246,0.25)" : "rgba(255,255,255,0.06)"}`,
           boxShadow: isHovered
-            ? "0 20px 40px rgba(0,0,0,0.5), 0 0 0 1px rgba(0,255,136,0.1)"
+            ? "0 20px 40px rgba(0,0,0,0.5), 0 0 0 1px rgba(139,92,246,0.1)"
             : "0 4px 16px rgba(0,0,0,0.3)",
           transform: isHovered ? "translateY(-4px)" : "none",
         }}
@@ -86,7 +86,7 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
               <h3
                 className="font-semibold text-base leading-tight"
                 style={{
-                  color: isHovered ? "var(--accent-green)" : "var(--text-primary)",
+                  color: isHovered ? "var(--accent-violet)" : "var(--text-primary)",
                   transition: "color 0.2s",
                 }}
               >
@@ -120,8 +120,8 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
                   style={{
                     fontFamily: "var(--font-mono)",
                     color: "var(--accent-cyan)",
-                    background: "rgba(0,212,255,0.08)",
-                    border: "1px solid rgba(0,212,255,0.15)",
+                    background: "rgba(34,211,238,0.08)",
+                    border: "1px solid rgba(34,211,238,0.15)",
                   }}
                 >
                   #{topic}
@@ -165,8 +165,8 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
                   style={{
                     fontFamily: "var(--font-mono)",
                     color: "var(--accent-cyan)",
-                    background: "rgba(0,212,255,0.08)",
-                    border: "1px solid rgba(0,212,255,0.2)",
+                    background: "rgba(34,211,238,0.08)",
+                    border: "1px solid rgba(34,211,238,0.2)",
                   }}
                   aria-label={`Open ${project.name ?? "project"} live demo`}
                 >
@@ -183,9 +183,9 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
                 className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-all"
                 style={{
                   fontFamily: "var(--font-mono)",
-                  color: "var(--accent-green)",
-                  background: "rgba(0,255,136,0.08)",
-                  border: "1px solid rgba(0,255,136,0.2)",
+                  color: "var(--accent-violet)",
+                  background: "rgba(139,92,246,0.08)",
+                  border: "1px solid rgba(139,92,246,0.2)",
                 }}
                 aria-label={`View ${project.name ?? "project"} on GitHub`}
               >
@@ -217,7 +217,7 @@ export default function Projects({ initialProjects = [] }: { initialProjects?: P
         aria-hidden="true"
         style={{
           background:
-            "radial-gradient(ellipse 60% 50% at 30% 50%, rgba(0,255,136,0.04) 0%, transparent 70%)",
+            "radial-gradient(ellipse 60% 50% at 30% 50%, rgba(139,92,246,0.04) 0%, transparent 70%)",
         }}
       />
 
@@ -233,7 +233,7 @@ export default function Projects({ initialProjects = [] }: { initialProjects?: P
           className="badge-terminal mb-3 inline-block"
           style={{ fontFamily: "var(--font-mono)" }}
         >
-          04 / projects
+          projects
         </span>
         <h2
           className="text-4xl sm:text-5xl md:text-6xl font-bold mt-3"
@@ -245,7 +245,7 @@ export default function Projects({ initialProjects = [] }: { initialProjects?: P
           <span style={{ color: "var(--text-primary)" }}>My </span>
           <span
             style={{
-              background: "linear-gradient(135deg, #00ff88, #00d4ff)",
+              background: "linear-gradient(135deg, #8b5cf6, #22d3ee)",
               WebkitBackgroundClip: "text",
               backgroundClip: "text",
               WebkitTextFillColor: "transparent",
@@ -322,9 +322,9 @@ export default function Projects({ initialProjects = [] }: { initialProjects?: P
                 className="px-3 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer"
                 style={{
                   fontFamily: "var(--font-mono)",
-                  color: active ? "var(--accent-green)" : "var(--text-muted)",
-                  background: active ? "rgba(0,255,136,0.08)" : "rgba(255,255,255,0.04)",
-                  border: `1px solid ${active ? "rgba(0,255,136,0.3)" : "rgba(255,255,255,0.08)"}`,
+                  color: active ? "var(--accent-violet)" : "var(--text-muted)",
+                  background: active ? "rgba(139,92,246,0.08)" : "rgba(255,255,255,0.04)",
+                  border: `1px solid ${active ? "rgba(139,92,246,0.3)" : "rgba(255,255,255,0.08)"}`,
                 }}
               >
                 {option}

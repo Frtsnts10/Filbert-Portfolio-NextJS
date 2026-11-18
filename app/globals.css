@@ -4,23 +4,24 @@
    DESIGN SYSTEM — Dev OS / Terminal Theme
    ============================================ */
 :root {
-  --bg-primary:    #080810;
-  --bg-secondary:  #0d0d1a;
-  --bg-card:       #0f0f1e;
-  --bg-terminal:   #0a0a18;
+  --bg-primary:    #05060f;
+  --bg-secondary:  #0a0c1c;
+  --bg-card:       rgba(14, 16, 36, 0.55);
+  --bg-terminal:   #080a18;
 
-  --accent-green:  #00ff88;
-  --accent-cyan:   #00d4ff;
-  --accent-purple: #7c3aed;
+  --accent-violet: #8b5cf6;
+  --accent-cyan:   #22d3ee;
+  --accent-pink:   #f0abfc;
+  --accent-purple: #8b5cf6;
   --accent-orange: #ff6b35;
-  --accent-pink:   #ff0080;
 
-  --text-primary:  #e8f4f8;
-  --text-muted:    #6b7a8d;
-  --text-dim:      #3a4a5c;
+  --text-primary:  #eaf0ff;
+  --text-muted:    #9aa6c6;
+  --text-dim:      #5c6788;
 
-  --border-dim:    rgba(0, 255, 136, 0.08);
-  --border-glow:   rgba(0, 255, 136, 0.3);
+  --border-dim:    rgba(139, 92, 246, 0.2);
+  --border-glow:   rgba(139, 92, 246, 0.45);
+  --glass:         rgba(14, 16, 36, 0.55);
 
   --font-mono:     'JetBrains Mono', monospace;
   --font-display:  'Space Grotesk', sans-serif;
@@ -47,7 +48,7 @@ body {
 }
 
 ::selection {
-  background: rgba(0, 255, 136, 0.25);
+  background: rgba(139,92,246, 0.25);
   color: #fff;
 }
 
@@ -61,45 +62,12 @@ body {
   background: var(--bg-primary);
 }
 ::-webkit-scrollbar-thumb {
-  background: var(--accent-green);
+  background: var(--accent-violet);
   border-radius: 2px;
   opacity: 0.5;
 }
 ::-webkit-scrollbar-thumb:hover {
   background: var(--accent-cyan);
-}
-
-/* ============================================
-   ANIMATED GRID BACKGROUND
-   ============================================ */
-.grid-bg {
-  position: fixed;
-  inset: 0;
-  z-index: 0;
-  pointer-events: none;
-  background-image:
-    linear-gradient(rgba(0, 255, 136, 0.03) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(0, 255, 136, 0.03) 1px, transparent 1px);
-  background-size: 48px 48px;
-  mask-image: radial-gradient(ellipse at 50% 50%, black 40%, transparent 100%);
-  opacity: 0.8;
-}
-
-/* ============================================
-   SCANLINE EFFECT
-   ============================================ */
-.scanlines {
-  position: absolute;
-  inset: 0;
-  z-index: 1;
-  pointer-events: none;
-  background: repeating-linear-gradient(
-    to bottom,
-    transparent,
-    transparent 2px,
-    rgba(0, 0, 0, 0.06) 2px,
-    rgba(0, 0, 0, 0.06) 4px
-  );
 }
 
 /* ============================================
@@ -109,7 +77,7 @@ body {
   display: inline-block;
   width: 2px;
   height: 1em;
-  background: var(--accent-green);
+  background: var(--accent-violet);
   margin-left: 2px;
   vertical-align: text-bottom;
   animation: blink 1.2s step-end infinite;
@@ -121,58 +89,17 @@ body {
 }
 
 /* ============================================
-   GLITCH TEXT EFFECT
-   ============================================ */
-.glitch {
-  position: relative;
-}
-
-.glitch::before,
-.glitch::after {
-  content: attr(data-text);
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-}
-
-.glitch::before {
-  color: var(--accent-cyan);
-  animation: glitch-1 3.5s infinite linear;
-  clip-path: polygon(0 20%, 100% 20%, 100% 40%, 0 40%);
-}
-
-.glitch::after {
-  color: var(--accent-green);
-  animation: glitch-2 3.5s infinite linear;
-  clip-path: polygon(0 60%, 100% 60%, 100% 80%, 0 80%);
-}
-
-@keyframes glitch-1 {
-  0%,  90%, 100% { transform: translate(0); opacity: 0; }
-  92%            { transform: translate(-2px, 1px); opacity: 0.8; }
-  94%            { transform: translate(2px, -1px); opacity: 0.8; }
-  96%            { transform: translate(0); opacity: 0; }
-}
-
-@keyframes glitch-2 {
-  0%,  88%, 100% { transform: translate(0); opacity: 0; }
-  90%            { transform: translate(2px, -1px); opacity: 0.7; }
-  92%            { transform: translate(-2px, 1px); opacity: 0.7; }
-  94%            { transform: translate(0); opacity: 0; }
-}
-
-/* ============================================
    TERMINAL WINDOW CHROME
    ============================================ */
 .terminal-chrome {
-  background: #1a1a2e;
+  background: var(--glass);
+  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px);
   border: 1px solid var(--border-dim);
-  border-radius: 12px;
+  border-radius: 16px;
   overflow: hidden;
   box-shadow:
-    0 0 0 1px rgba(0, 255, 136, 0.05),
+    0 0 0 1px rgba(139,92,246, 0.05),
     0 20px 60px rgba(0, 0, 0, 0.6),
     inset 0 1px 0 rgba(255,255,255,0.04);
 }
@@ -201,15 +128,15 @@ body {
    NEON GLOW UTILITIES
    ============================================ */
 .glow-green {
-  text-shadow: 0 0 20px rgba(0, 255, 136, 0.7), 0 0 40px rgba(0, 255, 136, 0.3);
+  text-shadow: 0 0 20px rgba(139,92,246, 0.7), 0 0 40px rgba(139,92,246, 0.3);
 }
 
 .glow-cyan {
-  text-shadow: 0 0 20px rgba(0, 212, 255, 0.7), 0 0 40px rgba(0, 212, 255, 0.3);
+  text-shadow: 0 0 20px rgba(34,211,238, 0.7), 0 0 40px rgba(34,211,238, 0.3);
 }
 
 .border-glow-green {
-  box-shadow: 0 0 20px rgba(0, 255, 136, 0.2), inset 0 0 20px rgba(0, 255, 136, 0.03);
+  box-shadow: 0 0 20px rgba(139,92,246, 0.2), inset 0 0 20px rgba(139,92,246, 0.03);
 }
 
 /* ============================================
@@ -219,7 +146,7 @@ body {
   position: absolute;
   width: 2px;
   height: 2px;
-  background: var(--accent-green);
+  background: var(--accent-violet);
   border-radius: 50%;
   animation: float var(--dur, 6s) ease-in-out infinite;
   opacity: 0.4;
@@ -257,7 +184,7 @@ body {
 .font-mono    { font-family: var(--font-mono); }
 .font-display { font-family: var(--font-display); }
 
-.text-green  { color: var(--accent-green); }
+.text-green  { color: var(--accent-violet); }
 .text-cyan   { color: var(--accent-cyan); }
 .text-muted  { color: var(--text-muted); }
 
@@ -268,65 +195,45 @@ body {
   padding: 2px 8px;
   border-radius: 4px;
   border: 1px solid var(--border-dim);
-  background: rgba(0, 255, 136, 0.07);
-  color: var(--accent-green);
+  background: rgba(139,92,246, 0.07);
+  color: var(--accent-violet);
 }
 
 /* ============================================
-   REACT-EASY-CROP OVERRIDES (Direct Injection)
+   AMBIENT BACKGROUND (CSS fallback under the WebGL scene)
    ============================================ */
-.reactEasyCrop_Container {
-  position: absolute !important;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  overflow: hidden;
-  user-select: none;
-  touch-action: none;
-  cursor: move;
-  display: flex;
-  justify-content: center;
-  align-items: center;
+.scene-fallback {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 60% 50% at 70% 30%, rgba(139, 92, 246, 0.16), transparent 70%),
+    radial-gradient(ellipse 50% 40% at 20% 80%, rgba(34, 211, 238, 0.10), transparent 70%),
+    var(--bg-primary);
 }
 
-.reactEasyCrop_Image,
-.reactEasyCrop_Video {
-  will-change: transform;
-  max-width: unset !important; /* Critical: bypasses Tailwind img reset */
+.scene-vignette {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: radial-gradient(ellipse at 50% 50%, transparent 45%, rgba(5, 6, 15, 0.7) 100%);
 }
 
-.reactEasyCrop_Contain {
-  max-width: 100%;
-  max-height: 100%;
-  margin: auto;
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  left: 0;
-  right: 0;
-}
-.reactEasyCrop_Cover_Horizontal {
-  width: 100%;
-  height: auto;
-}
-.reactEasyCrop_Cover_Vertical {
-  width: auto;
-  height: 100%;
+/* Glass surface used by new sections */
+.glass {
+  background: var(--glass);
+  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px);
+  border: 1px solid var(--border-dim);
+  border-radius: 20px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.05);
 }
 
-.reactEasyCrop_CropArea {
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  transform: translate(-50%, -50%);
-  border: 1px solid rgba(255, 255, 255, 0.5);
-  box-sizing: border-box;
-  box-shadow: 0 0 0 9999em;
-  color: rgba(0, 0, 0, 0.5);
-  overflow: hidden;
-}
-
-.reactEasyCrop_CropAreaRound {
-  border-radius: 50%;
+.grad-text {
+  background: linear-gradient(120deg, #8b5cf6, #22d3ee 55%, #f0abfc);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
 }
