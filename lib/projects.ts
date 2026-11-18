@@ -47,7 +47,30 @@ async function listRepos(token?: string): Promise<GithubRepo[]> {
   return res.json();
 }
 
+// Local-preview only: the sandbox cannot reach api.github.com, so PREVIEW_SAMPLE_PROJECTS=1
+// shows clearly fake sample cards. Never set this in production.
+const SAMPLE: Project[] = [
+  ["household-otp-netflix", "TypeScript", ["automation", "expressjs", "imap"], true],
+  ["mybrand-auth", "TypeScript", ["auth", "authentication", "demo"], true],
+  ["skripsi-rekomendasi-mk", "EJS", ["javascript", "ejs"], false],
+  ["vysco-purchase", "TypeScript", ["nextjs"], false],
+  ["demo-portfolio-html", "JavaScript", ["css", "html", "javascript"], false],
+  ["project-pokedex-flutter", "Dart", ["flutter", "mobile"], false],
+].map(([name, language, topics, live], i) => ({
+  id: i + 1,
+  name: name as string,
+  description: "Sample project card (preview data).",
+  url: `https://github.com/${GITHUB_USERNAME}/${name}`,
+  homepage: live ? `https://example.com/${name}` : null,
+  language: language as string,
+  stars: 0,
+  topics: topics as string[],
+  updated: "2026-01-01T00:00:00Z",
+  source: "github" as const,
+}));
+
 export async function getProjects(): Promise<Project[]> {
+  if (process.env.PREVIEW_SAMPLE_PROJECTS === "1") return SAMPLE;
   try {
     const token = process.env.GITHUB_TOKEN || undefined;
     // A missing/expired token must not hide the projects: public repos are

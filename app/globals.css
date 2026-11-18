@@ -4,23 +4,24 @@
    DESIGN SYSTEM — Dev OS / Terminal Theme
    ============================================ */
 :root {
-  --bg-primary:    #080810;
-  --bg-secondary:  #0d0d1a;
-  --bg-card:       #0f0f1e;
-  --bg-terminal:   #0a0a18;
+  --bg-primary:    #05060f;
+  --bg-secondary:  #0a0c1c;
+  --bg-card:       rgba(14, 16, 36, 0.55);
+  --bg-terminal:   #080a18;
 
-  --accent-green:  #00ff88;
-  --accent-cyan:   #00d4ff;
-  --accent-purple: #7c3aed;
+  --accent-violet: #8b5cf6;
+  --accent-cyan:   #22d3ee;
+  --accent-pink:   #f0abfc;
+  --accent-purple: #8b5cf6;
   --accent-orange: #ff6b35;
-  --accent-pink:   #ff0080;
 
-  --text-primary:  #e8f4f8;
-  --text-muted:    #6b7a8d;
-  --text-dim:      #3a4a5c;
+  --text-primary:  #eaf0ff;
+  --text-muted:    #9aa6c6;
+  --text-dim:      #5c6788;
 
-  --border-dim:    rgba(0, 255, 136, 0.08);
-  --border-glow:   rgba(0, 255, 136, 0.3);
+  --border-dim:    rgba(139, 92, 246, 0.2);
+  --border-glow:   rgba(139, 92, 246, 0.45);
+  --glass:         rgba(14, 16, 36, 0.55);
 
   --font-mono:     'JetBrains Mono', monospace;
   --font-display:  'Space Grotesk', sans-serif;
@@ -47,7 +48,7 @@ body {
 }
 
 ::selection {
-  background: rgba(0, 255, 136, 0.25);
+  background: rgba(139,92,246, 0.25);
   color: #fff;
 }
 
@@ -61,7 +62,7 @@ body {
   background: var(--bg-primary);
 }
 ::-webkit-scrollbar-thumb {
-  background: var(--accent-green);
+  background: var(--accent-violet);
   border-radius: 2px;
   opacity: 0.5;
 }
@@ -70,165 +71,18 @@ body {
 }
 
 /* ============================================
-   ANIMATED GRID BACKGROUND
-   ============================================ */
-.grid-bg {
-  position: fixed;
-  inset: 0;
-  z-index: 0;
-  pointer-events: none;
-  background-image:
-    linear-gradient(rgba(0, 255, 136, 0.03) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(0, 255, 136, 0.03) 1px, transparent 1px);
-  background-size: 48px 48px;
-  mask-image: radial-gradient(ellipse at 50% 50%, black 40%, transparent 100%);
-  opacity: 0.8;
-}
-
-/* ============================================
-   SCANLINE EFFECT
-   ============================================ */
-.scanlines {
-  position: absolute;
-  inset: 0;
-  z-index: 1;
-  pointer-events: none;
-  background: repeating-linear-gradient(
-    to bottom,
-    transparent,
-    transparent 2px,
-    rgba(0, 0, 0, 0.06) 2px,
-    rgba(0, 0, 0, 0.06) 4px
-  );
-}
-
-/* ============================================
-   TYPING CURSOR
-   ============================================ */
-.cursor-blink {
-  display: inline-block;
-  width: 2px;
-  height: 1em;
-  background: var(--accent-green);
-  margin-left: 2px;
-  vertical-align: text-bottom;
-  animation: blink 1.2s step-end infinite;
-}
-
-@keyframes blink {
-  0%, 100% { opacity: 1; }
-  50%       { opacity: 0; }
-}
-
-/* ============================================
-   GLITCH TEXT EFFECT
-   ============================================ */
-.glitch {
-  position: relative;
-}
-
-.glitch::before,
-.glitch::after {
-  content: attr(data-text);
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-}
-
-.glitch::before {
-  color: var(--accent-cyan);
-  animation: glitch-1 3.5s infinite linear;
-  clip-path: polygon(0 20%, 100% 20%, 100% 40%, 0 40%);
-}
-
-.glitch::after {
-  color: var(--accent-green);
-  animation: glitch-2 3.5s infinite linear;
-  clip-path: polygon(0 60%, 100% 60%, 100% 80%, 0 80%);
-}
-
-@keyframes glitch-1 {
-  0%,  90%, 100% { transform: translate(0); opacity: 0; }
-  92%            { transform: translate(-2px, 1px); opacity: 0.8; }
-  94%            { transform: translate(2px, -1px); opacity: 0.8; }
-  96%            { transform: translate(0); opacity: 0; }
-}
-
-@keyframes glitch-2 {
-  0%,  88%, 100% { transform: translate(0); opacity: 0; }
-  90%            { transform: translate(2px, -1px); opacity: 0.7; }
-  92%            { transform: translate(-2px, 1px); opacity: 0.7; }
-  94%            { transform: translate(0); opacity: 0; }
-}
-
-/* ============================================
-   TERMINAL WINDOW CHROME
-   ============================================ */
-.terminal-chrome {
-  background: #1a1a2e;
-  border: 1px solid var(--border-dim);
-  border-radius: 12px;
-  overflow: hidden;
-  box-shadow:
-    0 0 0 1px rgba(0, 255, 136, 0.05),
-    0 20px 60px rgba(0, 0, 0, 0.6),
-    inset 0 1px 0 rgba(255,255,255,0.04);
-}
-
-.terminal-titlebar {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  padding: 10px 16px;
-  background: rgba(255,255,255,0.03);
-  border-bottom: 1px solid var(--border-dim);
-}
-
-.traffic-dot {
-  width: 12px;
-  height: 12px;
-  border-radius: 50%;
-  flex-shrink: 0;
-}
-
-.traffic-dot.red    { background: #ff5f57; box-shadow: 0 0 6px rgba(255, 95, 87, 0.6); }
-.traffic-dot.yellow { background: #febc2e; box-shadow: 0 0 6px rgba(254, 188, 46, 0.6); }
-.traffic-dot.green  { background: #28c840; box-shadow: 0 0 6px rgba(40, 200, 64, 0.6); }
-
-/* ============================================
    NEON GLOW UTILITIES
    ============================================ */
 .glow-green {
-  text-shadow: 0 0 20px rgba(0, 255, 136, 0.7), 0 0 40px rgba(0, 255, 136, 0.3);
+  text-shadow: 0 0 20px rgba(139,92,246, 0.7), 0 0 40px rgba(139,92,246, 0.3);
 }
 
 .glow-cyan {
-  text-shadow: 0 0 20px rgba(0, 212, 255, 0.7), 0 0 40px rgba(0, 212, 255, 0.3);
+  text-shadow: 0 0 20px rgba(34,211,238, 0.7), 0 0 40px rgba(34,211,238, 0.3);
 }
 
 .border-glow-green {
-  box-shadow: 0 0 20px rgba(0, 255, 136, 0.2), inset 0 0 20px rgba(0, 255, 136, 0.03);
-}
-
-/* ============================================
-   FLOATING PARTICLE DOTS
-   ============================================ */
-.particle {
-  position: absolute;
-  width: 2px;
-  height: 2px;
-  background: var(--accent-green);
-  border-radius: 50%;
-  animation: float var(--dur, 6s) ease-in-out infinite;
-  opacity: 0.4;
-}
-
-@keyframes float {
-  0%, 100% { transform: translateY(0px) translateX(0px); opacity: 0.4; }
-  33%       { transform: translateY(-20px) translateX(8px); opacity: 0.8; }
-  66%       { transform: translateY(-10px) translateX(-8px); opacity: 0.6; }
+  box-shadow: 0 0 20px rgba(139,92,246, 0.2), inset 0 0 20px rgba(139,92,246, 0.03);
 }
 
 /* ============================================
@@ -257,76 +111,86 @@ body {
 .font-mono    { font-family: var(--font-mono); }
 .font-display { font-family: var(--font-display); }
 
-.text-green  { color: var(--accent-green); }
+.text-green  { color: var(--accent-violet); }
 .text-cyan   { color: var(--accent-cyan); }
 .text-muted  { color: var(--text-muted); }
 
-/* Accent highlight badge */
-.badge-terminal {
-  font-family: var(--font-mono);
-  font-size: 0.7rem;
-  padding: 2px 8px;
-  border-radius: 4px;
+
+/* ============================================
+   AMBIENT BACKGROUND (CSS fallback under the WebGL scene)
+   ============================================ */
+.scene-fallback {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 60% 50% at 70% 30%, rgba(139, 92, 246, 0.16), transparent 70%),
+    radial-gradient(ellipse 50% 40% at 20% 80%, rgba(34, 211, 238, 0.10), transparent 70%),
+    var(--bg-primary);
+}
+
+.scene-vignette {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: radial-gradient(ellipse at 50% 50%, transparent 45%, rgba(5, 6, 15, 0.7) 100%);
+}
+
+/* Glass surface used by new sections */
+.glass {
+  background: var(--glass);
+  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px);
   border: 1px solid var(--border-dim);
-  background: rgba(0, 255, 136, 0.07);
-  color: var(--accent-green);
+  border-radius: 20px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+}
+
+.grad-text {
+  background: linear-gradient(120deg, #8b5cf6, #22d3ee 55%, #f0abfc);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
 }
 
 /* ============================================
-   REACT-EASY-CROP OVERRIDES (Direct Injection)
+   CHAPTER LABEL
    ============================================ */
-.reactEasyCrop_Container {
-  position: absolute !important;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  overflow: hidden;
-  user-select: none;
-  touch-action: none;
-  cursor: move;
-  display: flex;
-  justify-content: center;
+.chapter-label {
+  display: inline-flex;
   align-items: center;
+  gap: 12px;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+.chapter-label__n { color: var(--accent-cyan); }
+.chapter-label__rule { width: 36px; height: 1px; background: linear-gradient(90deg, var(--accent-violet), transparent); }
+
+/* ============================================
+   MARQUEE
+   ============================================ */
+.marquee { overflow: hidden; mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
+.marquee__track { display: flex; width: max-content; animation: marquee var(--dur, 40s) linear infinite; }
+.marquee__track--reverse { animation-direction: reverse; }
+.marquee:hover .marquee__track { animation-play-state: paused; }
+.marquee__group { display: flex; gap: 14px; padding-right: 14px; }
+@keyframes marquee { to { transform: translateX(-50%); } }
+@media (prefers-reduced-motion: reduce) { .marquee__track { animation: none; } }
+
+/* ============================================
+   TIMELINE
+   ============================================ */
+@keyframes pulse-ring {
+  0% { box-shadow: 0 0 0 0 rgba(34, 211, 238, 0.55); }
+  100% { box-shadow: 0 0 0 14px rgba(34, 211, 238, 0); }
 }
 
-.reactEasyCrop_Image,
-.reactEasyCrop_Video {
-  will-change: transform;
-  max-width: unset !important; /* Critical: bypasses Tailwind img reset */
-}
-
-.reactEasyCrop_Contain {
-  max-width: 100%;
-  max-height: 100%;
-  margin: auto;
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  left: 0;
-  right: 0;
-}
-.reactEasyCrop_Cover_Horizontal {
-  width: 100%;
-  height: auto;
-}
-.reactEasyCrop_Cover_Vertical {
-  width: auto;
-  height: 100%;
-}
-
-.reactEasyCrop_CropArea {
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  transform: translate(-50%, -50%);
-  border: 1px solid rgba(255, 255, 255, 0.5);
-  box-sizing: border-box;
-  box-shadow: 0 0 0 9999em;
-  color: rgba(0, 0, 0, 0.5);
-  overflow: hidden;
-}
-
-.reactEasyCrop_CropAreaRound {
-  border-radius: 50%;
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-14px); }
 }

@@ -1,7 +1,7 @@
 {
   "name": "f-root-portfolio",
   "version": "2.0.0",
-  "description": "Portfolio of F-Root \u2014 Front-End Developer & Software Engineer based in Jakarta, Indonesia.",
+  "description": "Portfolio of F-Root — Front-End Developer & Software Engineer based in Jakarta, Indonesia.",
   "author": "F-Root",
   "private": true,
   "scripts": {
@@ -11,16 +11,21 @@
     "lint": "eslint"
   },
   "dependencies": {
+    "@react-three/drei": "^10.7.9",
+    "@react-three/fiber": "^9.8.2",
+    "@react-three/postprocessing": "^3.2.2",
     "@vercel/analytics": "^2.0.1",
     "@vercel/speed-insights": "^2.0.0",
     "framer-motion": "^12.38.0",
+    "gsap": "^3.15.1",
     "lucide-react": "^1.8.0",
     "next": "^16.2.12",
     "octokit": "^5.0.5",
     "react": "19.2.5",
     "react-dom": "19.2.5",
     "react-icons": "^5.6.0",
-    "tailwind-scrollbar-hide": "^4.0.0"
+    "tailwind-scrollbar-hide": "^4.0.0",
+    "three": "^0.187.0"
   },
   "devDependencies": {
     "@next/bundle-analyzer": "^16.2.4",
@@ -28,6 +33,7 @@
     "@types/node": "^20",
     "@types/react": "^19",
     "@types/react-dom": "^19",
+    "@types/three": "^0.187.0",
     "autoprefixer": "^10.4.23",
     "eslint": "^9",
     "eslint-config-next": "16.2.4",

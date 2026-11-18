@@ -1,11 +1,13 @@
 "use client";
 
-import { useState } from "react";
-
-import { motion } from "framer-motion";
-import { ExternalLink, Star } from "lucide-react";
+import { useRef, useState } from "react";
+import { ArrowUpRight, ExternalLink, Star } from "lucide-react";
 import { FaGithub as Github } from "react-icons/fa";
 import type { Project } from "@/lib/projects";
+import Chapter from "@/components/ui/Chapter";
+import Label from "@/components/ui/Label";
+import Tilt from "@/components/ui/Tilt";
+import Words from "@/components/ui/Words";
 
 const LANG_COLORS: Record<string, string> = {
   TypeScript: "#3178c6",
@@ -16,362 +18,211 @@ const LANG_COLORS: Record<string, string> = {
   Go: "#00add8",
   Rust: "#ce422b",
   Java: "#007396",
+  Dart: "#00b4ab",
+  EJS: "#a91e50",
 };
 
 const LIMIT_OPTIONS: (number | "all")[] = [6, 9, 12, 20, "all"];
 const SMALLEST_LIMIT = 6;
 const DEFAULT_LIMIT = 12;
 
-function ProjectCard({ project, index }: { project: Project; index: number }) {
-  const [isHovered, setIsHovered] = useState(false);
-  const langColor = LANG_COLORS[project.language ?? ""] || "#6b7a8d";
-  // GitHub's "Website" field; accept bare domains and ignore non-http values.
+const title = (name: string) => name.replace(/[-_]/g, " ");
+
+// GitHub's "Website" field; accept bare domains.
+function liveUrl(project: Project): string | null {
   const homepage = project.homepage?.trim();
-  const liveUrl = homepage
-    ? /^https?:\/\//i.test(homepage) ? homepage : `https://${homepage}`
-    : null;
-  const repoPath = `~/projects/${(project.name ?? "").toLowerCase().replace(/ /g, "-")}`;
+  if (!homepage) return null;
+  return /^https?:\/\//i.test(homepage) ? homepage : `https://${homepage}`;
+}
 
+function Links({ project, big = false }: { project: Project; big?: boolean }) {
+  const live = liveUrl(project);
+  const cls = `inline-flex items-center gap-1.5 rounded-lg font-semibold transition-colors ${big ? "px-4 py-2.5 text-sm" : "px-3 py-1.5 text-xs"}`;
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 24 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "-50px" }}
-      transition={{ duration: 0.4, delay: index * 0.06 }}
-      onHoverStart={() => setIsHovered(true)}
-      onHoverEnd={() => setIsHovered(false)}
-      className="group flex flex-col"
-    >
-      <div
-        className="flex flex-col h-full rounded-xl overflow-hidden transition-all duration-300"
-        style={{
-          background: isHovered ? "rgba(15,15,30,0.98)" : "rgba(12,12,24,0.85)",
-          border: `1px solid ${isHovered ? "rgba(0,255,136,0.25)" : "rgba(255,255,255,0.06)"}`,
-          boxShadow: isHovered
-            ? "0 20px 40px rgba(0,0,0,0.5), 0 0 0 1px rgba(0,255,136,0.1)"
-            : "0 4px 16px rgba(0,0,0,0.3)",
-          transform: isHovered ? "translateY(-4px)" : "none",
-        }}
-      >
-        {/* Terminal chrome header */}
-        <div
-          className="flex items-center gap-2 px-5 py-3 flex-shrink-0"
-          style={{
-            background: "rgba(0,0,0,0.3)",
-            borderBottom: "1px solid rgba(255,255,255,0.05)",
-          }}
+    <span className="flex items-center gap-2">
+      {live && (
+        <a
+          href={live}
+          target="_blank"
+          rel="noopener noreferrer"
+          className={cls}
+          style={{ fontFamily: "var(--font-mono)", color: "#05060f", background: "linear-gradient(120deg,#8b5cf6,#22d3ee)" }}
+          aria-label={`Open ${project.name} live demo`}
         >
-          {/* Traffic lights */}
-          <div className="flex items-center gap-1.5" aria-hidden="true">
-            <span className="traffic-dot red" style={{ width: 10, height: 10 }} />
-            <span className="traffic-dot yellow" style={{ width: 10, height: 10 }} />
-            <span className="traffic-dot green" style={{ width: 10, height: 10 }} />
-          </div>
-          <span
-            className="text-xs flex-1 truncate ml-1"
-            style={{
-              fontFamily: "var(--font-mono)",
-              color: "rgba(255,255,255,0.25)",
-            }}
-          >
-            {repoPath}
-          </span>
-        </div>
-
-        {/* Content */}
-        <div className="p-5 sm:p-8 flex flex-col flex-1">
-          {/* Header */}
-          <div className="mb-3">
-            <div className="flex items-start justify-between gap-2 mb-2">
-              <h3
-                className="font-semibold text-base leading-tight"
-                style={{
-                  color: isHovered ? "var(--accent-green)" : "var(--text-primary)",
-                  transition: "color 0.2s",
-                }}
-              >
-                {(project.name ?? "").replace(/-/g, " ")}
-              </h3>
-              {(project.stars ?? 0) > 0 && (
-                <span
-                  className="flex items-center gap-1 text-xs flex-shrink-0"
-                  style={{ color: "#fbbf24", fontFamily: "var(--font-mono)" }}
-                >
-                  <Star size={11} fill="currentColor" />
-                  {project.stars}
-                </span>
-              )}
-            </div>
-            <p
-              className="text-xs leading-relaxed line-clamp-2"
-              style={{ color: "rgba(232,244,248,0.5)" }}
-            >
-              {project.description || "No description available"}
-            </p>
-          </div>
-
-          {/* Topics */}
-          {(project.topics ?? []).length > 0 && (
-            <div className="flex flex-wrap gap-1.5 mb-4">
-              {(project.topics ?? []).slice(0, 3).map((topic) => (
-                <span
-                  key={topic}
-                  className="text-xs px-2 py-0.5 rounded"
-                  style={{
-                    fontFamily: "var(--font-mono)",
-                    color: "var(--accent-cyan)",
-                    background: "rgba(0,212,255,0.08)",
-                    border: "1px solid rgba(0,212,255,0.15)",
-                  }}
-                >
-                  #{topic}
-                </span>
-              ))}
-            </div>
-          )}
-
-          {/* Spacer */}
-          <div className="flex-1" />
-
-          {/* Footer */}
-          <div
-            className="flex items-center justify-between pt-3 mt-3"
-            style={{ borderTop: "1px solid rgba(255,255,255,0.05)" }}
-          >
-            {/* Language */}
-            <div className="flex items-center gap-2">
-              <div
-                className="w-2 h-2 rounded-full"
-                style={{ background: langColor, boxShadow: `0 0 6px ${langColor}80` }}
-              />
-              <span
-                className="text-xs"
-                style={{ fontFamily: "var(--font-mono)", color: "var(--text-muted)" }}
-              >
-                {project.language || "—"}
-              </span>
-            </div>
-
-            {/* CTA */}
-            <div className="flex items-center gap-2">
-              {liveUrl && (
-                <motion.a
-                  whileHover={{ scale: 1.06 }}
-                  whileTap={{ scale: 0.95 }}
-                  href={liveUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-all"
-                  style={{
-                    fontFamily: "var(--font-mono)",
-                    color: "var(--accent-cyan)",
-                    background: "rgba(0,212,255,0.08)",
-                    border: "1px solid rgba(0,212,255,0.2)",
-                  }}
-                  aria-label={`Open ${project.name ?? "project"} live demo`}
-                >
-                  <ExternalLink size={12} />
-                  live
-                </motion.a>
-              )}
-              <motion.a
-                whileHover={{ scale: 1.06 }}
-                whileTap={{ scale: 0.95 }}
-                href={project.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-all"
-                style={{
-                  fontFamily: "var(--font-mono)",
-                  color: "var(--accent-green)",
-                  background: "rgba(0,255,136,0.08)",
-                  border: "1px solid rgba(0,255,136,0.2)",
-                }}
-                aria-label={`View ${project.name ?? "project"} on GitHub`}
-              >
-                <Github size={12} />
-                github
-              </motion.a>
-            </div>
-          </div>
-        </div>
-      </div>
-    </motion.div>
+          <ExternalLink size={big ? 14 : 12} /> live
+        </a>
+      )}
+      <a
+        href={project.url}
+        target="_blank"
+        rel="noopener noreferrer"
+        className={cls}
+        style={{ fontFamily: "var(--font-mono)", color: "var(--text-primary)", border: "1px solid var(--border-dim)", background: "rgba(255,255,255,0.04)" }}
+        aria-label={`View ${project.name} on GitHub`}
+      >
+        <Github size={big ? 14 : 12} /> github
+      </a>
+    </span>
   );
 }
 
 export default function Projects({ initialProjects = [] }: { initialProjects?: Project[] }) {
   const [limit, setLimit] = useState<number | "all">(DEFAULT_LIMIT);
-  const projects = limit === "all" ? initialProjects : initialProjects.slice(0, limit);
-  const loading = false;
-  const error = false;
+  const [hover, setHover] = useState<Project | null>(null);
+  const previewRef = useRef<HTMLDivElement>(null);
+
+  const shown = limit === "all" ? initialProjects : initialProjects.slice(0, limit);
+  const [featured, ...rest] = shown;
+
+  const onMove = (e: React.PointerEvent) => {
+    const el = previewRef.current;
+    if (el) el.style.transform = `translate3d(${e.clientX + 24}px, ${e.clientY - 60}px, 0)`;
+  };
 
   return (
-    <section
-      id="projects"
-      className="relative min-h-screen flex flex-col items-center justify-center px-6 py-20 sm:px-8 sm:py-32 overflow-hidden"
-    >
-      {/* Ambient glow */}
-      <div
-        className="absolute inset-0 pointer-events-none"
-        aria-hidden="true"
-        style={{
-          background:
-            "radial-gradient(ellipse 60% 50% at 30% 50%, rgba(0,255,136,0.04) 0%, transparent 70%)",
-        }}
-      />
+    <Chapter id="projects" scene={3} className="px-6 py-28 sm:px-10 lg:px-16">
+      <div className="max-w-6xl mx-auto">
+        <div className="flex flex-wrap items-end justify-between gap-6 mb-12">
+          <div>
+            <Label index={4}>Selected works</Label>
+            <Words as="h2" text="Things I've shipped." accentFrom={2} className="mt-4 text-4xl sm:text-6xl font-bold" />
+          </div>
 
-      {/* Section Header */}
-      <motion.div
-        initial={{ opacity: 0, y: 16 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true }}
-        transition={{ duration: 0.5 }}
-        className="mb-12 text-center"
-      >
-        <span
-          className="badge-terminal mb-3 inline-block"
-          style={{ fontFamily: "var(--font-mono)" }}
-        >
-          04 / projects
-        </span>
-        <h2
-          className="text-4xl sm:text-5xl md:text-6xl font-bold mt-3"
-          style={{
-            fontFamily: "var(--font-display)",
-            letterSpacing: "-0.03em",
-          }}
-        >
-          <span style={{ color: "var(--text-primary)" }}>My </span>
-          <span
-            style={{
-              background: "linear-gradient(135deg, #00ff88, #00d4ff)",
-              WebkitBackgroundClip: "text",
-              backgroundClip: "text",
-              WebkitTextFillColor: "transparent",
-            }}
-          >
-            Projects.
-          </span>
-        </h2>
-        <p
-          className="mt-3 text-sm max-w-sm mx-auto"
-          style={{ fontFamily: "var(--font-mono)", color: "var(--text-muted)" }}
-        >
-          gh repo list Frtsnts10 --limit {limit === "all" ? initialProjects.length : limit}
-        </p>
-      </motion.div>
-
-      {/* Loading State */}
-      {loading && (
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-4 max-w-6xl w-full">
-          {[...Array(6)].map((_, i) => (
-            <div
-              key={i}
-              className="rounded-xl h-48 animate-pulse"
-              style={{
-                background: "rgba(15,15,30,0.6)",
-                border: "1px solid rgba(255,255,255,0.04)",
-              }}
-            >
-              <div
-                className="h-8 rounded-t-xl"
-                style={{ background: "rgba(0,0,0,0.3)" }}
-              />
+          {initialProjects.length > SMALLEST_LIMIT && (
+            <div className="glass !rounded-xl p-1 flex items-center" role="group" aria-label="Number of projects to show">
+              {LIMIT_OPTIONS.map((option) => {
+                const active = option === limit;
+                return (
+                  <button
+                    key={option}
+                    type="button"
+                    onClick={() => setLimit(option)}
+                    aria-pressed={active}
+                    className="px-3.5 py-1.5 rounded-lg text-xs font-semibold cursor-pointer transition-colors"
+                    style={{
+                      fontFamily: "var(--font-mono)",
+                      color: active ? "#05060f" : "var(--text-muted)",
+                      background: active ? "linear-gradient(120deg,#8b5cf6,#22d3ee)" : "transparent",
+                    }}
+                  >
+                    {option}
+                  </button>
+                );
+              })}
             </div>
-          ))}
+          )}
         </div>
-      )}
 
-      {/* Error State */}
-      {error && (
-        <div
-          className="px-6 py-4 rounded-xl text-sm"
-          style={{
-            fontFamily: "var(--font-mono)",
-            color: "#ff5f57",
-            background: "rgba(255,95,87,0.08)",
-            border: "1px solid rgba(255,95,87,0.2)",
-          }}
-        >
-          Error: failed to fetch repositories from GitHub
-        </div>
-      )}
+        {!featured && (
+          <p className="glass p-8 text-sm" style={{ color: "var(--text-muted)" }}>
+            Projects could not be loaded right now. You can browse everything on{" "}
+            <a className="underline" href="https://github.com/Frtsnts10?tab=repositories" target="_blank" rel="noopener noreferrer">
+              GitHub
+            </a>
+            .
+          </p>
+        )}
 
-      {/* Limit picker */}
-      {!loading && !error && initialProjects.length > SMALLEST_LIMIT && (
-        <div
-          className="flex flex-wrap items-center justify-center gap-2 mb-8"
-          role="group"
-          aria-label="Number of projects to show"
-        >
-          <span
-            className="text-xs mr-1"
-            style={{ fontFamily: "var(--font-mono)", color: "var(--text-muted)" }}
-          >
-            --limit
-          </span>
-          {LIMIT_OPTIONS.map((option) => {
-            const active = option === limit;
-            return (
-              <button
-                key={option}
-                type="button"
-                onClick={() => setLimit(option)}
-                aria-pressed={active}
-                className="px-3 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer"
-                style={{
-                  fontFamily: "var(--font-mono)",
-                  color: active ? "var(--accent-green)" : "var(--text-muted)",
-                  background: active ? "rgba(0,255,136,0.08)" : "rgba(255,255,255,0.04)",
-                  border: `1px solid ${active ? "rgba(0,255,136,0.3)" : "rgba(255,255,255,0.08)"}`,
-                }}
+        {/* Featured */}
+        {featured && (
+          <Tilt max={4}>
+            <article className="glass p-7 sm:p-12 grid lg:grid-cols-[1fr_auto] gap-8 items-end relative overflow-hidden">
+              <div
+                className="absolute -right-24 -top-24 w-80 h-80 rounded-full pointer-events-none"
+                style={{ background: "radial-gradient(circle, rgba(139,92,246,.35), transparent 70%)" }}
+                aria-hidden="true"
+              />
+              <div className="relative">
+                <span className="text-xs uppercase tracking-[0.14em]" style={{ fontFamily: "var(--font-mono)", color: "var(--accent-cyan)" }}>
+                  Latest · {featured.language ?? "Project"}
+                </span>
+                <h3 className="mt-3 text-3xl sm:text-6xl font-bold capitalize" style={{ letterSpacing: "-0.03em" }}>
+                  {title(featured.name)}
+                </h3>
+                <p className="mt-4 max-w-xl leading-relaxed" style={{ color: "var(--text-muted)" }}>
+                  {featured.description || "No description available."}
+                </p>
+                <div className="mt-5 flex flex-wrap gap-2">
+                  {featured.topics.slice(0, 5).map((t) => (
+                    <span key={t} className="text-xs px-2.5 py-1 rounded-md" style={{ fontFamily: "var(--font-mono)", color: "var(--accent-cyan)", background: "rgba(34,211,238,0.08)", border: "1px solid rgba(34,211,238,0.2)" }}>
+                      #{t}
+                    </span>
+                  ))}
+                </div>
+              </div>
+              <div className="relative">
+                <Links project={featured} big />
+              </div>
+            </article>
+          </Tilt>
+        )}
+
+        {/* List */}
+        {rest.length > 0 && (
+          <ul className="mt-10 divide-y" style={{ borderTop: "1px solid var(--border-dim)", borderColor: "var(--border-dim)" }} onPointerMove={onMove} onPointerLeave={() => setHover(null)}>
+            {rest.map((p, i) => (
+              <li
+                key={p.id}
+                onPointerEnter={() => setHover(p)}
+                className="group grid grid-cols-[2.25rem_1fr_auto] sm:grid-cols-[3rem_1.2fr_1fr_auto] items-center gap-x-4 gap-y-2 py-5 transition-colors hover:bg-white/[0.02]"
+                style={{ borderColor: "var(--border-dim)" }}
               >
-                {option}
-              </button>
-            );
-          })}
-        </div>
-      )}
+                <span className="text-xs" style={{ fontFamily: "var(--font-mono)", color: "var(--text-dim)" }}>
+                  {String(i + 2).padStart(2, "0")}
+                </span>
+                <h4 className="text-lg sm:text-2xl font-semibold capitalize transition-transform group-hover:translate-x-1" style={{ letterSpacing: "-0.01em" }}>
+                  {title(p.name)}
+                </h4>
+                <span className="hidden sm:flex items-center gap-2 text-sm" style={{ color: "var(--text-muted)", fontFamily: "var(--font-mono)" }}>
+                  <span className="w-2 h-2 rounded-full" style={{ background: LANG_COLORS[p.language ?? ""] ?? "#6b7a8d" }} />
+                  {p.language ?? "—"}
+                  {p.stars > 0 && (
+                    <span className="flex items-center gap-1 ml-2" style={{ color: "#fbbf24" }}>
+                      <Star size={11} fill="currentColor" /> {p.stars}
+                    </span>
+                  )}
+                </span>
+                <Links project={p} />
+              </li>
+            ))}
+          </ul>
+        )}
 
-      {/* Projects grid */}
-      {!loading && !error && (
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 max-w-6xl w-full">
-          {projects.map((project, i) => (
-            <ProjectCard key={project.id} project={project} index={i} />
-          ))}
-        </div>
-      )}
-
-      {/* View all */}
-      {!loading && !error && (
-        <motion.div
-          initial={{ opacity: 0, y: 16 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ delay: 0.3 }}
-          className="mt-12 text-left w-full max-w-6xl"
+        <a
+          href="https://github.com/Frtsnts10?tab=repositories"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="mt-10 inline-flex items-center gap-2 text-sm transition-colors hover:text-white"
+          style={{ fontFamily: "var(--font-mono)", color: "var(--text-muted)" }}
+          id="view-all-repos-btn"
         >
-          <motion.a
-            whileHover={{ scale: 1.04 }}
-            whileTap={{ scale: 0.96 }}
-            href="https://github.com/Frtsnts10?tab=repositories"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 px-6 py-3 rounded-xl text-sm font-semibold transition-all"
-            style={{
-              fontFamily: "var(--font-mono)",
-              color: "var(--text-muted)",
-              background: "rgba(255,255,255,0.04)",
-              border: "1px solid rgba(255,255,255,0.08)",
-            }}
-            id="view-all-repos-btn"
-          >
-            <Github size={18} />
-            gh repo list --all
-          </motion.a>
-        </motion.div>
-      )}
-    </section>
+          All repositories on GitHub <ArrowUpRight size={15} />
+        </a>
+      </div>
+
+      {/* Cursor-following preview (desktop, mouse only) */}
+      <div
+        ref={previewRef}
+        className="glass hidden lg:block fixed left-0 top-0 z-40 w-72 p-5 pointer-events-none transition-opacity duration-200 !rounded-2xl"
+        style={{ opacity: hover ? 1 : 0 }}
+        aria-hidden="true"
+      >
+        {hover && (
+          <>
+            <div className="text-sm font-semibold capitalize">{title(hover.name)}</div>
+            <p className="mt-2 text-xs leading-relaxed" style={{ color: "var(--text-muted)" }}>
+              {hover.description || "No description available."}
+            </p>
+            <div className="mt-3 flex flex-wrap gap-1.5">
+              {hover.topics.slice(0, 4).map((t) => (
+                <span key={t} className="text-[10px] px-2 py-0.5 rounded" style={{ fontFamily: "var(--font-mono)", color: "var(--accent-cyan)", background: "rgba(34,211,238,0.08)" }}>
+                  #{t}
+                </span>
+              ))}
+            </div>
+          </>
+        )}
+      </div>
+    </Chapter>
   );
 }
