@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 import type { Project } from "@/lib/projects";
 import CommandPalette from "@/components/ui/CommandPalette";
 import DetailDrawer from "@/components/ui/DetailDrawer";
+import ProjectModal from "@/components/ui/ProjectModal";
 import Toast from "@/components/ui/Toast";
 import { bio } from "@/data/portfolio";
 import Header from "./Header";
@@ -26,6 +27,7 @@ export default function PageShell({ projects, children }: { projects: Project[];
         </footer>
       </main>
       <DetailDrawer />
+      <ProjectModal />
       <CommandPalette />
       <Toast />
     </PortfolioProvider>

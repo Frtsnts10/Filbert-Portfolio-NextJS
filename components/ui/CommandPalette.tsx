@@ -49,6 +49,7 @@ export default function CommandPalette() {
     return [
       { id: "nav-projects", group: "Navigate", label: "Go to Projects", run: go("projects") },
       { id: "nav-products", group: "Navigate", label: "Go to Products", run: go("products") },
+      { id: "nav-all-projects", group: "Navigate", label: "Browse all projects", run: () => { closePalette(); router.push("/projects"); } },
       { id: "nav-about", group: "Navigate", label: "Go to About page", run: () => { closePalette(); router.push("/about"); } },
       { id: "nav-contact", group: "Navigate", label: "Go to Contact", run: go("contact") },
       ...projects.map<Item>((p) => ({ id: `project-${p.name}`, group: "Projects", label: projectTitle(p.name), hint: p.language ?? undefined, run: () => openProject(p.name) })),

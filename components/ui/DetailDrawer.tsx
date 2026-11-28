@@ -1,17 +1,13 @@
 "use client";
 
-import { ReactNode, useEffect, useRef } from "react";
+import { ReactNode, useRef } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
-import { Check, ExternalLink, Package, X } from "lucide-react";
-import { FaGithub } from "react-icons/fa";
+import { Check, Package, X } from "lucide-react";
 import { usePortfolio } from "@/components/bento/PortfolioProvider";
 import { BuyButton, Price } from "@/components/bento/ProductsSection";
-import { liveUrl } from "@/components/bento/ProjectsSection";
 import type { Product } from "@/data/portfolio";
-import { gradientFor, initials, projectTitle } from "@/lib/format";
-import type { Project } from "@/lib/projects";
-
-const FOCUSABLE = 'a[href], button:not([disabled]), input, select, textarea, [tabindex]:not([tabindex="-1"])';
+import { gradientFor } from "@/lib/format";
+import { useModalBehavior } from "@/lib/useModal";
 
 function Section({ title, children }: { title: string; children: ReactNode }) {
   return (
@@ -19,74 +15,6 @@ function Section({ title, children }: { title: string; children: ReactNode }) {
       <h3 className="mb-3 font-mono text-[11px] uppercase tracking-wider text-muted">{title}</h3>
       {children}
     </section>
-  );
-}
-
-function ProjectContent({ project }: { project: Project }) {
-  const { caseStudies } = usePortfolio();
-  const study = caseStudies[project.name];
-  const live = liveUrl(project);
-  const tech = study?.stack ?? [project.language, ...project.topics].filter((t): t is string => !!t);
-
-  return (
-    <div className="space-y-5">
-      <div className="relative h-44 overflow-hidden rounded-xl" style={{ background: gradientFor(project.name) }} aria-hidden="true">
-        <span className="absolute bottom-4 left-5 font-mono text-6xl font-semibold text-white/80">{initials(project.name)}</span>
-      </div>
-
-      <Section title="Overview">
-        <p className="text-[15px] leading-relaxed text-muted">{study?.overview ?? (project.description || "No description available.")}</p>
-      </Section>
-
-      {study?.problem && study?.solution && (
-        <Section title="Problem → Solution">
-          <p className="text-[15px] leading-relaxed">
-            <span className="text-muted">Problem. </span>
-            {study.problem}
-          </p>
-          <p className="mt-3 text-[15px] leading-relaxed">
-            <span className="text-muted">Solution. </span>
-            {study.solution}
-          </p>
-        </Section>
-      )}
-
-      {tech.length > 0 && (
-        <Section title="Architecture / Tech stack">
-          <ul className="flex flex-wrap gap-2">
-            {tech.map((t) => (
-              <li key={t} className="rounded-md border border-line bg-surface-2 px-2.5 py-1 font-mono text-xs">
-                {t}
-              </li>
-            ))}
-          </ul>
-        </Section>
-      )}
-
-      {study?.metrics && study.metrics.length > 0 && (
-        <Section title="Key metrics">
-          <dl className="grid grid-cols-2 gap-3">
-            {study.metrics.map((m) => (
-              <div key={m.label} className="rounded-xl border border-line bg-surface-2 p-3">
-                <dd className="font-mono text-xl font-medium">{m.value}</dd>
-                <dt className="mt-0.5 text-xs text-muted">{m.label}</dt>
-              </div>
-            ))}
-          </dl>
-        </Section>
-      )}
-
-      <div className="flex flex-wrap gap-3 border-t border-line pt-5">
-        {live && (
-          <a href={live} target="_blank" rel="noopener noreferrer" className="inline-flex h-12 items-center gap-2 rounded-xl bg-accent-solid px-6 font-medium text-accent-fg">
-            <ExternalLink size={16} aria-hidden="true" /> Live demo
-          </a>
-        )}
-        <a href={project.url} target="_blank" rel="noopener noreferrer" className="inline-flex h-12 items-center gap-2 rounded-xl border border-line bg-surface-2 px-6 font-medium hover:border-line-hover">
-          <FaGithub size={16} aria-hidden="true" /> GitHub
-        </a>
-      </div>
-    </div>
   );
 }
 
@@ -145,40 +73,7 @@ function Panel({ title, eyebrow, children, onClose }: { title: string; eyebrow: 
   const panel = useRef<HTMLDivElement>(null);
   const closeBtn = useRef<HTMLButtonElement>(null);
 
-  // Modal behaviour: lock page scroll, move focus in, keep Tab inside, Escape closes,
-  // and give focus back to whatever opened the drawer.
-  useEffect(() => {
-    const opener = document.activeElement as HTMLElement | null;
-    const overflow = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
-    closeBtn.current?.focus();
-
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") {
-        e.stopPropagation();
-        onClose();
-        return;
-      }
-      if (e.key !== "Tab" || !panel.current) return;
-      const items = Array.from(panel.current.querySelectorAll<HTMLElement>(FOCUSABLE));
-      if (items.length === 0) return;
-      const first = items[0];
-      const last = items[items.length - 1];
-      if (e.shiftKey && document.activeElement === first) {
-        e.preventDefault();
-        last.focus();
-      } else if (!e.shiftKey && document.activeElement === last) {
-        e.preventDefault();
-        first.focus();
-      }
-    };
-    document.addEventListener("keydown", onKey);
-    return () => {
-      document.removeEventListener("keydown", onKey);
-      document.body.style.overflow = overflow;
-      opener?.focus?.();
-    };
-  }, [onClose]);
+  useModalBehavior(panel, closeBtn, onClose);
 
   return (
     <div className="fixed inset-0 z-50">
@@ -211,21 +106,15 @@ function Panel({ title, eyebrow, children, onClose }: { title: string; eyebrow: 
   );
 }
 
+// Product details slide in from the right. Projects use the centered ProjectModal instead.
 export default function DetailDrawer() {
-  const { drawer, projects, products, closeDrawer } = usePortfolio();
-  const project = drawer?.kind === "project" ? projects.find((p) => p.name === drawer.name) : undefined;
+  const { drawer, products, closeDrawer } = usePortfolio();
   const product = drawer?.kind === "product" ? products.find((p) => p.id === drawer.id) : undefined;
-  const key = project ? `project-${project.name}` : product ? `product-${product.id}` : null;
 
   return (
     <AnimatePresence>
-      {key && project && (
-        <Panel key={key} title={projectTitle(project.name)} eyebrow="Case study" onClose={closeDrawer}>
-          <ProjectContent project={project} />
-        </Panel>
-      )}
-      {key && product && (
-        <Panel key={key} title={product.title} eyebrow={product.category} onClose={closeDrawer}>
+      {product && (
+        <Panel key={`product-${product.id}`} title={product.title} eyebrow={product.category} onClose={closeDrawer}>
           <ProductContent product={product} />
         </Panel>
       )}

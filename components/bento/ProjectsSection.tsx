@@ -1,29 +1,18 @@
 "use client";
 
-import { useState } from "react";
-import { ArrowUpRight, ExternalLink, Star } from "lucide-react";
+import Link from "next/link";
+import { ArrowRight, ArrowUpRight, ExternalLink, Star } from "lucide-react";
 import { FaGithub } from "react-icons/fa";
 import type { Project } from "@/lib/projects";
-import { gradientFor, initials, projectTitle } from "@/lib/format";
+import { FEATURED_PROJECT_COUNT } from "@/data/portfolio";
+import { gradientFor, initials, liveUrl, monthYear, projectTitle } from "@/lib/format";
 import SpotlightCard from "./SpotlightCard";
 import { usePortfolio } from "./PortfolioProvider";
 
-const INITIAL_COUNT = 5;
-// First row 7 + 5, then thirds. Two-up on tablets.
-const SPANS = ["lg:col-span-7", "lg:col-span-5", "lg:col-span-4", "lg:col-span-4", "lg:col-span-4"];
+// Asymmetric rhythm for the six featured cards: 7+5, 5+7, 6+6. Two-up on tablets.
+const SPANS = ["lg:col-span-7", "lg:col-span-5", "lg:col-span-5", "lg:col-span-7", "lg:col-span-6", "lg:col-span-6"];
 
-export function liveUrl(project: Project): string | null {
-  const homepage = project.homepage?.trim();
-  if (!homepage) return null;
-  try {
-    const url = new URL(/^[a-z][a-z0-9+.-]*:/i.test(homepage) ? homepage : `https://${homepage}`);
-    return url.protocol === "http:" || url.protocol === "https:" ? url.href : null;
-  } catch {
-    return null;
-  }
-}
-
-function ProjectCard({ project, span, large }: { project: Project; span: string; large: boolean }) {
+export function ProjectCard({ project, span, large = false, meta = false }: { project: Project; span: string; large?: boolean; meta?: boolean }) {
   const { openProject } = usePortfolio();
   const live = liveUrl(project);
   const tags = [project.language, ...project.topics].filter((t): t is string => !!t).slice(0, large ? 5 : 3);
@@ -45,6 +34,11 @@ function ProjectCard({ project, span, large }: { project: Project; span: string;
           )}
         </div>
         <p className="line-clamp-2 text-sm leading-relaxed text-muted">{project.description || "No description available."}</p>
+        {meta && (
+          <p className="font-mono text-[11px] text-muted">
+            {[project.language, monthYear(project.updated) && `Updated ${monthYear(project.updated)}`].filter(Boolean).join(" · ")}
+          </p>
+        )}
 
         <ul className="flex flex-wrap gap-1.5" aria-label="Tech stack">
           {tags.map((t) => (
@@ -59,9 +53,9 @@ function ProjectCard({ project, span, large }: { project: Project; span: string;
             type="button"
             onClick={() => openProject(project.name)}
             className="inline-flex h-11 items-center gap-1.5 rounded-xl border border-line bg-surface-2 px-4 text-sm font-medium transition-colors hover:border-line-hover"
-            aria-label={`Open case study: ${name}`}
+            aria-label={`Open details: ${name}`}
           >
-            Case study <ArrowUpRight size={14} aria-hidden="true" />
+            Details <ArrowUpRight size={14} aria-hidden="true" />
           </button>
           {live && (
             <a href={live} target="_blank" rel="noopener noreferrer" aria-label={`${name} live demo`} className="flex h-11 w-11 items-center justify-center rounded-xl border border-line text-muted transition-colors hover:border-line-hover hover:text-fg">
@@ -79,29 +73,27 @@ function ProjectCard({ project, span, large }: { project: Project; span: string;
 
 export default function ProjectsSection() {
   const { projects } = usePortfolio();
-  const [all, setAll] = useState(false);
-  const shown = all ? projects : projects.slice(0, INITIAL_COUNT);
+  const featured = projects.slice(0, FEATURED_PROJECT_COUNT); // projects arrive newest first
+  const rest = projects.length - featured.length;
 
   return (
     <>
       <div id="projects" className="flex flex-wrap items-end justify-between gap-4 pt-6 md:col-span-6 lg:col-span-12">
         <div>
           <h2 className="text-2xl font-semibold sm:text-3xl">Featured projects</h2>
-          <p className="mt-1 text-sm text-muted">Straight from my GitHub, newest first.</p>
+          <p className="mt-1 text-sm text-muted">My {featured.length || FEATURED_PROJECT_COUNT} newest projects, straight from GitHub.</p>
         </div>
-        {projects.length > INITIAL_COUNT && (
-          <button
-            type="button"
-            onClick={() => setAll(!all)}
-            aria-expanded={all}
-            className="h-10 rounded-full border border-line bg-surface px-4 text-sm text-muted transition-colors hover:border-line-hover hover:text-fg"
+        {projects.length > 0 && (
+          <Link
+            href="/projects"
+            className="inline-flex h-10 items-center gap-1.5 rounded-full border border-line bg-surface px-4 text-sm text-muted transition-colors hover:border-line-hover hover:text-fg"
           >
-            {all ? "Show fewer" : `Show all (${projects.length})`}
-          </button>
+            {rest > 0 ? `View all projects (${projects.length})` : "View projects page"} <ArrowRight size={14} aria-hidden="true" />
+          </Link>
         )}
       </div>
 
-      {shown.length === 0 ? (
+      {featured.length === 0 ? (
         <p className="rounded-2xl border border-dashed border-line p-8 text-center text-sm text-muted md:col-span-6 lg:col-span-12">
           Projects could not be loaded right now. Browse everything on{" "}
           <a className="underline" href="https://github.com/Frtsnts10?tab=repositories" target="_blank" rel="noopener noreferrer">
@@ -110,9 +102,7 @@ export default function ProjectsSection() {
           .
         </p>
       ) : (
-        shown.map((p, i) => (
-          <ProjectCard key={p.id} project={p} span={i < SPANS.length ? SPANS[i] : "lg:col-span-4"} large={i < 2} />
-        ))
+        featured.map((p, i) => <ProjectCard key={p.id} project={p} span={SPANS[i % SPANS.length]} large={i < 2} />)
       )}
     </>
   );

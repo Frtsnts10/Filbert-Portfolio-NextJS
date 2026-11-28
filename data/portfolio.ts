@@ -323,3 +323,14 @@ export interface Activity {
 // TODO(owner): add organizations, competitions, communities or hobbies. While this list is empty,
 // /about shows a "Coming soon" card instead.
 export const activities: Activity[] = [];
+
+// --- Projects ---------------------------------------------------------------
+
+/** How many of the newest projects the homepage shows; the rest live on /projects. */
+export const FEATURED_PROJECT_COUNT = 6;
+
+// Optional hand-made screenshots, keyed by GitHub repository name. Put the image files under
+// /public (e.g. /public/screenshots/my-repo-1.png) and list them here as "/screenshots/my-repo-1.png".
+// Without an entry, the modal falls back to an automatic screenshot of the live demo (when the repo
+// has a Website set) and then to GitHub's generated repository card.
+export const projectScreenshots: Record<string, string[]> = {};

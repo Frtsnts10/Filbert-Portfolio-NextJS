@@ -9,7 +9,7 @@ import { useTheme } from "@/lib/theme";
 import { usePortfolio } from "./PortfolioProvider";
 
 const LINKS = [
-  { href: "/#projects", label: "Projects" },
+  { href: "/projects", label: "Projects" },
   { href: "/#products", label: "Products" },
   { href: "/about", label: "About" },
 ];
