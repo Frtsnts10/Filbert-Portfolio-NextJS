@@ -1,5 +1,7 @@
 "use client";
 
+import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { Moon, Search, Sun } from "lucide-react";
 import { bio } from "@/data/portfolio";
@@ -7,14 +9,15 @@ import { useTheme } from "@/lib/theme";
 import { usePortfolio } from "./PortfolioProvider";
 
 const LINKS = [
-  { href: "#projects", label: "Projects" },
-  { href: "#products", label: "Products" },
-  { href: "#about", label: "About" },
+  { href: "/projects", label: "Projects" },
+  { href: "/#products", label: "Products" },
+  { href: "/about", label: "About" },
 ];
 
 export default function Header() {
   const { openPalette, toggleTheme } = usePortfolio();
   const theme = useTheme();
+  const pathname = usePathname();
   // Mac shows ⌘K, everything else Ctrl K. Decided after mount so server and client markup match.
   const [mac, setMac] = useState(false);
   useEffect(() => {
@@ -24,16 +27,21 @@ export default function Header() {
   return (
     <header className="sticky top-0 z-40 border-b border-line bg-bg/80 backdrop-blur-md">
       <div className="mx-auto flex h-14 max-w-7xl items-center justify-between gap-3 px-4">
-        <a href="#top" className="font-semibold tracking-tight" aria-label={`${bio.name}, back to top`}>
+        <Link href="/" className="font-semibold tracking-tight" aria-label={`${bio.name}, home`}>
           {bio.name}
           <span className="text-accent">.</span>
-        </a>
+        </Link>
 
         <nav aria-label="Primary" className="hidden items-center gap-1 sm:flex">
           {LINKS.map((l) => (
-            <a key={l.href} href={l.href} className="rounded-lg px-3 py-1.5 text-sm text-muted transition-colors hover:bg-surface hover:text-fg">
+            <Link
+              key={l.href}
+              href={l.href}
+              aria-current={pathname === l.href ? "page" : undefined}
+              className={`rounded-lg px-3 py-1.5 text-sm transition-colors hover:bg-surface hover:text-fg ${pathname === l.href ? "bg-surface text-fg" : "text-muted"}`}
+            >
               {l.label}
-            </a>
+            </Link>
           ))}
         </nav>
 

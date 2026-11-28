@@ -1,5 +1,6 @@
 "use client";
 
+import { useRouter } from "next/navigation";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { usePortfolio } from "@/components/bento/PortfolioProvider";
 import { projectTitle } from "@/lib/format";
@@ -20,6 +21,7 @@ const LIST_ID = "palette-list";
 export default function CommandPalette() {
   const { paletteOpen, closePalette, projects, products, openProject, openProduct, copyEmail, toggleTheme, toggleSound } = usePortfolio();
   const theme = useTheme();
+  const router = useRouter();
   const [query, setQuery] = useState("");
   const [index, setIndex] = useState(0);
   const input = useRef<HTMLInputElement>(null);
@@ -29,8 +31,12 @@ export default function CommandPalette() {
     const go = (id: string) => () => {
       closePalette();
       const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
-      // Wait a frame so the dialog is gone before scrolling.
-      requestAnimationFrame(() => document.getElementById(id)?.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" }));
+      // Wait a frame so the dialog is gone before scrolling; on other pages, jump to the homepage section.
+      requestAnimationFrame(() => {
+        const el = document.getElementById(id);
+        if (el) el.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
+        else router.push(`/#${id}`);
+      });
     };
     const open = (url: string) => () => {
       closePalette();
@@ -43,7 +49,8 @@ export default function CommandPalette() {
     return [
       { id: "nav-projects", group: "Navigate", label: "Go to Projects", run: go("projects") },
       { id: "nav-products", group: "Navigate", label: "Go to Products", run: go("products") },
-      { id: "nav-about", group: "Navigate", label: "Go to About", run: go("about") },
+      { id: "nav-all-projects", group: "Navigate", label: "Browse all projects", run: () => { closePalette(); router.push("/projects"); } },
+      { id: "nav-about", group: "Navigate", label: "Go to About page", run: () => { closePalette(); router.push("/about"); } },
       { id: "nav-contact", group: "Navigate", label: "Go to Contact", run: go("contact") },
       ...projects.map<Item>((p) => ({ id: `project-${p.name}`, group: "Projects", label: projectTitle(p.name), hint: p.language ?? undefined, run: () => openProject(p.name) })),
       ...products.map<Item>((p) => ({ id: `product-${p.id}`, group: "Products", label: p.title, hint: p.sample ? "Sample" : p.price, run: () => openProduct(p.id) })),
@@ -53,7 +60,7 @@ export default function CommandPalette() {
       { id: "act-github", group: "Actions", label: "Open GitHub", hint: SITE.github.handle, run: open(SITE.github.url) },
       ...(SITE.linkedin.url ? [{ id: "act-linkedin", group: "Actions" as const, label: "Open LinkedIn", run: open(SITE.linkedin.url) }] : []),
     ];
-  }, [projects, products, theme, closePalette, openProject, openProduct, copyEmail, toggleTheme, toggleSound]);
+  }, [projects, products, theme, router, closePalette, openProject, openProduct, copyEmail, toggleTheme, toggleSound]);
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();

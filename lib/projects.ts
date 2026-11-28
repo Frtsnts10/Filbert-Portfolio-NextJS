@@ -8,10 +8,11 @@ export interface Project {
   stars: number;
   topics: string[];
   updated: string;
+  created: string;
   source: "github";
 }
 
-const GITHUB_USERNAME = "Frtsnts10";
+export const GITHUB_USERNAME = "Frtsnts10";
 
 // Repos that should never appear in the portfolio (e.g. the profile README repo).
 const HIDDEN_REPOS = new Set<string>([GITHUB_USERNAME.toLowerCase()]);
@@ -26,6 +27,7 @@ interface GithubRepo {
   stargazers_count: number;
   topics?: string[];
   updated_at: string;
+  created_at: string;
   fork: boolean;
   archived: boolean;
 }
@@ -56,6 +58,9 @@ const SAMPLE: Project[] = [
   ["vysco-purchase", "TypeScript", ["nextjs"], false],
   ["demo-portfolio-html", "JavaScript", ["css", "html", "javascript"], false],
   ["project-pokedex-flutter", "Dart", ["flutter", "mobile"], false],
+  ["shopbag-webstore-nextjs", "TypeScript", ["nextjs", "ecommerce"], false],
+  ["task-it-nextjs-react", "TypeScript", ["react", "nextjs"], false],
+  ["netspy-itam", "TypeScript", ["monitoring"], false],
 ].map(([name, language, topics, live], i) => ({
   id: i + 1,
   name: name as string,
@@ -65,9 +70,11 @@ const SAMPLE: Project[] = [
   language: language as string,
   stars: 0,
   topics: topics as string[],
-  updated: "2026-01-01T00:00:00Z",
+  updated: new Date(Date.UTC(2026, 10, 28 - i * 9)).toISOString(),
+  created: new Date(Date.UTC(2026, 0, 5 + i)).toISOString(),
   source: "github" as const,
 }));
+
 
 export async function getProjects(): Promise<Project[]> {
   if (process.env.PREVIEW_SAMPLE_PROJECTS === "1") return SAMPLE;
@@ -93,6 +100,7 @@ export async function getProjects(): Promise<Project[]> {
         stars: repo.stargazers_count ?? 0,
         topics: repo.topics ?? [],
         updated: repo.updated_at ?? "",
+        created: repo.created_at ?? "",
         source: "github" as const,
       }))
       .sort((a, b) => new Date(b.updated).getTime() - new Date(a.updated).getTime());
