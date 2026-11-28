@@ -6,23 +6,19 @@ import Chapter from "@/components/ui/Chapter";
 import Label from "@/components/ui/Label";
 import Words from "@/components/ui/Words";
 
-interface GithubRepo {
-  name: string;
-  description: string | null;
-  html_url: string;
-  open_issues_count: number;
-  language?: string | null;
-  pushed_at: string;
-}
-
 interface Building {
-  repo: GithubRepo;
+  repo: {
+    name: string;
+    description: string | null;
+    html_url: string;
+    language: string | null;
+    pushed_at: string;
+  };
   prCount: number;
   issueCount: number;
 }
 
 const GITHUB_USERNAME = "Frtsnts10";
-const HEADERS = { Accept: "application/vnd.github.v3+json" };
 
 const LANG_COLORS: Record<string, string> = {
   TypeScript: "#3178c6",
@@ -44,37 +40,18 @@ type State = { status: "loading" } | { status: "error" } | { status: "ready"; it
 function Content() {
   const [state, setState] = useState<State>({ status: "loading" });
 
-  // Open PRs and issues from recently active repos, straight from the GitHub API.
+  // Open PRs and issues come from our own cached endpoint (server-side GitHub token),
+  // so a visitor makes one request instead of many unauthenticated ones.
   useEffect(() => {
     let cancelled = false;
-    (async () => {
-      try {
-        const res = await fetch(`https://api.github.com/users/${GITHUB_USERNAME}/repos?per_page=50&sort=pushed&direction=desc`, { headers: HEADERS });
-        if (!res.ok) throw new Error(String(res.status));
-        const repos: GithubRepo[] = await res.json();
-        const cutoff = Date.now() - 90 * 86_400_000;
-        const recent = repos.filter((r) => r.pushed_at && new Date(r.pushed_at).getTime() > cutoff && r.open_issues_count > 0).slice(0, 6);
-
-        const items: Building[] = [];
-        for (const repo of recent) {
-          try {
-            const base = `https://api.github.com/repos/${GITHUB_USERNAME}/${encodeURIComponent(repo.name)}`;
-            const [prs, issues] = await Promise.all([
-              fetch(`${base}/pulls?state=open`, { headers: HEADERS }).then((r) => r.json()),
-              fetch(`${base}/issues?state=open`, { headers: HEADERS }).then((r) => r.json()),
-            ]);
-            const prCount = Array.isArray(prs) ? prs.length : 0;
-            const issueCount = Array.isArray(issues) ? issues.filter((i: { pull_request?: unknown }) => !i.pull_request).length : 0;
-            if (prCount > 0 || issueCount > 0) items.push({ repo, prCount, issueCount });
-          } catch {
-            /* skip this repo */
-          }
-        }
-        if (!cancelled) setState({ status: "ready", items: items.slice(0, 4) });
-      } catch {
+    fetch("/api/github/progress")
+      .then((res) => (res.ok ? res.json() : Promise.reject(new Error(String(res.status)))))
+      .then((items: Building[]) => {
+        if (!cancelled) setState({ status: "ready", items: Array.isArray(items) ? items : [] });
+      })
+      .catch(() => {
         if (!cancelled) setState({ status: "error" });
-      }
-    })();
+      });
     return () => {
       cancelled = true;
     };

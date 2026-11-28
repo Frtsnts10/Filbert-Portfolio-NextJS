@@ -6,9 +6,9 @@
 [![React](https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=black)](https://react.dev)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5-3178C6?logo=typescript&logoColor=white)](https://www.typescriptlang.org)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
-[![Deploy](https://img.shields.io/badge/Deployed%20on-Vercel-black?logo=vercel)](https://f-root.dev)
+[![Deploy](https://img.shields.io/badge/Deployed%20on-Vercel-black?logo=vercel)](https://f-root.is-a.dev)
 
-**Personal portfolio website — built with Next.js App Router and Tailwind CSS.**
+**Personal portfolio website — Next.js, Three.js and GSAP scroll storytelling.**
 
 [🌐 Live Demo](https://f-root.is-a.dev) · [🐛 Report Bug](https://github.com/Frtsnts10/Filbert-Portfolio-NextJS/issues)
 
@@ -18,8 +18,11 @@
 
 ## ✨ Features
 
-- **Dynamic GitHub integration** — projects are fetched from your public GitHub repos at build/ISR time
-- **Terminal-inspired UI** — glitch effects, scanlines, animated grid background
+- **Scroll storytelling in 3D** — a procedural "cybernetic core" and a GPU particle field change pose chapter by chapter (React Three Fiber + GSAP ScrollTrigger)
+- **Adaptive performance** — phones and weak devices get a lighter scene; `prefers-reduced-motion` or no WebGL falls back to a static CSS background
+- **Dynamic GitHub integration** — projects are fetched from your public GitHub repos at build/ISR time, with an optional live demo button from each repo's Website field
+- **Now Building** — open pull requests and issues from recent repos, served by a cached API route
+- **Optional UI sounds** — synthesized Web Audio hover/click sounds, off by default with a navbar toggle
 - **ISR (Incremental Static Regeneration)** — fast page loads, projects refresh every 10 minutes
 - **Analytics** — Vercel Analytics + Speed Insights built-in
 - **Fully responsive** — optimized for all screen sizes
@@ -32,8 +35,9 @@
 |-------|-----------|
 | **Framework** | [Next.js 16](https://nextjs.org) (App Router) |
 | **UI Library** | [React 19](https://react.dev) |
-| **Styling** | [Tailwind CSS 4](https://tailwindcss.com) + [HeroUI](https://heroui.com) |
-| **Animations** | [Framer Motion](https://www.framer.com/motion/) |
+| **Styling** | [Tailwind CSS 4](https://tailwindcss.com) |
+| **3D** | [Three.js](https://threejs.org) + [React Three Fiber](https://r3f.docs.pmnd.rs) (+ postprocessing) |
+| **Animations** | [GSAP](https://gsap.com) ScrollTrigger + [Framer Motion](https://www.framer.com/motion/) |
 | **Icons** | [Lucide React](https://lucide.dev) + [React Icons](https://react-icons.github.io/react-icons/) |
 | **GitHub API** | [Octokit](https://github.com/octokit/octokit.js) |
 | **Language** | [TypeScript 5](https://www.typescriptlang.org) |
@@ -86,20 +90,25 @@ Open [http://localhost:3000](http://localhost:3000) in your browser.
 
 ```
 ├── app/
-│   ├── api/              # API routes (GitHub progress, languages)
-│   ├── layout.tsx        # Root layout (fonts, metadata, analytics)
+│   ├── api/              # API routes (GitHub progress, languages), both cached
+│   ├── layout.tsx        # Root layout (fonts, metadata, 3D scene, analytics)
 │   └── page.tsx          # Homepage (ISR)
 ├── components/
-│   ├── sections/         # Portfolio sections (Hero, About, Experience, …)
+│   ├── sections/         # Chapters: Hero, About, Services, Works, Experience, Stack, Building, FAQ, Contact
+│   ├── three/            # WebGL scene: CyberCore, Ambient particles, loader
 │   ├── layout/           # Navbar
-│   └── ui/               # Shared UI (TerminalWindow)
+│   └── ui/               # Shared UI (Chapter, Words, Tilt, Marquee, sound bridge)
 ├── lib/
-│   └── projects.ts       # Fetches projects from GitHub
+│   ├── projects.ts       # Fetches projects from GitHub
+│   ├── site.ts           # Contact details (empty values are hidden)
+│   ├── scenePresets.ts   # 3D pose per chapter
+│   └── useStoryScroll.ts # GSAP pin/scrub helpers
 └── .github/
+    ├── dependabot.yml    # Weekly dependency updates
     └── workflows/        # CI and lock file automation
 ```
 
-Section content (hero, about, experience, …) lives directly in `components/sections/*`; edit the defaults there.
+Content (hero, about, experience, …) lives directly in `components/sections/*`; contact details are in `lib/site.ts`.
 
 ---
 

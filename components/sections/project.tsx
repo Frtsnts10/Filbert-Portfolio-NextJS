@@ -28,11 +28,16 @@ const DEFAULT_LIMIT = 12;
 
 const title = (name: string) => name.replace(/[-_]/g, " ");
 
-// GitHub's "Website" field; accept bare domains.
+// GitHub's "Website" field; accept bare domains, but only ever link to http(s) URLs.
 function liveUrl(project: Project): string | null {
   const homepage = project.homepage?.trim();
   if (!homepage) return null;
-  return /^https?:\/\//i.test(homepage) ? homepage : `https://${homepage}`;
+  try {
+    const url = new URL(/^[a-z][a-z0-9+.-]*:/i.test(homepage) ? homepage : `https://${homepage}`);
+    return url.protocol === "http:" || url.protocol === "https:" ? url.href : null;
+  } catch {
+    return null;
+  }
 }
 
 function Links({ project, big = false }: { project: Project; big?: boolean }) {
