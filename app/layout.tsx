@@ -21,7 +21,7 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://f-root.dev"), // Replace with your actual domain
+  metadataBase: new URL("https://f-root.is-a.dev"),
   title: {
     default: "F-Root | Full-Stack Developer",
     template: "%s | F-Root",
@@ -44,7 +44,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "F-Root | Full-Stack Developer",
     description: "Front-End Developer & Software Engineer based in Jakarta, Indonesia.",
-    url: "https://f-root.dev", // Replace with your actual domain
+    url: "https://f-root.is-a.dev",
     siteName: "F-Root Portfolio",
     locale: "en_US",
     type: "website",

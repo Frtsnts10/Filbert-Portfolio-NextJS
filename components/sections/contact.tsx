@@ -122,7 +122,7 @@ export default function Contact() {
 
       <footer className="relative w-full py-8 px-6" style={{ borderTop: "1px solid var(--border-dim)" }}>
         <div className="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3 text-xs" style={{ fontFamily: "var(--font-mono)", color: "var(--text-dim)" }}>
-          <div>© {new Date().getFullYear()} F-Root · Jakarta, Indonesia</div>
+          <div suppressHydrationWarning>© {new Date().getFullYear()} F-Root · Jakarta, Indonesia</div>
           <div>
             Built with <span style={{ color: "#22d3ee" }}>Next.js</span> · <span style={{ color: "#8b5cf6" }}>Three.js</span> · <span style={{ color: "#f0abfc" }}>GSAP</span>
           </div>

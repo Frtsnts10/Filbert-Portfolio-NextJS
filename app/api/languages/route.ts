@@ -41,15 +41,11 @@ export async function GET() {
     const frameworks = ["Next.js", "React", "Tailwind CSS", "Framer Motion"];
     const allTechs = [...new Set([...languages, ...frameworks])];
 
-    return NextResponse.json(allTechs);
+    return NextResponse.json(allTechs, {
+      headers: { "Cache-Control": "public, s-maxage=3600, stale-while-revalidate=86400" },
+    });
   } catch (error) {
     console.error("Error fetching languages:", error);
-    return NextResponse.json(
-      {
-        error: "Failed to fetch languages",
-        details: error instanceof Error ? error.message : "Unknown error",
-      },
-      { status: 500 }
-    );
+    return NextResponse.json({ error: "Failed to fetch languages" }, { status: 502 });
   }
 }
