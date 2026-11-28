@@ -19,6 +19,7 @@
 ## ✨ Features
 
 - **Modular Bento Grid** — hero, live Jakarta clock, products, projects, stack marquee, activity heatmap and contact, in one asymmetric responsive grid with a pointer-following spotlight on every card
+- **About page (`/about`)** — studies, thesis project, work and internship history, and activities; entries without data show a clear "Coming soon" card until filled in `data/portfolio.ts`
 - **Digital product storefront** — filterable product cards with promo prices and external checkout links (Lynk.id, Gumroad, WhatsApp...); products live in `data/portfolio.ts` and entries marked `sample: true` show a "Sample" label with a disabled Buy button
 - **Unified slide-over drawer** — full case study for projects, gallery / what's included / license / price for products; focus-trapped, keyboard and screen-reader friendly
 - **Command palette** — `Ctrl/Cmd + K` to jump to sections, open any project or product, copy the email, toggle theme or UI sounds

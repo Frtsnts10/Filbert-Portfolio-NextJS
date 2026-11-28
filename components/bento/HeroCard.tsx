@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { ArrowRight, Copy } from "lucide-react";
 import { FaGithub, FaInstagram, FaLinkedin, FaWhatsapp } from "react-icons/fa";
 import { FaThreads } from "react-icons/fa6";
@@ -75,7 +76,11 @@ export default function HeroCard() {
           </a>
         </div>
 
-        <ul className="mt-7 flex flex-wrap gap-2" aria-label="Social links">
+        <Link href="/about" className="mt-6 inline-flex items-center gap-1.5 text-sm text-muted transition-colors hover:text-fg">
+          More about me, my studies and work <ArrowRight size={14} aria-hidden="true" />
+        </Link>
+
+        <ul className="mt-5 flex flex-wrap gap-2" aria-label="Social links">
           {links.map((s) => (
             <li key={s.label}>
               <a
