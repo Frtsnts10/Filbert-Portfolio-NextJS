@@ -1,0 +1,119 @@
+"use client";
+
+import { useState } from "react";
+import { ArrowUpRight, ExternalLink, Star } from "lucide-react";
+import { FaGithub } from "react-icons/fa";
+import type { Project } from "@/lib/projects";
+import { gradientFor, initials, projectTitle } from "@/lib/format";
+import SpotlightCard from "./SpotlightCard";
+import { usePortfolio } from "./PortfolioProvider";
+
+const INITIAL_COUNT = 5;
+// First row 7 + 5, then thirds. Two-up on tablets.
+const SPANS = ["lg:col-span-7", "lg:col-span-5", "lg:col-span-4", "lg:col-span-4", "lg:col-span-4"];
+
+export function liveUrl(project: Project): string | null {
+  const homepage = project.homepage?.trim();
+  if (!homepage) return null;
+  try {
+    const url = new URL(/^[a-z][a-z0-9+.-]*:/i.test(homepage) ? homepage : `https://${homepage}`);
+    return url.protocol === "http:" || url.protocol === "https:" ? url.href : null;
+  } catch {
+    return null;
+  }
+}
+
+function ProjectCard({ project, span, large }: { project: Project; span: string; large: boolean }) {
+  const { openProject } = usePortfolio();
+  const live = liveUrl(project);
+  const tags = [project.language, ...project.topics].filter((t): t is string => !!t).slice(0, large ? 5 : 3);
+  const name = projectTitle(project.name);
+
+  return (
+    <SpotlightCard as="article" className={`group flex flex-col overflow-hidden md:col-span-3 ${span}`}>
+      <div className={`relative overflow-hidden ${large ? "h-48" : "h-36"}`} style={{ background: gradientFor(project.name) }} aria-hidden="true">
+        <span className="absolute bottom-3 left-5 font-mono text-5xl font-semibold text-white/80">{initials(project.name)}</span>
+      </div>
+
+      <div className="flex flex-1 flex-col gap-3 p-5">
+        <div className="flex items-start justify-between gap-3">
+          <h3 className="text-lg font-semibold leading-snug">{name}</h3>
+          {project.stars > 0 && (
+            <span className="flex items-center gap-1 font-mono text-xs text-muted">
+              <Star size={12} aria-hidden="true" /> {project.stars}
+            </span>
+          )}
+        </div>
+        <p className="line-clamp-2 text-sm leading-relaxed text-muted">{project.description || "No description available."}</p>
+
+        <ul className="flex flex-wrap gap-1.5" aria-label="Tech stack">
+          {tags.map((t) => (
+            <li key={t} className="rounded-md border border-line bg-surface-2 px-2 py-0.5 font-mono text-[11px] text-muted">
+              {t}
+            </li>
+          ))}
+        </ul>
+
+        <div className="relative z-10 mt-auto flex items-center gap-2 pt-2">
+          <button
+            type="button"
+            onClick={() => openProject(project.name)}
+            className="inline-flex h-11 items-center gap-1.5 rounded-xl border border-line bg-surface-2 px-4 text-sm font-medium transition-colors hover:border-line-hover"
+            aria-label={`Open case study: ${name}`}
+          >
+            Case study <ArrowUpRight size={14} aria-hidden="true" />
+          </button>
+          {live && (
+            <a href={live} target="_blank" rel="noopener noreferrer" aria-label={`${name} live demo`} className="flex h-11 w-11 items-center justify-center rounded-xl border border-line text-muted transition-colors hover:border-line-hover hover:text-fg">
+              <ExternalLink size={16} aria-hidden="true" />
+            </a>
+          )}
+          <a href={project.url} target="_blank" rel="noopener noreferrer" aria-label={`${name} on GitHub`} className="flex h-11 w-11 items-center justify-center rounded-xl border border-line text-muted transition-colors hover:border-line-hover hover:text-fg">
+            <FaGithub size={17} aria-hidden="true" />
+          </a>
+        </div>
+      </div>
+    </SpotlightCard>
+  );
+}
+
+export default function ProjectsSection() {
+  const { projects } = usePortfolio();
+  const [all, setAll] = useState(false);
+  const shown = all ? projects : projects.slice(0, INITIAL_COUNT);
+
+  return (
+    <>
+      <div id="projects" className="flex flex-wrap items-end justify-between gap-4 pt-6 md:col-span-6 lg:col-span-12">
+        <div>
+          <h2 className="text-2xl font-semibold sm:text-3xl">Featured projects</h2>
+          <p className="mt-1 text-sm text-muted">Straight from my GitHub, newest first.</p>
+        </div>
+        {projects.length > INITIAL_COUNT && (
+          <button
+            type="button"
+            onClick={() => setAll(!all)}
+            aria-expanded={all}
+            className="h-10 rounded-full border border-line bg-surface px-4 text-sm text-muted transition-colors hover:border-line-hover hover:text-fg"
+          >
+            {all ? "Show fewer" : `Show all (${projects.length})`}
+          </button>
+        )}
+      </div>
+
+      {shown.length === 0 ? (
+        <p className="rounded-2xl border border-dashed border-line p-8 text-center text-sm text-muted md:col-span-6 lg:col-span-12">
+          Projects could not be loaded right now. Browse everything on{" "}
+          <a className="underline" href="https://github.com/Frtsnts10?tab=repositories" target="_blank" rel="noopener noreferrer">
+            GitHub
+          </a>
+          .
+        </p>
+      ) : (
+        shown.map((p, i) => (
+          <ProjectCard key={p.id} project={p} span={i < SPANS.length ? SPANS[i] : "lg:col-span-4"} large={i < 2} />
+        ))
+      )}
+    </>
+  );
+}

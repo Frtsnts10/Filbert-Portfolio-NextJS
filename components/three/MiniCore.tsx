@@ -1,10 +1,9 @@
 "use client";
 
-import { useMemo, useRef } from "react";
-import { useFrame, useThree } from "@react-three/fiber";
+import { useEffect, useMemo, useRef, useState } from "react";
+import { Canvas, useFrame } from "@react-three/fiber";
 import * as THREE from "three";
-import { sceneState } from "@/lib/sceneState";
-import { SCENE_PRESETS } from "@/lib/scenePresets";
+import { useTheme } from "@/lib/theme";
 
 const VERT = /* glsl */ `
   uniform float uExplode, uTime;
@@ -71,90 +70,57 @@ function buildShards(detail: number) {
   return base;
 }
 
-export default function CyberCore({ detail = 1 }: { detail?: number }) {
+function Core({ detail, light }: { detail: number; light: boolean }) {
   const group = useRef<THREE.Group>(null);
   const rings = useRef<(THREE.Mesh | null)[]>([]);
-  const nucleus = useRef<THREE.Mesh>(null);
   const fillMat = useRef<THREE.ShaderMaterial>(null);
   const wireMat = useRef<THREE.ShaderMaterial>(null);
-  const size = useThree((s) => s.size);
-  const wide = size.width > 900;
 
   const geometry = useMemo(() => buildShards(detail), [detail]);
-  const uniforms = useMemo(
+  // Separate uniform objects per pass (the fill and wire materials are written independently).
+  const fillUniforms = useMemo(
     () => ({
       uExplode: { value: 0 },
       uTime: { value: 0 },
       uOpacity: { value: 1 },
-      uA: { value: new THREE.Color("#8b5cf6") },
-      uB: { value: new THREE.Color("#22d3ee") },
+      uA: { value: new THREE.Color(light ? "#4f46e5" : "#6366f1") },
+      uB: { value: new THREE.Color(light ? "#4338ca" : "#a5b4fc") },
     }),
-    []
+    [light]
   );
-
-  // The wire pass needs its own uniform objects (a shared object would be written twice).
   const wireUniforms = useMemo(
     () => ({
       uExplode: { value: 0 },
       uTime: { value: 0 },
       uOpacity: { value: 1 },
-      uA: { value: new THREE.Color("#8b5cf6") },
-      uB: { value: new THREE.Color("#22d3ee") },
+      uA: { value: new THREE.Color(light ? "#4f46e5" : "#6366f1") },
+      uB: { value: new THREE.Color(light ? "#4338ca" : "#a5b4fc") },
     }),
-    []
+    [light]
   );
 
-  useFrame((state, dt) => {
+  useFrame((state) => {
     const g = group.current;
     const fu = fillMat.current?.uniforms;
     const wu = wireMat.current?.uniforms;
     if (!g || !fu || !wu) return;
     const t = state.clock.elapsedTime;
-    const k = Math.min(1, dt * 2.6);
-
-    // Ease the core towards the active chapter's pose.
-    const target = SCENE_PRESETS[sceneState.scene]?.core ?? SCENE_PRESETS[0].core;
-    const c = sceneState.core;
-    const intro = Math.min(1, t / 2.2); // assembled once on first load
-    const pinned = sceneState.scene === 2 ? sceneState.local : 0; // Services: core comes apart panel by panel
-    c.x += (target.x - c.x) * k;
-    c.y += (target.y - c.y) * k;
-    c.scale += (target.scale - c.scale) * k;
-    c.opacity += (target.opacity - c.opacity) * k;
-    c.explode += (target.explode + pinned * 1.8 - c.explode) * k;
-    const explode = c.explode + (1 - intro) * 1.4;
-    // On phones the core only shows at full strength in the hero; behind body text it stays faint.
-    const opacity = c.opacity * (wide || sceneState.scene === 0 ? 1 : 0.4);
-
+    // Assembles once on load, then idles with a slow breathing explode.
+    const explode = Math.max(0, 1 - t / 2) * 1.4 + 0.12 + Math.sin(t * 0.7) * 0.06;
     for (const u of [fu, wu]) {
       u.uExplode.value = explode;
       u.uTime.value = t;
-      u.uOpacity.value = opacity;
     }
-    g.visible = opacity > 0.01;
-
-    g.rotation.y = t * 0.25 + sceneState.pointerX * 0.7 + sceneState.progress * 6;
-    g.rotation.x = Math.sin(t * 0.3) * 0.15 - sceneState.pointerY * 0.5;
-    const side = wide ? 3.6 : 0;
-    const mobileLift = wide ? 0 : 3.3;
-    g.position.set(c.x * side, c.y * 3 + mobileLift * (sceneState.scene === 0 ? 1 : 0.4) + Math.sin(t * 0.8) * 0.12, -Math.abs(c.explode) * 0.3);
-    g.scale.setScalar((wide ? 1 : 0.62) * c.scale);
-
+    g.rotation.y = t * 0.25 + state.pointer.x * 0.6;
+    g.rotation.x = Math.sin(t * 0.3) * 0.15 - state.pointer.y * 0.4;
     rings.current.forEach((r, i) => {
-      if (!r) return;
-      r.rotation.z = t * (0.45 - i * 0.3) * (i % 2 ? -1 : 1);
-      (r.material as THREE.MeshBasicMaterial).opacity = 0.9 * opacity;
+      if (r) r.rotation.z = t * (0.45 - i * 0.3) * (i % 2 ? -1 : 1);
     });
-    if (nucleus.current) {
-      nucleus.current.scale.setScalar(1 + Math.sin(t * 2.4) * 0.08);
-      (nucleus.current.material as THREE.MeshBasicMaterial).opacity = opacity;
-    }
   });
 
   const ringDefs: [number, string, number][] = [
-    [3.0, "#22d3ee", Math.PI / 2.4],
-    [3.5, "#f0abfc", Math.PI / 1.7],
-    [2.6, "#8b5cf6", 0.3],
+    [3.0, "#6366f1", Math.PI / 2.4],
+    [3.5, "#10b981", Math.PI / 1.7],
   ];
 
   return (
@@ -162,21 +128,17 @@ export default function CyberCore({ detail = 1 }: { detail?: number }) {
       <mesh geometry={geometry}>
         <shaderMaterial
           ref={fillMat}
-          uniforms={uniforms}
+          uniforms={fillUniforms}
           vertexShader={VERT}
           fragmentShader={FILL}
           transparent
           depthWrite={false}
           side={THREE.DoubleSide}
-          blending={THREE.AdditiveBlending}
+          blending={light ? THREE.NormalBlending : THREE.AdditiveBlending}
         />
       </mesh>
       <mesh geometry={geometry}>
         <shaderMaterial ref={wireMat} uniforms={wireUniforms} vertexShader={VERT} fragmentShader={WIRE} transparent wireframe depthWrite={false} />
-      </mesh>
-      <mesh ref={nucleus}>
-        <sphereGeometry args={[0.42, 24, 24]} />
-        <meshBasicMaterial color="#f0abfc" transparent />
       </mesh>
       {ringDefs.map(([r, color, rx], i) => (
         <mesh
@@ -187,9 +149,37 @@ export default function CyberCore({ detail = 1 }: { detail?: number }) {
           rotation={[rx, 0, 0]}
         >
           <torusGeometry args={[r, 0.012, 8, 160]} />
-          <meshBasicMaterial color={color} transparent />
+          <meshBasicMaterial color={light && i === 1 ? "#047857" : color} transparent opacity={0.85} />
         </mesh>
       ))}
     </group>
+  );
+}
+
+// A small self-contained canvas for the hero card. Rendering is paused while it is off screen.
+export default function MiniCore({ detail = 1 }: { detail?: number }) {
+  const wrap = useRef<HTMLDivElement>(null);
+  const [visible, setVisible] = useState(true);
+  const light = useTheme() === "light";
+
+  useEffect(() => {
+    const el = wrap.current;
+    if (!el) return;
+    const io = new IntersectionObserver(([e]) => setVisible(e.isIntersecting), { threshold: 0 });
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+
+  return (
+    <div ref={wrap} className="absolute inset-0" aria-hidden="true">
+      <Canvas
+        dpr={[1, 1.5]}
+        camera={{ position: [0, 0, 9], fov: 45 }}
+        gl={{ antialias: false, alpha: true, powerPreference: "low-power" }}
+        frameloop={visible ? "always" : "never"}
+      >
+        <Core detail={detail} light={light} />
+      </Canvas>
+    </div>
   );
 }

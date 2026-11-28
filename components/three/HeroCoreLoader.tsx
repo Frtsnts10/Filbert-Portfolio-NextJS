@@ -4,11 +4,11 @@ import dynamic from "next/dynamic";
 import { useEffect, useState } from "react";
 import { useGpuTier } from "@/lib/useGpuTier";
 
-const Scene = dynamic(() => import("./Scene"), { ssr: false });
+const MiniCore = dynamic(() => import("./MiniCore"), { ssr: false });
 
-// The CSS gradient is always painted (it is also the no-WebGL / reduced-motion fallback).
-// The heavy WebGL bundle loads only after the page is idle so text and LCP aren't delayed.
-export default function SceneLoader() {
+// Loads the small 3D core only on capable devices and only once the page is idle.
+// Without WebGL, or with reduced motion, the CSS glow behind it is all that shows.
+export default function HeroCoreLoader() {
   const tier = useGpuTier();
   const [idle, setIdle] = useState(false);
 
@@ -19,11 +19,6 @@ export default function SceneLoader() {
     else setTimeout(start, 400);
   }, []);
 
-  return (
-    <>
-      <div className="scene-fallback" aria-hidden="true" />
-      {idle && tier && tier !== "off" && <Scene tier={tier} />}
-      <div className="scene-vignette" aria-hidden="true" />
-    </>
-  );
+  if (!idle || !tier || tier === "off") return null;
+  return <MiniCore detail={tier === "high" ? 1 : 0} />;
 }

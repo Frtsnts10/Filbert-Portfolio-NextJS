@@ -4,6 +4,9 @@ export const SITE = {
   github: { handle: "Frtsnts10", url: "https://github.com/Frtsnts10" },
   email: "filbert10.work@gmail.com",
   linkedin: { handle: "frtsnts10", url: "https://www.linkedin.com/in/frtsnts10/" },
+  // Optional: leave empty to hide.
+  instagram: { handle: "", url: "" },
+  threads: { handle: "", url: "" },
   // Digits only, with country code, e.g. "6281234567890". Leave empty to hide the button.
   whatsapp: "",
   resume: "/assets/Resume.pdf",

@@ -8,7 +8,7 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 [![Deploy](https://img.shields.io/badge/Deployed%20on-Vercel-black?logo=vercel)](https://f-root.is-a.dev)
 
-**Personal portfolio website — Next.js, Three.js and GSAP scroll storytelling.**
+**Developer portfolio & digital product storefront — a modular Bento Grid built with Next.js and Tailwind CSS.**
 
 [🌐 Live Demo](https://f-root.is-a.dev) · [🐛 Report Bug](https://github.com/Frtsnts10/Filbert-Portfolio-NextJS/issues)
 
@@ -18,14 +18,15 @@
 
 ## ✨ Features
 
-- **Scroll storytelling in 3D** — a procedural "cybernetic core" and a GPU particle field change pose chapter by chapter (React Three Fiber + GSAP ScrollTrigger)
-- **Adaptive performance** — phones and weak devices get a lighter scene; `prefers-reduced-motion` or no WebGL falls back to a static CSS background
-- **Dynamic GitHub integration** — projects are fetched from your public GitHub repos at build/ISR time, with an optional live demo button from each repo's Website field
-- **Now Building** — open pull requests and issues from recent repos, served by a cached API route
-- **Optional UI sounds** — synthesized Web Audio hover/click sounds, off by default with a navbar toggle
+- **Modular Bento Grid** — hero, live Jakarta clock, products, projects, stack marquee, activity heatmap and contact, in one asymmetric responsive grid with a pointer-following spotlight on every card
+- **Digital product storefront** — filterable product cards with promo prices and external checkout links (Lynk.id, Gumroad, WhatsApp...); products live in `data/portfolio.ts` and entries marked `sample: true` show a "Sample" label with a disabled Buy button
+- **Unified slide-over drawer** — full case study for projects, gallery / what's included / license / price for products; focus-trapped, keyboard and screen-reader friendly
+- **Command palette** — `Ctrl/Cmd + K` to jump to sections, open any project or product, copy the email, toggle theme or UI sounds
+- **Dark by default, light on demand** — saved preference, no flash on load
+- **Dynamic GitHub data** — projects (with an optional live demo button from each repo's Website field) at build/ISR time, and a real ~90-day public activity heatmap from a cached API route
+- **Small 3D hero core** — a procedural React Three Fiber object that pauses off screen; phones get a lighter version, and `prefers-reduced-motion` or no WebGL shows the CSS glow only
 - **ISR (Incremental Static Regeneration)** — fast page loads, projects refresh every 10 minutes
 - **Analytics** — Vercel Analytics + Speed Insights built-in
-- **Fully responsive** — optimized for all screen sizes
 
 ---
 
@@ -36,10 +37,9 @@
 | **Framework** | [Next.js 16](https://nextjs.org) (App Router) |
 | **UI Library** | [React 19](https://react.dev) |
 | **Styling** | [Tailwind CSS 4](https://tailwindcss.com) |
-| **3D** | [Three.js](https://threejs.org) + [React Three Fiber](https://r3f.docs.pmnd.rs) (+ postprocessing) |
-| **Animations** | [GSAP](https://gsap.com) ScrollTrigger + [Framer Motion](https://www.framer.com/motion/) |
+| **3D** | [Three.js](https://threejs.org) + [React Three Fiber](https://r3f.docs.pmnd.rs) |
+| **Animations** | [Framer Motion](https://www.framer.com/motion/) |
 | **Icons** | [Lucide React](https://lucide.dev) + [React Icons](https://react-icons.github.io/react-icons/) |
-| **GitHub API** | [Octokit](https://github.com/octokit/octokit.js) |
 | **Language** | [TypeScript 5](https://www.typescriptlang.org) |
 | **Deployment** | [Vercel](https://vercel.com) |
 
@@ -90,25 +90,25 @@ Open [http://localhost:3000](http://localhost:3000) in your browser.
 
 ```
 ├── app/
-│   ├── api/              # API routes (GitHub progress, languages), both cached
-│   ├── layout.tsx        # Root layout (fonts, metadata, 3D scene, analytics)
-│   └── page.tsx          # Homepage (ISR)
+│   ├── api/github/activity/  # Public GitHub activity for the heatmap (cached)
+│   ├── layout.tsx            # Root layout (Geist fonts, theme script, metadata, analytics)
+│   └── page.tsx              # Homepage (ISR) -> BentoPage
 ├── components/
-│   ├── sections/         # Chapters: Hero, About, Services, Works, Experience, Stack, Building, FAQ, Contact
-│   ├── three/            # WebGL scene: CyberCore, Ambient particles, loader
-│   ├── layout/           # Navbar
-│   └── ui/               # Shared UI (Chapter, Words, Tilt, Marquee, sound bridge)
+│   ├── bento/                # Grid cards: Hero, Stats, Products, Projects, Stack, Activity, Contact + SpotlightCard
+│   ├── three/                # MiniCore (hero 3D object) + loader
+│   └── ui/                   # DetailDrawer, CommandPalette, Toast, Marquee, sound bridge
+├── data/
+│   └── portfolio.ts          # Bio, products, case studies, stack (strongly typed)
 ├── lib/
-│   ├── projects.ts       # Fetches projects from GitHub
-│   ├── site.ts           # Contact details (empty values are hidden)
-│   ├── scenePresets.ts   # 3D pose per chapter
-│   └── useStoryScroll.ts # GSAP pin/scrub helpers
+│   ├── projects.ts           # Fetches projects from GitHub
+│   ├── site.ts               # Contact details (empty values are hidden)
+│   └── theme.ts              # Theme store
 └── .github/
-    ├── dependabot.yml    # Weekly dependency updates
-    └── workflows/        # CI and lock file automation
+    ├── dependabot.yml        # Weekly dependency updates
+    └── workflows/            # CI and lock file automation
 ```
 
-Content (hero, about, experience, …) lives directly in `components/sections/*`; contact details are in `lib/site.ts`.
+Edit your products, case studies and stack in `data/portfolio.ts`, and contact details in `lib/site.ts`.
 
 ---
 
