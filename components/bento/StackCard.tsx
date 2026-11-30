@@ -1,31 +1,28 @@
-import Marquee from "@/components/ui/Marquee";
-import { stack } from "@/data/portfolio";
+import { stackGroups } from "@/data/about";
 import SpotlightCard from "./SpotlightCard";
 
+// Core tech stack: categorized badge rows (rendered inside the About section grid).
 export default function StackCard() {
-  const half = Math.ceil(stack.length / 2);
-  const rows = [stack.slice(0, half), stack.slice(half)];
-
   return (
-    <SpotlightCard as="section" aria-labelledby="stack-title" className="flex flex-col gap-5 overflow-hidden py-6 md:col-span-6">
-      <div className="px-6">
-        <h2 id="stack-title" className="text-lg font-semibold">
-          Stack
-        </h2>
+    <SpotlightCard as="section" aria-labelledby="stack-title" className="flex flex-col gap-5 p-6 sm:p-8 lg:col-span-6">
+      <div>
+        <h3 id="stack-title" className="text-lg font-semibold">
+          Core tech stack
+        </h3>
         <p className="mt-1 text-sm text-muted">What I build with every day.</p>
       </div>
-      <div className="space-y-2.5">
-        {rows.map((row, i) => (
-          <Marquee key={i} reverse={i === 1} duration={i === 0 ? 38 : 44}>
-            {row.map((t) => (
-              <span key={t.name} className="inline-flex items-center gap-2.5 whitespace-nowrap rounded-xl border border-line bg-surface-2 px-3.5 py-2 text-sm">
-                <span className="flex h-6 min-w-6 items-center justify-center rounded-md px-1 font-mono text-[10px] font-semibold" style={{ background: `${t.color}22`, color: t.color }} aria-hidden="true">
-                  {t.icon}
-                </span>
-                {t.name}
-              </span>
-            ))}
-          </Marquee>
+      <div className="space-y-4">
+        {stackGroups.map((g) => (
+          <div key={g.label}>
+            <p className="font-mono text-[11px] uppercase tracking-wider text-muted">{g.label}</p>
+            <ul className="mt-2 flex flex-wrap gap-2" aria-label={g.label}>
+              {g.items.map((t) => (
+                <li key={t} className="rounded-lg border border-line bg-surface-2 px-3 py-1.5 text-sm">
+                  {t}
+                </li>
+              ))}
+            </ul>
+          </div>
         ))}
       </div>
     </SpotlightCard>

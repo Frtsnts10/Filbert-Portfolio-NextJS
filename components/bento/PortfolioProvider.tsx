@@ -1,21 +1,13 @@
 "use client";
 
 import { createContext, ReactNode, useCallback, useContext, useEffect, useMemo, useRef, useState } from "react";
-import { bio, caseStudies, CaseStudy, Product, products } from "@/data/portfolio";
-import type { Project } from "@/lib/projects";
+import { bio } from "@/data/portfolio";
+import { projects, type Project } from "@/data/projects";
 import { themeStore, useTheme } from "@/lib/theme";
 import { uiSound } from "@/lib/uiSound";
 
-export type DrawerTarget = { kind: "project"; name: string } | { kind: "product"; id: string };
-
 interface PortfolioContextValue {
   projects: Project[];
-  products: Product[];
-  caseStudies: Record<string, CaseStudy>;
-  drawer: DrawerTarget | null;
-  openProject: (name: string) => void;
-  openProduct: (id: string) => void;
-  closeDrawer: () => void;
   paletteOpen: boolean;
   openPalette: () => void;
   closePalette: () => void;
@@ -34,11 +26,9 @@ export function usePortfolio(): PortfolioContextValue {
   return v;
 }
 
-// Shared UI state for the whole bento page: which drawer is open, the command palette,
-// toast messages, and the global actions (copy email, theme, sound) both the page and the
-// palette trigger.
-export default function PortfolioProvider({ projects, children }: { projects: Project[]; children: ReactNode }) {
-  const [drawer, setDrawer] = useState<DrawerTarget | null>(null);
+// Shared UI state for every page: the command palette, toast messages, and the global actions
+// (copy email, theme, sound) both the pages and the palette trigger.
+export default function PortfolioProvider({ children }: { children: ReactNode }) {
   const [paletteOpen, setPaletteOpen] = useState(false);
   const [toast, setToast] = useState<string | null>(null);
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -67,18 +57,6 @@ export default function PortfolioProvider({ projects, children }: { projects: Pr
   const value = useMemo<PortfolioContextValue>(
     () => ({
       projects,
-      products,
-      caseStudies,
-      drawer,
-      openProject: (name) => {
-        setPaletteOpen(false);
-        setDrawer({ kind: "project", name });
-      },
-      openProduct: (id) => {
-        setPaletteOpen(false);
-        setDrawer({ kind: "product", id });
-      },
-      closeDrawer: () => setDrawer(null),
       paletteOpen,
       openPalette: () => setPaletteOpen(true),
       closePalette: () => setPaletteOpen(false),
@@ -92,7 +70,7 @@ export default function PortfolioProvider({ projects, children }: { projects: Pr
       notify,
       toast,
     }),
-    [projects, drawer, paletteOpen, copyEmail, theme, notify, toast]
+    [paletteOpen, copyEmail, theme, notify, toast]
   );
 
   // Cmd/Ctrl+K opens the palette from anywhere.

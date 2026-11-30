@@ -5,13 +5,13 @@ import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { Moon, Search, Sun } from "lucide-react";
 import { bio } from "@/data/portfolio";
+import { SITE } from "@/lib/site";
 import { useTheme } from "@/lib/theme";
 import { usePortfolio } from "./PortfolioProvider";
 
 const LINKS = [
-  { href: "/projects", label: "Projects" },
-  { href: "/#products", label: "Products" },
-  { href: "/about", label: "About" },
+  { href: "/#projects", label: "Projects" },
+  { href: "/#about", label: "About" },
 ];
 
 export default function Header() {
@@ -43,6 +43,14 @@ export default function Header() {
               {l.label}
             </Link>
           ))}
+          <a
+            href={SITE.akarcode}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="rounded-lg px-3 py-1.5 text-sm text-muted/80 transition-colors hover:bg-surface hover:text-fg"
+          >
+            Akarcode Studio ↗
+          </a>
         </nav>
 
         <div className="flex items-center gap-2">
