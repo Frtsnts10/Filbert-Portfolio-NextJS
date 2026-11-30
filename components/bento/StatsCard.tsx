@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { MapPin } from "lucide-react";
-import { bio, products } from "@/data/portfolio";
+import { bio } from "@/data/portfolio";
 import { usePortfolio } from "./PortfolioProvider";
 import SpotlightCard from "./SpotlightCard";
 
@@ -23,12 +23,11 @@ function useClock(timeZone: string) {
 export default function StatsCard() {
   const { projects } = usePortfolio();
   const clock = useClock(bio.timezone);
-  const live = products.filter((p) => !p.sample).length;
 
-  // Every number comes from real data: GitHub repos and products that are actually for sale.
+  // Every number comes from real data: the curated flagship projects.
   const metrics = [
-    { label: "Projects shipped", value: projects.length ? String(projects.length) : "—" },
-    { label: "Digital products", value: live > 0 ? String(live) : "Soon" },
+    { label: "Flagship projects", value: String(projects.length) },
+    { label: "Primary focus", value: "Web & Mobile" },
     { label: "Stack focus", value: "Next.js · Flutter" },
   ];
 

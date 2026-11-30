@@ -1,6 +1,5 @@
 "use client";
 
-import Link from "next/link";
 import { ArrowRight, Copy } from "lucide-react";
 import { FaGithub, FaInstagram, FaLinkedin, FaWhatsapp } from "react-icons/fa";
 import { FaThreads } from "react-icons/fa6";
@@ -35,7 +34,7 @@ export default function HeroCard() {
   const links = socials();
 
   return (
-    <SpotlightCard as="section" id="about" aria-labelledby="hero-title" className="overflow-hidden p-6 sm:p-8 md:col-span-6 lg:col-span-8">
+    <SpotlightCard as="section" aria-labelledby="hero-title" className="overflow-hidden p-6 sm:p-8 md:col-span-6 lg:col-span-8">
       {/* Soft glow, and the small 3D core on capable devices */}
       <div
         aria-hidden="true"
@@ -69,16 +68,16 @@ export default function HeroCard() {
             <span className="sr-only">(copies my email address)</span>
           </button>
           <a
-            href="#products"
+            href="#projects"
             className="inline-flex h-11 items-center gap-2 rounded-xl border border-line bg-surface-2 px-5 text-sm font-medium transition-colors hover:border-line-hover"
           >
-            Browse Products <ArrowRight size={15} aria-hidden="true" />
+            View Projects <ArrowRight size={15} aria-hidden="true" />
           </a>
         </div>
 
-        <Link href="/about" className="mt-6 inline-flex items-center gap-1.5 text-sm text-muted transition-colors hover:text-fg">
+        <a href="#about" className="mt-6 inline-flex items-center gap-1.5 text-sm text-muted transition-colors hover:text-fg">
           More about me, my studies and work <ArrowRight size={14} aria-hidden="true" />
-        </Link>
+        </a>
 
         <ul className="mt-5 flex flex-wrap gap-2" aria-label="Social links">
           {links.map((s) => (

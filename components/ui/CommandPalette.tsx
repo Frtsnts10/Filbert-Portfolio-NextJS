@@ -3,23 +3,22 @@
 import { useRouter } from "next/navigation";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { usePortfolio } from "@/components/bento/PortfolioProvider";
-import { projectTitle } from "@/lib/format";
 import { SITE } from "@/lib/site";
 import { useTheme } from "@/lib/theme";
 
 interface Item {
   id: string;
-  group: "Navigate" | "Projects" | "Products" | "Actions";
+  group: "Navigate" | "Projects" | "Actions";
   label: string;
   hint?: string;
   run: () => void;
 }
 
-const GROUPS: Item["group"][] = ["Navigate", "Projects", "Products", "Actions"];
+const GROUPS: Item["group"][] = ["Navigate", "Projects", "Actions"];
 const LIST_ID = "palette-list";
 
 export default function CommandPalette() {
-  const { paletteOpen, closePalette, projects, products, openProject, openProduct, copyEmail, toggleTheme, toggleSound } = usePortfolio();
+  const { paletteOpen, closePalette, projects, copyEmail, toggleTheme, toggleSound } = usePortfolio();
   const theme = useTheme();
   const router = useRouter();
   const [query, setQuery] = useState("");
@@ -48,19 +47,17 @@ export default function CommandPalette() {
     };
     return [
       { id: "nav-projects", group: "Navigate", label: "Go to Projects", run: go("projects") },
-      { id: "nav-products", group: "Navigate", label: "Go to Products", run: go("products") },
-      { id: "nav-all-projects", group: "Navigate", label: "Browse all projects", run: () => { closePalette(); router.push("/projects"); } },
-      { id: "nav-about", group: "Navigate", label: "Go to About page", run: () => { closePalette(); router.push("/about"); } },
+     { id: "nav-about", group: "Navigate", label: "Go to About", run: go("about") },
       { id: "nav-contact", group: "Navigate", label: "Go to Contact", run: go("contact") },
-      ...projects.map<Item>((p) => ({ id: `project-${p.name}`, group: "Projects", label: projectTitle(p.name), hint: p.language ?? undefined, run: () => openProject(p.name) })),
-      ...products.map<Item>((p) => ({ id: `product-${p.id}`, group: "Products", label: p.title, hint: p.sample ? "Sample" : p.price, run: () => openProduct(p.id) })),
+      ...projects.map<Item>((p) => ({ id: `project-${p.slug}`, group: "Projects", label: p.title, hint: p.category, run: () => { closePalette(); router.push(`/projects/${p.slug}`); } })),
       { id: "act-email", group: "Actions", label: "Copy email address", hint: SITE.email, run: act(copyEmail) },
       { id: "act-theme", group: "Actions", label: theme === "dark" ? "Switch to light theme" : "Switch to dark theme", run: act(toggleTheme) },
       { id: "act-sound", group: "Actions", label: "Toggle UI sounds", run: act(toggleSound) },
+      { id: "act-akarcode", group: "Actions", label: "Visit Akarcode Studio ↗", hint: "Products & services", run: open(SITE.akarcode) },
       { id: "act-github", group: "Actions", label: "Open GitHub", hint: SITE.github.handle, run: open(SITE.github.url) },
       ...(SITE.linkedin.url ? [{ id: "act-linkedin", group: "Actions" as const, label: "Open LinkedIn", run: open(SITE.linkedin.url) }] : []),
     ];
-  }, [projects, products, theme, router, closePalette, openProject, openProduct, copyEmail, toggleTheme, toggleSound]);
+  }, [projects, theme, router, closePalette, copyEmail, toggleTheme, toggleSound]);
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -122,8 +119,8 @@ export default function CommandPalette() {
           aria-expanded="true"
           aria-controls={LIST_ID}
           aria-activedescendant={filtered[active] ? `palette-${filtered[active].id}` : undefined}
-          aria-label="Search projects, products and actions"
-          placeholder="Search projects, products, actions…"
+          aria-label="Search projects and actions"
+          placeholder="Search projects, actions…"
           className="h-14 w-full border-b border-line bg-transparent px-5 text-base outline-none placeholder:text-muted"
         />
         <ul ref={list} id={LIST_ID} role="listbox" aria-label="Results" className="max-h-[50vh] overflow-y-auto p-2">

@@ -10,6 +10,8 @@ export const SITE = {
   // Digits only, with country code, e.g. "6281234567890". Leave empty to hide the button.
   whatsapp: "",
   resume: "/assets/Resume.pdf",
+  // Commercial storefront (products and services). This site is the personal tech portfolio.
+  akarcode: "https://akarcodestudio.vercel.app",
 } as const;
 
 export const whatsappUrl = (message = "Hi Filbert, I'd like to talk about a project.") =>

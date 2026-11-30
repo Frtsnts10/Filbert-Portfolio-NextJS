@@ -38,12 +38,12 @@ export default function ActivityCard() {
   const lead = days.length ? new Date(`${days[0].date}T00:00:00Z`).getUTCDay() : 0;
 
   return (
-    <SpotlightCard as="section" aria-labelledby="activity-title" className="flex flex-col gap-4 p-6 sm:p-8 md:col-span-6">
+    <SpotlightCard as="section" aria-labelledby="activity-title" className="flex flex-col gap-4 p-6 sm:p-8 lg:col-span-6">
       <div className="flex items-start justify-between gap-4">
         <div>
-          <h2 id="activity-title" className="text-lg font-semibold">
+          <h3 id="activity-title" className="text-lg font-semibold">
             Activity
-          </h2>
+          </h3>
           <p className="mt-1 text-sm text-muted">Public GitHub activity, last ~90 days.</p>
         </div>
         {state.status === "ready" && <p className="font-mono text-xs text-muted">{state.total} events</p>}

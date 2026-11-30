@@ -1,23 +1,20 @@
-import type { Project } from "@/lib/projects";
-import ActivityCard from "./ActivityCard";
+import AkarcodeBridgeCard from "./AkarcodeBridgeCard";
+import AboutSection from "./AboutSection";
 import ContactCard from "./ContactCard";
 import HeroCard from "./HeroCard";
 import PageShell from "./PageShell";
-import ProductsSection from "./ProductsSection";
 import ProjectsSection from "./ProjectsSection";
-import StackCard from "./StackCard";
 import StatsCard from "./StatsCard";
 
-export default function BentoPage({ projects }: { projects: Project[] }) {
+export default function BentoPage() {
   return (
-    <PageShell projects={projects}>
+    <PageShell>
       <div className="grid grid-cols-1 gap-4 md:grid-cols-6 lg:grid-cols-12">
         <HeroCard />
         <StatsCard />
-        <ProductsSection />
         <ProjectsSection />
-        <StackCard />
-        <ActivityCard />
+        <AboutSection />
+        <AkarcodeBridgeCard />
         <ContactCard />
       </div>
     </PageShell>
