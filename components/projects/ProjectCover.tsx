@@ -28,7 +28,7 @@ export default function ProjectCover({
       ) : (
         // Plain <img>: a missing file must fall back gracefully instead of failing the optimizer.
         // eslint-disable-next-line @next/next/no-img-element
-        <img src={src} alt={`${title} cover`} loading="lazy" onError={() => setFailed(true)} className="absolute inset-0 h-full w-full object-cover object-top" />
+        <img src={src} alt="" loading="lazy" onError={() => setFailed(true)} className="absolute inset-0 h-full w-full object-cover object-top" />
       )}
     </div>
   );
