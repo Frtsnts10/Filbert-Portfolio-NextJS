@@ -88,7 +88,7 @@ export default function Hero({ data }: { data?: any }) {
   const scrollToSection = useCallback((id: string) => {
     const target = document.getElementById(id);
     if (!target) return;
-    const targetY = target.getBoundingClientRect().top + window.scrollY;
+    const targetY = target.getBoundingClientRect().top + window.scrollY - 80;
     const startY = window.scrollY;
     animate(startY, targetY, {
       duration: 0.9,
@@ -185,7 +185,7 @@ export default function Hero({ data }: { data?: any }) {
 
                   <div className="mb-4 pl-1 sm:pl-2">
                     <h1
-                      className="font-bold leading-none text-5xl sm:text-7xl md:text-8xl"
+                      className="font-bold leading-none text-4xl sm:text-7xl md:text-8xl"
                       style={{
                         fontFamily: "var(--font-display)",
                         background:
@@ -235,7 +235,7 @@ export default function Hero({ data }: { data?: any }) {
                   </p>
 
                   {/* CTA Buttons */}
-                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 mt-4 w-full">
+                  <div className="grid grid-cols-1 xs:grid-cols-2 sm:grid-cols-3 gap-3 mt-4 w-full">
                     <motion.button
                       whileHover={{ scale: 1.04 }}
                       whileTap={{ scale: 0.96 }}

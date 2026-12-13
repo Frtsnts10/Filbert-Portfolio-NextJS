@@ -90,7 +90,7 @@ export default function Languages({ data }: { data?: any }) {
   return (
     <section
       id="languages"
-      className="relative min-h-screen flex flex-col items-center justify-center px-6 py-20 sm:px-8 sm:py-32 overflow-hidden"
+      className="relative min-h-screen flex flex-col items-center justify-center px-6 py-20 sm:px-8 sm:py-32 overflow-hidden scroll-mt-20"
     >
       {/* Ambient glow */}
       <div

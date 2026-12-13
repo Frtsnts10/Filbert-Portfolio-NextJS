@@ -20,7 +20,8 @@ export default function Navbar() {
   const scrollToSection = useCallback((id: string) => {
     const target = document.getElementById(id);
     if (!target) return;
-    const targetY = target.getBoundingClientRect().top + window.scrollY;
+    // Offset by 80px to clear the sticky navbar
+    const targetY = target.getBoundingClientRect().top + window.scrollY - 80;
     const startY = window.scrollY;
     animate(startY, targetY, {
       duration: 0.9,

@@ -19,13 +19,13 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://f-root.dev"), // Replace with your actual domain
+  metadataBase: new URL("https://f-root.is-a.dev"),
   title: {
     default: "F-Root | Full-Stack Developer",
     template: "%s | F-Root",
   },
   description:
-    "Portfolio of F-Root — Front-End Developer & Software Engineer based in Jakarta, Indonesia. Specializing in Next.js, React, and modern web technologies.",
+    "Portfolio of Filbert — Full-Stack Web & Mobile Developer based in Jakarta, Indonesia. Building reliable web apps, Flutter mobile experiences, and practical automation.",
   keywords: [
     "F-Root", 
     "Portfolio", 
@@ -41,8 +41,8 @@ export const metadata: Metadata = {
   creator: "F-Root",
   openGraph: {
     title: "F-Root | Full-Stack Developer",
-    description: "Front-End Developer & Software Engineer based in Jakarta, Indonesia.",
-    url: "https://f-root.dev", // Replace with your actual domain
+    description: "Full-Stack Web & Mobile Developer based in Jakarta, Indonesia.",
+    url: "https://f-root.is-a.dev",
     siteName: "F-Root Portfolio",
     locale: "en_US",
     type: "website",
@@ -50,7 +50,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "F-Root | Full-Stack Developer",
-    description: "Front-End Developer & Software Engineer based in Jakarta, Indonesia.",
+    description: "Full-Stack Web & Mobile Developer based in Jakarta, Indonesia.",
   },
   robots: {
     index: true,

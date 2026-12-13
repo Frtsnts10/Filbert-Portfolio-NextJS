@@ -22,8 +22,6 @@ interface ProgressProject {
   issueCount: number;
 }
 
-const GITHUB_USERNAME = "Frtsnts10";
-
 const LANG_COLORS: Record<string, string> = {
   TypeScript: "#3178c6",
   JavaScript: "#f1e05a",
@@ -70,58 +68,16 @@ function ProjectsProgressContent() {
   const [hasMounted, setHasMounted] = useState(false);
 
   useEffect(() => {
-     
     setHasMounted(true);
     let cancelled = false;
 
     const fetch_ = async () => {
       try {
         setLoading(true);
-        const reposRes = await fetch(
-          `https://api.github.com/users/${GITHUB_USERNAME}/repos?per_page=50&sort=pushed&direction=desc`,
-          {
-            headers: {
-              Accept: "application/vnd.github.v3+json",
-              "User-Agent": "portfolio-app",
-            },
-            cache: "no-store",
-          }
-        );
-        if (!reposRes.ok) throw new Error(`${reposRes.status}`);
-        const repos: GithubRepo[] = await reposRes.json();
-
-        const ninetyAgo = new Date();
-        ninetyAgo.setDate(ninetyAgo.getDate() - 90);
-        const recent = repos.filter(
-          (r) => r.pushed_at && new Date(r.pushed_at) > ninetyAgo && r.open_issues_count > 0
-        );
-
-        const result: ProgressProject[] = [];
-        for (const repo of recent.slice(0, 6)) {
-          if (cancelled) break;
-          try {
-            const [prsRes, issuesRes] = await Promise.all([
-              fetch(
-                `https://api.github.com/repos/${GITHUB_USERNAME}/${encodeURIComponent(repo.name)}/pulls?state=open`,
-                { headers: { Accept: "application/vnd.github.v3+json", "User-Agent": "portfolio-app" } }
-              ),
-              fetch(
-                `https://api.github.com/repos/${GITHUB_USERNAME}/${encodeURIComponent(repo.name)}/issues?state=open`,
-                { headers: { Accept: "application/vnd.github.v3+json", "User-Agent": "portfolio-app" } }
-              ),
-            ]);
-            const prs = await prsRes.json();
-            const issues = await issuesRes.json();
-            const prCount = Array.isArray(prs) ? prs.length : 0;
-            const issueCount = Array.isArray(issues)
-               
-              ? issues.filter((i: any) => !i.pull_request).length
-              : 0;
-            if (prCount > 0 || issueCount > 0) result.push({ repo, prCount, issueCount });
-          } catch { /* skip */ }
-        }
-
-        if (!cancelled) setProjects(result.slice(0, 4));
+        const res = await fetch("/api/github/progress");
+        if (!res.ok) throw new Error(`${res.status}`);
+        const data: ProgressProject[] = await res.json();
+        if (!cancelled) setProjects(Array.isArray(data) ? data : []);
       } catch {
         if (!cancelled) setError("Unable to reach GitHub API");
       } finally {
@@ -240,7 +196,7 @@ function ProjectsProgressContent() {
                       className="text-xs flex-1 truncate"
                       style={{ fontFamily: "var(--font-mono)", color: "var(--text-muted)" }}
                     >
-                      {GITHUB_USERNAME}/{proj.repo.name}
+                      Frtsnts10/{proj.repo.name}
                     </span>
                     {proj.repo.language && (
                       <div className="flex items-center gap-1.5">
@@ -343,7 +299,7 @@ export default function ProjectsProgress() {
   return (
     <section
       id="progress"
-      className="relative min-h-screen flex flex-col items-center justify-center px-6 py-20 sm:px-8 sm:py-32 overflow-hidden"
+      className="relative min-h-screen flex flex-col items-center justify-center px-6 py-20 sm:px-8 sm:py-32 overflow-hidden scroll-mt-20"
     >
       {/* Ambient glow */}
       <div

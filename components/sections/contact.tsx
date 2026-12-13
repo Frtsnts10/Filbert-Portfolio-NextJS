@@ -64,7 +64,7 @@ export default function Contact({ data }: { data?: any }) {
     <>
       <section
         id="contact"
-        className="relative min-h-screen flex flex-col items-center justify-center px-6 py-20 sm:px-8 sm:py-32 overflow-hidden"
+        className="relative min-h-screen flex flex-col items-center justify-center px-6 py-20 sm:px-8 sm:py-32 overflow-hidden scroll-mt-20"
       >
         {/* Ambient glow */}
         <div
