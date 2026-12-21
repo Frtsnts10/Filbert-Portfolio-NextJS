@@ -40,7 +40,7 @@ const WIRE = /* glsl */ `
   void main(){ gl_FragColor = vec4(uB*1.3, 0.85*uOpacity); }`;
 
 function buildShards(detail: number) {
-  const base = new THREE.IcosahedronGeometry(1.9, detail).toNonIndexed();
+  const base = new THREE.IcosahedronGeometry(1.9, detail);
   const pos = base.getAttribute("position");
   const n = pos.count;
   const dir = new Float32Array(n * 3);
