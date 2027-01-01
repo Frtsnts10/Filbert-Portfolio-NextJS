@@ -16,23 +16,23 @@ export default function BentoPage() {
         {/* HeroCard eager — it's above the fold */}
         <HeroCard />
 
-        <FadeInSection delay={0.05}>
+        <FadeInSection delay={0.05} className="md:col-span-6 lg:col-span-4 [&>section]:h-full">
           <StatsCard />
         </FadeInSection>
 
-        <FadeInSection delay={0.1}>
+        <FadeInSection delay={0.1} className="grid grid-cols-1 gap-4 md:col-span-6 md:grid-cols-6 lg:col-span-12 lg:grid-cols-12">
           <ProjectsSection />
         </FadeInSection>
 
-        <FadeInSection delay={0.15}>
+        <FadeInSection delay={0.15} className="md:col-span-6 lg:col-span-12">
           <AboutSection />
         </FadeInSection>
 
-        <FadeInSection delay={0.2}>
+        <FadeInSection delay={0.2} className="md:col-span-6 lg:col-span-12">
           <AkarcodeBridgeCard />
         </FadeInSection>
 
-        <FadeInSection delay={0.25}>
+        <FadeInSection delay={0.25} className="md:col-span-6 lg:col-span-12">
           <ContactCard />
         </FadeInSection>
       </div>
