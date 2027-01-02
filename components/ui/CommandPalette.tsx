@@ -46,8 +46,8 @@ export default function CommandPalette() {
       fn();
     };
     return [
+      { id: "nav-about", group: "Navigate", label: "Go to About", run: go("about") },
       { id: "nav-projects", group: "Navigate", label: "Go to Projects", run: go("projects") },
-     { id: "nav-about", group: "Navigate", label: "Go to About", run: go("about") },
       { id: "nav-contact", group: "Navigate", label: "Go to Contact", run: go("contact") },
       ...projects.map<Item>((p) => ({ id: `project-${p.slug}`, group: "Projects", label: p.title, hint: p.category, run: () => { closePalette(); router.push(`/projects/${p.slug}`); } })),
       { id: "act-email", group: "Actions", label: "Copy email address", hint: SITE.email, run: act(copyEmail) },

@@ -10,8 +10,8 @@ import { useTheme } from "@/lib/theme";
 import { usePortfolio } from "./PortfolioProvider";
 
 const LINKS = [
-  { href: "/#projects", label: "Projects" },
   { href: "/#about", label: "About" },
+  { href: "/#projects", label: "Projects" },
 ];
 
 export default function Header() {

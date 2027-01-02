@@ -20,12 +20,12 @@ export default function BentoPage() {
           <StatsCard />
         </FadeInSection>
 
-        <FadeInSection delay={0.1} className="grid grid-cols-1 gap-4 md:col-span-6 md:grid-cols-6 lg:col-span-12 lg:grid-cols-12">
-          <ProjectsSection />
+        <FadeInSection delay={0.1} className="md:col-span-6 lg:col-span-12">
+          <AboutSection />
         </FadeInSection>
 
-        <FadeInSection delay={0.15} className="md:col-span-6 lg:col-span-12">
-          <AboutSection />
+        <FadeInSection delay={0.15} className="grid grid-cols-1 gap-4 md:col-span-6 md:grid-cols-6 lg:col-span-12 lg:grid-cols-12">
+          <ProjectsSection />
         </FadeInSection>
 
         <FadeInSection delay={0.2} className="md:col-span-6 lg:col-span-12">
