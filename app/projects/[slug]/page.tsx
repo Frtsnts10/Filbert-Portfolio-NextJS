@@ -1,10 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft, ArrowRight, ArrowUpRight, Check, ExternalLink } from "lucide-react";
-import { FaGithub } from "react-icons/fa";
+import { ArrowLeft, ArrowRight, ArrowUpRight, Check } from "lucide-react";
 import PageShell from "@/components/bento/PageShell";
-import SpotlightCard from "@/components/bento/SpotlightCard";
+import { Badge, Breadcrumb, Card, Icon, LinkButton } from "velune-ui";
 import ProjectGallery from "@/components/projects/ProjectGallery";
 import { getProject, projects } from "@/data/projects";
 
@@ -34,7 +33,7 @@ const LABEL = "font-mono text-[11px] uppercase tracking-wider text-muted";
 function ProjectNavCard({ project, direction }: { project: (typeof projects)[number]; direction: "prev" | "next" }) {
   const prev = direction === "prev";
   return (
-    <SpotlightCard as="div" className="group relative p-5 sm:p-6">
+    <Card className="group relative">
       <p className={`${LABEL} flex items-center gap-1.5 ${prev ? "" : "justify-end"}`}>
         {prev && <ArrowLeft size={13} aria-hidden="true" />}
         {prev ? "Previous project" : "Next project"}
@@ -44,7 +43,7 @@ function ProjectNavCard({ project, direction }: { project: (typeof projects)[num
         {project.title}
       </Link>
       <p className={`mt-1 line-clamp-1 text-sm text-muted ${prev ? "" : "text-right"}`}>{project.tagline}</p>
-    </SpotlightCard>
+    </Card>
   );
 }
 
@@ -58,14 +57,10 @@ export default async function ProjectPage({ params }: { params: Promise<Params> 
   const prev = projects[(index - 1 + projects.length) % projects.length];
   const next = projects[(index + 1) % projects.length];
 
-  const actionBase = "inline-flex h-12 items-center gap-2 rounded-xl px-6 font-medium transition-transform";
-
   return (
     <PageShell>
       <article className="mx-auto max-w-5xl space-y-8">
-        <Link href="/" className="inline-flex items-center gap-1.5 text-sm text-muted transition-colors hover:text-fg">
-          <ArrowLeft size={14} aria-hidden="true" /> Back
-        </Link>
+        <Breadcrumb items={[{ label: "Home", href: "/" }, { label: "Projects", href: "/#projects" }, { label: project.title }]} />
 
         <header className="space-y-5">
           <div>
@@ -89,8 +84,10 @@ export default async function ProjectPage({ params }: { params: Promise<Params> 
 
           <ul className="flex flex-wrap gap-2" aria-label="Tech stack">
             {project.techStack.map((t) => (
-              <li key={t} className="rounded-md border border-line bg-surface-2 px-2.5 py-1 font-mono text-xs">
-                {t}
+              <li key={t}>
+                <Badge variant="outline" mono>
+                  {t}
+                </Badge>
               </li>
             ))}
           </ul>
@@ -98,14 +95,14 @@ export default async function ProjectPage({ params }: { params: Promise<Params> 
           {(project.liveUrl || project.githubUrl) && (
             <div className="flex flex-wrap gap-3">
               {project.liveUrl && (
-                <a href={project.liveUrl} target="_blank" rel="noopener noreferrer" className={`${actionBase} bg-accent-solid text-accent-fg hover:scale-[1.03] active:scale-95`}>
-                  <ExternalLink size={16} aria-hidden="true" /> Live Demo ↗
-                </a>
+                <LinkButton href={project.liveUrl} target="_blank" rel="noopener noreferrer" variant="primary" size="lg" rightIcon={<Icon name="external" size={16} />}>
+                  Live Demo
+                </LinkButton>
               )}
               {project.githubUrl && (
-                <a href={project.githubUrl} target="_blank" rel="noopener noreferrer" className={`${actionBase} border border-line bg-surface-2 hover:border-line-hover`}>
-                  <FaGithub size={16} aria-hidden="true" /> GitHub Repo ↗
-                </a>
+                <LinkButton href={project.githubUrl} target="_blank" rel="noopener noreferrer" variant="glass" size="lg" leftIcon={<Icon name="github" size={16} />}>
+                  GitHub Repo
+                </LinkButton>
               )}
             </div>
           )}
@@ -114,21 +111,21 @@ export default async function ProjectPage({ params }: { params: Promise<Params> 
         <ProjectGallery project={project} />
 
         <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
-          <SpotlightCard as="section" aria-labelledby="overview" className="p-6 sm:p-8 md:col-span-2">
+          <Card role="region" aria-labelledby="overview" size="lg" className="md:col-span-2">
             <h2 id="overview" className={LABEL}>Overview</h2>
             <p className="mt-3 text-[15px] leading-relaxed">{project.overview}</p>
-          </SpotlightCard>
+          </Card>
 
-          <SpotlightCard as="section" aria-labelledby="problem" className="p-6 sm:p-8">
+          <Card role="region" aria-labelledby="problem" size="lg">
             <h2 id="problem" className={LABEL}>Problem</h2>
             <p className="mt-3 text-[15px] leading-relaxed text-muted">{project.problem}</p>
-          </SpotlightCard>
-          <SpotlightCard as="section" aria-labelledby="solution" className="p-6 sm:p-8">
+          </Card>
+          <Card role="region" aria-labelledby="solution" size="lg">
             <h2 id="solution" className={LABEL}>Solution</h2>
             <p className="mt-3 text-[15px] leading-relaxed">{project.solution}</p>
-          </SpotlightCard>
+          </Card>
 
-          <SpotlightCard as="section" aria-labelledby="features" className="p-6 sm:p-8">
+          <Card role="region" aria-labelledby="features" size="lg">
             <h2 id="features" className={LABEL}>Key features</h2>
             <ul className="mt-3 space-y-2.5">
               {project.features.map((f) => (
@@ -138,8 +135,8 @@ export default async function ProjectPage({ params }: { params: Promise<Params> 
                 </li>
               ))}
             </ul>
-          </SpotlightCard>
-          <SpotlightCard as="section" aria-labelledby="highlights" className="p-6 sm:p-8">
+          </Card>
+          <Card role="region" aria-labelledby="highlights" size="lg">
             <h2 id="highlights" className={LABEL}>Architecture &amp; technical highlights</h2>
             <ul className="mt-3 space-y-2.5">
               {project.highlights.map((h) => (
@@ -149,7 +146,7 @@ export default async function ProjectPage({ params }: { params: Promise<Params> 
                 </li>
               ))}
             </ul>
-          </SpotlightCard>
+          </Card>
         </div>
 
         <nav aria-label="More projects" className="grid grid-cols-1 gap-4 sm:grid-cols-2">

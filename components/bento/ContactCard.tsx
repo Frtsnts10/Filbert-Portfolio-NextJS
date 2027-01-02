@@ -1,11 +1,10 @@
 "use client";
 
-import { Check, Copy } from "lucide-react";
 import { useState } from "react";
 import { FaGithub, FaLinkedin, FaWhatsapp } from "react-icons/fa";
 import { bio } from "@/data/portfolio";
 import { SITE, whatsappUrl } from "@/lib/site";
-import SpotlightCard from "./SpotlightCard";
+import { Button, Card, Icon, IconLinkButton } from "velune-ui";
 import { usePortfolio } from "./PortfolioProvider";
 
 export default function ContactCard() {
@@ -26,7 +25,7 @@ export default function ContactCard() {
   ].filter((l): l is NonNullable<typeof l> => l !== null);
 
   return (
-    <SpotlightCard as="section" id="contact" aria-labelledby="contact-title" className="flex flex-col gap-8 p-6 sm:p-10 md:col-span-6 lg:col-span-12 lg:flex-row lg:items-end lg:justify-between">
+    <Card role="region" id="contact" aria-labelledby="contact-title" size="lg" className="flex flex-col gap-8 md:col-span-6 lg:col-span-12 lg:flex-row lg:items-end lg:justify-between">
       <div className="max-w-xl">
         <h2 id="contact-title" className="text-3xl font-semibold sm:text-4xl">
           Have a project in mind?
@@ -36,27 +35,15 @@ export default function ContactCard() {
       </div>
 
       <div className="flex flex-wrap items-center gap-3">
-        <button
-          type="button"
-          onClick={onCopy}
-          className="inline-flex h-12 items-center gap-2 rounded-xl bg-accent-solid px-6 font-medium text-accent-fg transition-transform hover:scale-[1.03] active:scale-95"
-        >
-          {copied ? <Check size={16} aria-hidden="true" /> : <Copy size={16} aria-hidden="true" />}
+        <Button variant="primary" size="lg" onClick={onCopy} leftIcon={<Icon name={copied ? "check" : "copy"} size={16} />}>
           {copied ? "Copied" : "Copy email"}
-        </button>
+        </Button>
         {links.map((l) => (
-          <a
-            key={l.label}
-            href={l.href}
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label={l.label}
-            className="flex h-12 w-12 items-center justify-center rounded-xl border border-line bg-surface-2 text-muted transition-colors hover:border-line-hover hover:text-fg"
-          >
+          <IconLinkButton key={l.label} href={l.href} target="_blank" rel="noopener noreferrer" label={l.label} variant="glass" size="lg">
             <l.icon size={19} aria-hidden="true" />
-          </a>
+          </IconLinkButton>
         ))}
       </div>
-    </SpotlightCard>
+    </Card>
   );
 }

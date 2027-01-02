@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import type { ActivityDay } from "@/app/api/github/activity/route";
-import SpotlightCard from "./SpotlightCard";
+import { Card } from "velune-ui";
 
 type State = { status: "loading" } | { status: "error" } | { status: "ready"; days: ActivityDay[]; total: number };
 
@@ -38,7 +38,7 @@ export default function ActivityCard() {
   const lead = days.length ? new Date(`${days[0].date}T00:00:00Z`).getUTCDay() : 0;
 
   return (
-    <SpotlightCard as="section" aria-labelledby="activity-title" className="flex flex-col gap-4 p-6 sm:p-8 lg:col-span-6">
+    <Card role="region" aria-labelledby="activity-title" size="lg" className="flex flex-col gap-4 lg:col-span-6">
       <div className="flex items-start justify-between gap-4">
         <div>
           <h3 id="activity-title" className="text-lg font-semibold">
@@ -91,6 +91,6 @@ export default function ActivityCard() {
           </p>
         </>
       )}
-    </SpotlightCard>
+    </Card>
   );
 }

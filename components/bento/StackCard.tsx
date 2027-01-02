@@ -1,10 +1,10 @@
 import { stackGroups } from "@/data/about";
-import SpotlightCard from "./SpotlightCard";
+import { Badge, Card } from "velune-ui";
 
 // Core tech stack: categorized badge rows (rendered inside the About section grid).
 export default function StackCard() {
   return (
-    <SpotlightCard as="section" aria-labelledby="stack-title" className="flex flex-col gap-5 p-6 sm:p-8 lg:col-span-6">
+    <Card role="region" aria-labelledby="stack-title" size="lg" className="flex flex-col gap-5 lg:col-span-6">
       <div>
         <h3 id="stack-title" className="text-lg font-semibold">
           Core tech stack
@@ -17,14 +17,16 @@ export default function StackCard() {
             <p className="font-mono text-[11px] uppercase tracking-wider text-muted">{g.label}</p>
             <ul className="mt-2 flex flex-wrap gap-2" aria-label={g.label}>
               {g.items.map((t) => (
-                <li key={t} className="rounded-lg border border-line bg-surface-2 px-3 py-1.5 text-sm">
-                  {t}
+                <li key={t}>
+                  <Badge variant="outline" size="md">
+                    {t}
+                  </Badge>
                 </li>
               ))}
             </ul>
           </div>
         ))}
       </div>
-    </SpotlightCard>
+    </Card>
   );
 }

@@ -1,6 +1,7 @@
 "use client";
 
-import { createContext, ReactNode, useCallback, useContext, useEffect, useMemo, useRef, useState } from "react";
+import { createContext, ReactNode, useCallback, useContext, useMemo, useState } from "react";
+import { useToast } from "velune-ui";
 import { bio } from "@/data/portfolio";
 import { projects, type Project } from "@/data/projects";
 import { themeStore, useTheme } from "@/lib/theme";
@@ -15,7 +16,6 @@ interface PortfolioContextValue {
   toggleTheme: () => void;
   toggleSound: () => void;
   notify: (message: string) => void;
-  toast: string | null;
 }
 
 const Ctx = createContext<PortfolioContextValue | null>(null);
@@ -30,22 +30,10 @@ export function usePortfolio(): PortfolioContextValue {
 // (copy email, theme, sound) both the pages and the palette trigger.
 export default function PortfolioProvider({ children }: { children: ReactNode }) {
   const [paletteOpen, setPaletteOpen] = useState(false);
-  const [toast, setToast] = useState<string | null>(null);
-  const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const theme = useTheme();
+  const toast = useToast();
 
-  const notify = useCallback((message: string) => {
-    setToast(message);
-    if (timer.current) clearTimeout(timer.current);
-    timer.current = setTimeout(() => setToast(null), 2600);
-  }, []);
-
-  useEffect(
-    () => () => {
-      if (timer.current) clearTimeout(timer.current);
-    },
-    []
-  );
+  const notify = useCallback((message: string) => toast({ title: message, duration: 2600 }), [toast]);
 
   const copyEmail = useCallback(() => {
     navigator.clipboard
@@ -68,22 +56,10 @@ export default function PortfolioProvider({ children }: { children: ReactNode })
         notify(next ? "UI sounds on" : "UI sounds off");
       },
       notify,
-      toast,
     }),
-    [paletteOpen, copyEmail, theme, notify, toast]
+    [paletteOpen, copyEmail, theme, notify]
   );
 
-  // Cmd/Ctrl+K opens the palette from anywhere.
-  useEffect(() => {
-    const onKey = (e: KeyboardEvent) => {
-      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
-        e.preventDefault();
-        setPaletteOpen((o) => !o);
-      }
-    };
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
-  }, []);
 
   return <Ctx.Provider value={value}>{children}</Ctx.Provider>;
 }

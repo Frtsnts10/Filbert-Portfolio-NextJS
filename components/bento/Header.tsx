@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
-import { Moon, Search, Sun } from "lucide-react";
+import { Button, Icon, IconButton, LinkButton } from "velune-ui";
 import { bio } from "@/data/portfolio";
 import { SITE } from "@/lib/site";
 import { useTheme } from "@/lib/theme";
@@ -34,44 +34,23 @@ export default function Header() {
 
         <nav aria-label="Primary" className="hidden items-center gap-1 sm:flex">
           {LINKS.map((l) => (
-            <Link
-              key={l.href}
-              href={l.href}
-              aria-current={pathname === l.href ? "page" : undefined}
-              className={`rounded-lg px-3 py-1.5 text-sm transition-colors hover:bg-surface hover:text-fg ${pathname === l.href ? "bg-surface text-fg" : "text-muted"}`}
-            >
+            <LinkButton key={l.href} as={Link} href={l.href} variant="ghost" size="sm" aria-current={pathname === l.href ? "page" : undefined}>
               {l.label}
-            </Link>
+            </LinkButton>
           ))}
-          <a
-            href={SITE.akarcode}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="rounded-lg px-3 py-1.5 text-sm text-muted/80 transition-colors hover:bg-surface hover:text-fg"
-          >
-            Akarcode Studio ↗
-          </a>
+          <LinkButton href={SITE.akarcode} target="_blank" rel="noopener noreferrer" variant="ghost" size="sm" rightIcon={<Icon name="external" size={13} />}>
+            Akarcode Studio
+          </LinkButton>
         </nav>
 
         <div className="flex items-center gap-2">
-          <button
-            type="button"
-            onClick={openPalette}
-            aria-keyshortcuts="Control+K Meta+K"
-            className="flex h-10 items-center gap-2 rounded-lg border border-line bg-surface px-3 text-sm text-muted transition-colors hover:border-line-hover hover:text-fg"
-          >
-            <Search size={15} aria-hidden="true" />
+          <Button variant="glass" size="sm" onClick={openPalette} aria-keyshortcuts="Control+K Meta+K" leftIcon={<Icon name="search" size={15} />}>
             <span className="sr-only md:not-sr-only">Search</span>
-            <kbd className="rounded border border-line px-1.5 py-0.5 font-mono text-[11px]">{mac ? "⌘K" : "Ctrl K"}</kbd>
-          </button>
-          <button
-            type="button"
-            onClick={toggleTheme}
-            aria-label={theme === "dark" ? "Switch to light theme" : "Switch to dark theme"}
-            className="flex h-10 w-10 items-center justify-center rounded-lg border border-line bg-surface text-muted transition-colors hover:border-line-hover hover:text-fg"
-          >
-            {theme === "dark" ? <Sun size={16} aria-hidden="true" /> : <Moon size={16} aria-hidden="true" />}
-          </button>
+            <kbd className="ml-1 font-mono text-[11px]">{mac ? "⌘K" : "Ctrl K"}</kbd>
+          </Button>
+          <IconButton variant="glass" size="sm" onClick={toggleTheme} label={theme === "dark" ? "Switch to light theme" : "Switch to dark theme"}>
+            <Icon name={theme === "dark" ? "sun" : "moon"} size={16} />
+          </IconButton>
         </div>
       </div>
     </header>

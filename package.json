@@ -15,13 +15,13 @@
     "@react-three/fiber": "^9.8.2",
     "@vercel/analytics": "^2.0.1",
     "@vercel/speed-insights": "^2.0.0",
-    "framer-motion": "^14.14.0",
     "lucide-react": "^1.83.0",
     "next": "^16.2.12",
     "react": "19.3.1",
     "react-dom": "19.3.1",
     "react-icons": "^5.6.0",
-    "three": "^0.187.0"
+    "three": "^0.187.0",
+    "velune-ui": "^0.15.0"
   },
   "devDependencies": {
     "@next/bundle-analyzer": "^16.4.6",
