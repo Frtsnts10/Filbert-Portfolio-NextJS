@@ -66,7 +66,12 @@ html { scroll-padding-top: 5.5rem; }
 }
 
 body {
-  background: var(--bg);
+  /* A soft accent wash gives Velune's frosted glass something to blur. */
+  background:
+    radial-gradient(900px circle at 12% -8%, color-mix(in srgb, var(--accent) 22%, transparent), transparent 60%),
+    radial-gradient(700px circle at 92% 30%, color-mix(in srgb, var(--emerald) 10%, transparent), transparent 60%),
+    var(--bg);
+  background-attachment: fixed;
   color: var(--fg);
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
@@ -82,47 +87,6 @@ h1, h2, h3 { letter-spacing: -0.03em; }
   outline: 2px solid var(--accent);
   outline-offset: 2px;
   border-radius: 6px;
-}
-
-/* ============================================
-   SPOTLIGHT CARD — radial glow on surface and border that follows the pointer
-   ============================================ */
-.spotlight {
-  position: relative;
-  background: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: 1rem;
-  box-shadow: var(--shadow);
-  transition: border-color 0.25s ease, transform 0.25s ease;
-  --mx: 50%;
-  --my: 0%;
-}
-.spotlight::before,
-.spotlight::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  pointer-events: none;
-  opacity: 0;
-  transition: opacity 0.3s ease;
-}
-.spotlight::before {
-  background: radial-gradient(420px circle at var(--mx) var(--my), var(--spot), transparent 65%);
-}
-.spotlight::after {
-  padding: 1px;
-  background: radial-gradient(240px circle at var(--mx) var(--my), var(--spot-line), transparent 65%);
-  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-  -webkit-mask-composite: xor;
-  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
-}
-@media (hover: hover) and (prefers-reduced-motion: no-preference) {
-  .spotlight:hover { border-color: var(--line-hover); }
-  .spotlight:hover::before,
-  .spotlight:hover::after,
-  .spotlight:focus-within::before,
-  .spotlight:focus-within::after { opacity: 1; }
 }
 
 /* ============================================
@@ -151,3 +115,14 @@ h1, h2, h3 { letter-spacing: -0.03em; }
 }
 @keyframes pulse-dot { 0% { transform: scale(1); opacity: 0.6; } 100% { transform: scale(3.2); opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .pulse-dot::after { animation: none; } }
+
+/* Velune draws a glass "shard" behind every icon; at the small sizes its own breadcrumb and palette use it reads as a smudge. */
+.vl-crumbs .vl-shard,
+dialog .vl-shard,
+.vl-sitenav-open .vl-shard { display: none; }
+
+/* The floating navbar sits over busy cards, so it gets a heavier blur and a more opaque glass than the default. */
+.vl-sitenav {
+  --velune-blur: blur(28px) saturate(1.6);
+  --velune-glass: color-mix(in srgb, var(--velune-bg) 72%, transparent);
+}

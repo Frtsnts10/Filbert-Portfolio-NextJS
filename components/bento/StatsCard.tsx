@@ -1,10 +1,9 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { MapPin } from "lucide-react";
 import { bio } from "@/data/portfolio";
 import { usePortfolio } from "./PortfolioProvider";
-import SpotlightCard from "./SpotlightCard";
+import { Card, Icon } from "velune-ui";
 
 function useClock(timeZone: string) {
   const [now, setNow] = useState<Date | null>(null);
@@ -32,10 +31,10 @@ export default function StatsCard() {
   ];
 
   return (
-    <SpotlightCard as="section" aria-label="Local time and quick stats" className="flex flex-col justify-between gap-6 p-6 sm:p-8 md:col-span-6 lg:col-span-4">
+    <Card role="region" aria-label="Local time and quick stats" size="lg" className="flex flex-col justify-between gap-6 md:col-span-6 lg:col-span-4">
       <div>
         <p className="flex items-center gap-1.5 font-mono text-xs text-muted">
-          <MapPin size={13} aria-hidden="true" />
+          <Icon name="pin" size={13} touch="none" />
           {bio.location}
         </p>
         <p className="mt-3 font-mono text-4xl font-medium tabular-nums tracking-tight sm:text-5xl" aria-label="Current time in Jakarta">
@@ -52,6 +51,6 @@ export default function StatsCard() {
           </div>
         ))}
       </dl>
-    </SpotlightCard>
+    </Card>
   );
 }
