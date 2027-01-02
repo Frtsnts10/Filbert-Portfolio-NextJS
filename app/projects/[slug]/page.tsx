@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import PageShell from "@/components/bento/PageShell";
+import { FaGithub } from "react-icons/fa";
 import { Badge, Breadcrumb, Card, Icon, LinkButton } from "velune-ui";
 import ProjectGallery from "@/components/projects/ProjectGallery";
 import { getProject, projects } from "@/data/projects";
@@ -99,7 +100,7 @@ export default async function ProjectPage({ params }: { params: Promise<Params> 
                 </LinkButton>
               )}
               {project.githubUrl && (
-                <LinkButton href={project.githubUrl} target="_blank" rel="noopener noreferrer" variant="glass" size="lg" leftIcon={<Icon name="github" size={16} touch="none" />}>
+                <LinkButton href={project.githubUrl} target="_blank" rel="noopener noreferrer" variant="glass" size="lg" leftIcon={<FaGithub size={16} aria-hidden="true" />}>
                   GitHub Repo
                 </LinkButton>
               )}

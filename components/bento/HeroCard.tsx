@@ -1,6 +1,6 @@
 "use client";
 
-import { FaInstagram, FaLinkedin, FaWhatsapp } from "react-icons/fa";
+import { FaGithub, FaInstagram, FaLinkedin, FaWhatsapp } from "react-icons/fa";
 import { FaThreads } from "react-icons/fa6";
 import type { ReactNode } from "react";
 import { bio } from "@/data/portfolio";
@@ -19,7 +19,7 @@ interface Social {
 function socials(): Social[] {
   const wa = whatsappUrl();
   const all: (Social | null)[] = [
-    SITE.github.url ? { label: "GitHub", href: SITE.github.url, icon: <Icon name="github" size={18} touch="none" /> } : null,
+    SITE.github.url ? { label: "GitHub", href: SITE.github.url, icon: <FaGithub size={18} aria-hidden="true" /> } : null,
     SITE.linkedin.url ? { label: "LinkedIn", href: SITE.linkedin.url, icon: <FaLinkedin size={18} aria-hidden="true" /> } : null,
     SITE.instagram.url ? { label: "Instagram", href: SITE.instagram.url, icon: <FaInstagram size={18} aria-hidden="true" /> } : null,
     SITE.threads.url ? { label: "Threads", href: SITE.threads.url, icon: <FaThreads size={18} aria-hidden="true" /> } : null,

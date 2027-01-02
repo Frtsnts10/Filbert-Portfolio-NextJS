@@ -118,4 +118,11 @@ h1, h2, h3 { letter-spacing: -0.03em; }
 
 /* Velune draws a glass "shard" behind every icon; at the small sizes its own breadcrumb and palette use it reads as a smudge. */
 .vl-crumbs .vl-shard,
-dialog .vl-shard { display: none; }
+dialog .vl-shard,
+.vl-sitenav-open .vl-shard { display: none; }
+
+/* The floating navbar sits over busy cards, so it gets a heavier blur and a more opaque glass than the default. */
+.vl-sitenav {
+  --velune-blur: blur(28px) saturate(1.6);
+  --velune-glass: color-mix(in srgb, var(--velune-bg) 72%, transparent);
+}

@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import type { ReactNode } from "react";
-import { FaLinkedin, FaWhatsapp } from "react-icons/fa";
+import { FaGithub, FaLinkedin, FaWhatsapp } from "react-icons/fa";
 import { bio } from "@/data/portfolio";
 import { SITE, whatsappUrl } from "@/lib/site";
 import { Button, Card, Icon, IconLinkButton } from "velune-ui";
@@ -22,7 +22,7 @@ export default function ContactCard() {
   const links = [
     wa ? { label: "WhatsApp", href: wa, icon: <FaWhatsapp size={19} aria-hidden="true" /> } : null,
     SITE.linkedin.url ? { label: "LinkedIn", href: SITE.linkedin.url, icon: <FaLinkedin size={19} aria-hidden="true" /> } : null,
-    SITE.github.url ? { label: "GitHub", href: SITE.github.url, icon: <Icon name="github" size={19} touch="none" /> } : null,
+    SITE.github.url ? { label: "GitHub", href: SITE.github.url, icon: <FaGithub size={19} aria-hidden="true" /> } : null,
   ].filter((l): l is NonNullable<typeof l> => l !== null);
 
   return (
