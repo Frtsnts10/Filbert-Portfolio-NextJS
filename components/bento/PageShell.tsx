@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { Footer } from "velune-ui";
+import { Footer, Icon } from "velune-ui";
 import CommandPalette from "@/components/ui/CommandPalette";
 import { bio } from "@/data/portfolio";
 import { SITE } from "@/lib/site";
@@ -24,7 +24,11 @@ export default function PageShell({ children }: { children: ReactNode }) {
               © {new Date().getFullYear()} {bio.name} · {bio.location} · Built with Next.js, Tailwind CSS and Velune UI
             </span>
           }
-          links={[{ href: SITE.akarcode, label: "Akarcode Studio ↗" }]}
+          links={[{ href: SITE.akarcode, label: (
+                <span className="inline-flex items-center gap-1 whitespace-nowrap">
+                  Akarcode Studio <Icon name="external" size={12} touch="none" />
+                </span>
+              ) }]}
         />
       </main>
       <CommandPalette />

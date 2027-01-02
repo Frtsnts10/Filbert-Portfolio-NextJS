@@ -38,18 +38,18 @@ export default function Header() {
               {l.label}
             </LinkButton>
           ))}
-          <LinkButton href={SITE.akarcode} target="_blank" rel="noopener noreferrer" variant="ghost" size="sm" rightIcon={<Icon name="external" size={13} />}>
+          <LinkButton href={SITE.akarcode} target="_blank" rel="noopener noreferrer" variant="ghost" size="sm" rightIcon={<Icon name="external" size={13} touch="none" />}>
             Akarcode Studio
           </LinkButton>
         </nav>
 
         <div className="flex items-center gap-2">
-          <Button variant="glass" size="sm" onClick={openPalette} aria-keyshortcuts="Control+K Meta+K" leftIcon={<Icon name="search" size={15} />}>
+          <Button variant="glass" size="sm" onClick={openPalette} aria-keyshortcuts="Control+K Meta+K" leftIcon={<Icon name="search" size={15} touch="none" />}>
             <span className="sr-only md:not-sr-only">Search</span>
             <kbd className="ml-1 font-mono text-[11px]">{mac ? "⌘K" : "Ctrl K"}</kbd>
           </Button>
           <IconButton variant="glass" size="sm" onClick={toggleTheme} label={theme === "dark" ? "Switch to light theme" : "Switch to dark theme"}>
-            <Icon name={theme === "dark" ? "sun" : "moon"} size={16} />
+            <Icon name={theme === "dark" ? "sun" : "moon"} size={16} touch="none" />
           </IconButton>
         </div>
       </div>

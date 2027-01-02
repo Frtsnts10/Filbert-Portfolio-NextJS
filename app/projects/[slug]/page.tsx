@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft, ArrowRight, ArrowUpRight, Check } from "lucide-react";
 import PageShell from "@/components/bento/PageShell";
 import { Badge, Breadcrumb, Card, Icon, LinkButton } from "velune-ui";
 import ProjectGallery from "@/components/projects/ProjectGallery";
@@ -35,9 +34,9 @@ function ProjectNavCard({ project, direction }: { project: (typeof projects)[num
   return (
     <Card className="group relative">
       <p className={`${LABEL} flex items-center gap-1.5 ${prev ? "" : "justify-end"}`}>
-        {prev && <ArrowLeft size={13} aria-hidden="true" />}
+        {prev && <Icon name="left" size={13} touch="none" />}
         {prev ? "Previous project" : "Next project"}
-        {!prev && <ArrowRight size={13} aria-hidden="true" />}
+        {!prev && <Icon name="right" size={13} touch="none" />}
       </p>
       <Link href={`/projects/${project.slug}`} className={`mt-2 block text-lg font-semibold leading-snug after:absolute after:inset-0 after:content-[''] ${prev ? "" : "text-right"}`}>
         {project.title}
@@ -95,12 +94,12 @@ export default async function ProjectPage({ params }: { params: Promise<Params> 
           {(project.liveUrl || project.githubUrl) && (
             <div className="flex flex-wrap gap-3">
               {project.liveUrl && (
-                <LinkButton href={project.liveUrl} target="_blank" rel="noopener noreferrer" variant="primary" size="lg" rightIcon={<Icon name="external" size={16} />}>
+                <LinkButton href={project.liveUrl} target="_blank" rel="noopener noreferrer" variant="primary" size="lg" rightIcon={<Icon name="external" size={16} touch="none" />}>
                   Live Demo
                 </LinkButton>
               )}
               {project.githubUrl && (
-                <LinkButton href={project.githubUrl} target="_blank" rel="noopener noreferrer" variant="glass" size="lg" leftIcon={<Icon name="github" size={16} />}>
+                <LinkButton href={project.githubUrl} target="_blank" rel="noopener noreferrer" variant="glass" size="lg" leftIcon={<Icon name="github" size={16} touch="none" />}>
                   GitHub Repo
                 </LinkButton>
               )}
@@ -130,7 +129,7 @@ export default async function ProjectPage({ params }: { params: Promise<Params> 
             <ul className="mt-3 space-y-2.5">
               {project.features.map((f) => (
                 <li key={f} className="flex gap-2.5 text-[15px]">
-                  <Check size={17} className="mt-0.5 flex-shrink-0 text-emerald" aria-hidden="true" />
+                  <span className="mt-0.5 flex-shrink-0 text-emerald"><Icon name="check" size={17} touch="none" /></span>
                   {f}
                 </li>
               ))}
@@ -141,7 +140,7 @@ export default async function ProjectPage({ params }: { params: Promise<Params> 
             <ul className="mt-3 space-y-2.5">
               {project.highlights.map((h) => (
                 <li key={h} className="flex gap-2.5 text-[15px]">
-                  <ArrowUpRight size={17} className="mt-0.5 flex-shrink-0 text-muted" aria-hidden="true" />
+                  <span className="mt-0.5 flex-shrink-0 text-muted"><Icon name="external" size={17} touch="none" /></span>
                   {h}
                 </li>
               ))}

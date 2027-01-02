@@ -34,7 +34,7 @@ export default function StatsCard() {
     <Card role="region" aria-label="Local time and quick stats" size="lg" className="flex flex-col justify-between gap-6 md:col-span-6 lg:col-span-4">
       <div>
         <p className="flex items-center gap-1.5 font-mono text-xs text-muted">
-          <Icon name="pin" size={13} />
+          <Icon name="pin" size={13} touch="none" />
           {bio.location}
         </p>
         <p className="mt-3 font-mono text-4xl font-medium tabular-nums tracking-tight sm:text-5xl" aria-label="Current time in Jakarta">

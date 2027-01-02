@@ -31,7 +31,7 @@ function ProjectCard({ project, span, large }: { project: Project; span: string;
             ))}
           </ul>
           <span className="inline-flex items-center gap-1.5 text-sm font-medium" aria-hidden="true">
-            View case study <Icon name="external" size={14} />
+            View case study <Icon name="external" size={14} touch="none" />
           </span>
         </>
       }

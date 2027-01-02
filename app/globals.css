@@ -115,3 +115,7 @@ h1, h2, h3 { letter-spacing: -0.03em; }
 }
 @keyframes pulse-dot { 0% { transform: scale(1); opacity: 0.6; } 100% { transform: scale(3.2); opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .pulse-dot::after { animation: none; } }
+
+/* Velune draws a glass "shard" behind every icon; at the small sizes its own breadcrumb and palette use it reads as a smudge. */
+.vl-crumbs .vl-shard,
+dialog .vl-shard { display: none; }
